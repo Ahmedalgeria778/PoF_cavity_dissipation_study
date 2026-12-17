@@ -934,18 +934,31 @@ Table~\ref{tab:spatial_decomp} partition the domain $[0,1]^2$ into five disjoint
 regions: top corners ($y\ge 0.90$, $x\le 0.10$ or $x\ge 0.90$), lid shear layer
 ($y\ge 0.95$ outside corners), side-wall layers ($x\le 0.05$ or $x\ge 0.95$
 outside corners/lid), bottom-wall layer ($y\le 0.05$ outside sides), and
-interior core. For the uniform lid at $N=512$, $54.6\%$ of the total dissipation
-sits in the two top corners and only $12.9\%$ in the core. The first harmonic
-($k=1$) cuts the corner share to $7.9\%$ ($52.4\%$ lid, $17.1\%$ sides,
-$22.4\%$ core), whereas $k=2$ places $63.1\%$ in the lid layer and $23.4\%$ in
-the core ($8.5\%$ corners) at a $1.66$-fold larger total. Applying the same
-decomposition to the time-dependent branches at $N=256$ reveals how $B_1$,
-$B_2$ and $B_3$ achieve comparable cycle-mean totals through opposite spatial
-and temporal partitions: $B_1$ dissipates $27.2\%$ in the interior core and
-$65.3\%$ in the lid layer, whereas $B_2$ concentrates $91.9\%$ of its total cost
-in the lid layer (and $94.2\%$ of its fluctuating dissipation $D_{\mathrm{fluct}}$
-there, with only $5.6\%$ in the core), and $B_3$ sits between them ($76.2\%$
-lid, $10.3\%$ core, with $95.3\%$ of $D_{\mathrm{fluct}}$ in the lid layer).
+interior core. The regions are disjoint and exhaustive (their shares sum to
+$100.00\%$ in every case). For the uniform lid at $N=512$
+($D=1.110\times10^{-2}$), $54.6\%$ of the total dissipation sits in the two top
+corners and only $12.9\%$ in the core. The first harmonic ($k=1$,
+$D=7.173\times10^{-3}$) cuts the corner share to $7.9\%$ ($52.4\%$ lid, $17.1\%$
+sides, $22.4\%$ core), whereas $k=2$ ($D=1.190\times10^{-2}$) places $63.1\%$
+in the lid layer and $23.4\%$ in the core ($8.5\%$ corners). Applying the same
+decomposition to the time-dependent branches at $N=256$ (where the first and
+second $16$-period halves of the sampling window reproduce $\overline{D}$ to
+within $0.0014\%$) reveals how $B_1$, $B_2$ and $B_3$ achieve comparable
+cycle-mean totals through opposite spatial and temporal partitions: $B_1$
+($\overline{D}=1.192\times10^{-2}$) dissipates $27.2\%$ in the interior core and
+$65.3\%$ in the lid layer, whereas $B_2$ ($\overline{D}=1.366\times10^{-2}$ on
+the eight-bin quadrature) concentrates $91.9\%$ of its total cost in the lid
+layer (and $94.2\%$ of its fluctuating dissipation $D_{\mathrm{fluct}}$ there,
+with only $5.6\%$ in the core), and $B_3$ ($\overline{D}=1.132\times10^{-2}$)
+sits between them ($76.2\%$ lid, $10.3\%$ core, with $95.3\%$ of
+$D_{\mathrm{fluct}}$ in the lid layer). Varying the lid-layer thickness
+$\delta_w\in\{0.03,0.05,0.08\}$ (with $\delta_c\in\{0.08,0.10,0.12\}$;
+Supplementary Table~S26) confirms that this separation is not a boundary
+artefact: $B_2$ retains $81.9\%$--$94.8\%$ of its total dissipation ($83.8\%$--$96.9\%$
+of $D_{\mathrm{fluct}}$) in the lid strip, whereas $B_1$ retains $22.8\%$--$37.1\%$
+in the core. Note that the stationary fields are evaluated at $N=512$ and the
+branch fields at $N=256$, so direct comparisons between those two sets carry
+the resolution margin quantified in Sec.~\ref{sec:gci}.
 
 \begin{figure}[t]
 \centering
@@ -962,24 +975,25 @@ $B_3$ is confined to the lid Stokes layer.}
 
 \begin{table}[t]
 \centering
-\caption{Regional percentage shares of viscous dissipation at $Re=500$ for the
-stationary controls ($N=512$) and the three branches ($N=256$, split into total
-and fluctuating parts; Supplementary Table~S26).}
+\caption{Regional percentage shares and absolute total dissipation $D_{\mathrm{tot}}$
+at $Re=500$ for the stationary controls ($N=512$) and the three branches
+($N=256$, eight-bin fields, split into total and fluctuating parts; thickness
+sensitivity in Supplementary Table~S26).}
 \label{tab:spatial_decomp}
-\footnotesize
-\begin{tabular}{@{}lccccc@{}}
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Control & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
+Control & $D_{\mathrm{tot}}$ & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
 \midrule
-Uniform lid ($N=512$) & $54.6\%$ & $22.9\%$ & $9.5\%$ & $0.1\%$ & $12.9\%$\\
-$k=1$ ($\sin\pi x$, $N=512$) & $7.9\%$ & $52.4\%$ & $17.1\%$ & $0.2\%$ & $22.4\%$\\
-$k=2$ ($\sin 2\pi x$, $N=512$) & $8.5\%$ & $63.1\%$ & $4.5\%$ & $0.6\%$ & $23.4\%$\\
+Uniform lid ($N=512$) & $1.110\times10^{-2}$ & $54.6\%$ & $22.9\%$ & $9.5\%$ & $0.1\%$ & $12.9\%$\\
+$k=1$ ($\sin\pi x$, $N=512$) & $7.173\times10^{-3}$ & $7.9\%$ & $52.4\%$ & $17.1\%$ & $0.2\%$ & $22.4\%$\\
+$k=2$ ($\sin 2\pi x$, $N=512$) & $1.190\times10^{-2}$ & $8.5\%$ & $63.1\%$ & $4.5\%$ & $0.6\%$ & $23.4\%$\\
 \midrule
-$B_1$ total ($N=256$) & $2.3\%$ & $65.3\%$ & $4.4\%$ & $0.8\%$ & $27.2\%$\\
-$B_2$ total ($N=256$) & $1.9\%$ & $91.9\%$ & $0.7\%$ & $0.0\%$ & $5.6\%$\\
-$B_2$ fluctuating ($D_{\mathrm{fluct}}$) & $1.3\%$ & $94.2\%$ & $0.2\%$ & $0.0\%$ & $4.3\%$\\
-$B_3$ total ($N=256$) & $6.9\%$ & $76.2\%$ & $6.5\%$ & $0.0\%$ & $10.3\%$\\
-$B_3$ fluctuating ($D_{\mathrm{fluct}}$) & $1.5\%$ & $95.3\%$ & $0.3\%$ & $0.0\%$ & $2.9\%$\\
+$B_1$ total ($N=256$) & $1.192\times10^{-2}$ & $2.3\%$ & $65.3\%$ & $4.4\%$ & $0.8\%$ & $27.2\%$\\
+$B_2$ total ($N=256$) & $1.366\times10^{-2}$ & $1.9\%$ & $91.9\%$ & $0.7\%$ & $0.0\%$ & $5.6\%$\\
+$B_2$ fluctuating ($D_{\mathrm{fluct}}$) & $1.265\times10^{-2}$ & $1.3\%$ & $94.2\%$ & $0.2\%$ & $0.0\%$ & $4.3\%$\\
+$B_3$ total ($N=256$) & $1.132\times10^{-2}$ & $6.9\%$ & $76.2\%$ & $6.5\%$ & $0.0\%$ & $10.3\%$\\
+$B_3$ fluctuating ($D_{\mathrm{fluct}}$) & $5.907\times10^{-3}$ & $1.5\%$ & $95.3\%$ & $0.3\%$ & $0.0\%$ & $2.9\%$\\
 \bottomrule
 \end{tabular}
 \end{table} The corner peak of $169$ at $N=512$ is a grid-dependent
@@ -1334,8 +1348,24 @@ $\|\mathcal{S}_\omega\|_2=0.04$), whereas $B_2$ is governed by a
 viscous--Reynolds-stress steady-streaming balance
 ($\|\nu\nabla^2\overline{\omega}\|_2=1.65$, $\|\mathcal{S}_\omega\|_2=1.43$,
 with mean advection six times weaker at $0.27$), and $B_3$ exhibits a
-three-way balance ($2.01$, $2.19$ and $0.59$). This closes the vorticity
-budget and confirms quantitatively that the $B_2$ mean circulation is sustained by
+three-way balance ($2.01$, $2.19$ and $0.59$). Because norm equality alone does
+not guarantee signed compensation, Fig.~\ref{fig:vorticity_maps} maps the
+signed spatial fields of $\nu\nabla^2\overline{\omega}$,
+$-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}$, $\mathcal{S}_\omega$ and
+the local residual $r_\omega$, and we evaluate the normalized inner products
+$\cos(\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega})$ and
+$\cos(-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega},-\nu\nabla^2\overline{\omega})$.
+For $B_1$, mean advection aligns with viscous diffusion at
+$\cos(-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega},-\nu\nabla^2\overline{\omega})=+1.000$
+(with $\cos(\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega})=-0.249$). For
+$B_2$, by contrast, $\mathcal{S}_\omega$ aligns with $-\nu\nabla^2\overline{\omega}$
+at cosine similarity $+0.988$ ($+0.986$ in $y\ge0.8$) and directly compensates
+$85.5\%$ ($86.0\%$ in $y\ge0.8$) of the viscous diffusion term
+($\langle\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega}\rangle/\|\nu\nabla^2\overline{\omega}\|_2^2=+0.855$),
+with local residuals confined to the near-wall margin. For $B_3$, mean advection
+aligns at $+0.948$ while $\mathcal{S}_\omega$ provides a secondary signed
+forcing ($\cos=-0.084$). This closes the signed vorticity budget and
+demonstrates quantitatively that the $B_2$ mean circulation is sustained by
 Reynolds-stress steady streaming.
 
 \begin{figure}[t]
@@ -1349,6 +1379,19 @@ interior and upper layer ($y\ge0.8$). $B_1$ is advection--diffusion dominated
 Reynolds-stress streaming ($R_\omega=7.0\%$, $6.7\%$ in the upper layer), and
 $B_3$ exhibits a three-way balance ($R_\omega=5.1\%$).}
 \label{fig:vorticity_budget}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig17_vorticity_maps_signed.pdf}
+\caption{Signed spatial fields of the mean-vorticity budget terms
+($\nu\nabla^2\overline{\omega}$, $-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}$,
+$\mathcal{S}_\omega$, and local residual $r_\omega$) for $B_1$, $B_2$ and $B_3$
+at $Re=500$, $N=256$ (five-cell boundary margin excluded, common scale per row).
+In $B_2$, $\mathcal{S}_\omega$ matches $-\nu\nabla^2\overline{\omega}$ in sign
+and spatial structure with cosine similarity $+0.988$, confirming direct
+signed compensation.}
+\label{fig:vorticity_maps}
 \end{figure}
 
 \begin{figure}[t]

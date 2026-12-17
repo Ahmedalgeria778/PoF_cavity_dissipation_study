@@ -73,8 +73,8 @@ in a lid-driven cavity}
 \AltTextFor{fig:s3_harmonic_hierarchy}{Plot of the stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, showing the monotonic increase of viscous dissipation and enstrophy and the monotonic decrease of kinetic energy with spatial wavenumber k.}
 \AltTextFor{tab:s24_multi_re_lbm}{Independent multi-seed MRT-LBM dissipation check across three operating points: (Re = 500, E* = 0.25), (Re = 700, E* = 2.0) and (Re = 1000, E* = 1.0), with 5 seeds per point for natural and steered realizations. Columns: operating point, branch class, number of natural and steered seeds, and mean/min/max of J\_diss. At every Reynolds number B2 exhibits the highest mean dissipation (0.0446 at Re = 500, 0.0160 to 0.0385 at Re = 700, 0.0463 to 0.0515 at Re = 1000) compared with B1 and B3.}
 \AltTextFor{tab:s25_multi_re_d2}{Cycle-mean energy budget of the three branch controls under the D2 protocol across Re = 100 (N = 128), Re = 500 (N = 256) and Re = 1000 (N = 128) at E* = 0.25. Columns: Re and N, branch, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), ratio Dbar/D(u\_bar), fluctuating share in percent, half-spread A\_eps, cycle-mean kinetic energy Kbar, fluctuating kinetic-energy ratio RK in percent, power-balance residual in percent, and ratio of fluctuating dissipation to second-Stokes estimate. The Jensen gap for B2 is 31.2 at Re = 100, 14.2 at Re = 500 and 13.2 at Re = 1000, while RK decreases monotonically with Re from 93.2\% to 62.9\%.}
-\AltTextFor{tab:s26_spatial_decomp}{Integral spatial decomposition of viscous dissipation across five disjoint regions (top corners, lid layer, side walls, bottom wall, interior core) at Re = 500. Uniform lid (N = 512) puts 54.6\% in the top corners and 12.9\% in the core; k = 1 puts 7.9\% in the corners and 52.4\% in the lid; k = 2 puts 63.1\% in the lid and 23.4\% in the core. Among the branches (N = 256), B1 puts 27.2\% in the core, whereas B2 puts 91.9\% in the lid layer and 94.2\% of its fluctuating dissipation there.}
-\AltTextFor{tab:s27_vorticity_budget}{Complete steady mean-vorticity balance for B1, B2 and B3 at Re = 500, E* = 0.25 and N = 256 over the interior and upper layer (y >= 0.8). Columns: branch, region, RMS norms of viscous diffusion, mean advection, Reynolds-stress vorticity source S\_omega, residual, and normalized residual R\_omega. B1 is advection-diffusion dominated (R\_omega = 2.8\%); B2 is viscous-streaming dominated (viscous 1.65, S\_omega 1.43, advection 0.27, R\_omega = 7.0\%); B3 is a three-way balance (R\_omega = 5.1\%).}
+\AltTextFor{tab:s26_spatial_decomp}{Integral spatial decomposition of viscous dissipation across five disjoint regions (top corners, lid layer, side walls, bottom wall, interior core) at Re = 500, including absolute total dissipation D\_tot and lid-layer thickness sensitivity for delta\_w in {0.03, 0.05, 0.08}. Uniform lid (N = 512, D\_tot = 1.110e-2) puts 54.6\% in the top corners; k = 1 puts 7.9\% in the corners; k = 2 puts 63.1\% in the lid and 23.4\% in the core. For B2 (N = 256), the lid-layer share stays 81.9\% to 94.8\% (83.8\% to 96.9\% of fluctuating dissipation) across all three thickness thresholds.}
+\AltTextFor{tab:s27_vorticity_budget}{Complete steady mean-vorticity balance and signed projections for B1, B2 and B3 at Re = 500, E* = 0.25 and N = 256 over the interior and upper layer (y >= 0.8). Columns: branch, region, RMS norms of viscous diffusion, mean advection, Reynolds-stress vorticity source S\_omega, residual, normalized residual R\_omega, cosine similarity cos(S\_omega, -visc), and signed compensation fraction. B1 is advection-diffusion dominated (R\_omega = 2.8\%); B2 is viscous-streaming dominated (cos(S\_omega, -visc) = +0.988, compensation 85.5\%, R\_omega = 7.0\%); B3 is a three-way balance (R\_omega = 5.1\%).}
 \AltTextFor{tab:s28_stokes_freq}{Direct single-harmonic Stokes frequency test for sin(2*pi*x)*cos(n*pi*t) with n = 1, 2, 4 at Re = 500, E* = 0.25 and N = 192. Columns: harmonic n, frequency omega\_n, Stokes-layer thickness in grid cells, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), fluctuating dissipation D\_fluct, second-Stokes estimate D\_St, and ratio D\_fluct/D\_St. As n increases from 1 to 4, D\_fluct rises from 1.395e-2 to 2.171e-2 while D\_fluct/D\_St moves from 0.996 to 0.775 as the layer thins from 6.9 to 3.4 cells.}
 
 \begin{document}
@@ -2111,43 +2111,50 @@ and the direct single-harmonic Stokes frequency test for \(n=1,2,4\) at
 \begin{table}[htbp]
 \centering
 \caption{Integral spatial decomposition of viscous dissipation across five
-disjoint regions at \(Re=500\) (Main Sec.~5.3 and Main Fig.~14).}
+disjoint regions at \(Re=500\), including absolute \(D_{\mathrm{tot}}\) and
+lid-layer thickness sensitivity \(\delta_w\in\{0.03,0.05,0.08\}\)
+(Main Sec.~5.3, Main Fig.~14 and Main Table~7).}
 \label{tab:s26_spatial_decomp}
 \scriptsize
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Control & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
+Control (\(\delta_w,\delta_c\)) & \(D_{\mathrm{tot}}\) & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
 \midrule
-Uniform lid (\(N=512\)) & 54.6\% & 22.9\% & 9.5\% & 0.1\% & 12.9\%\\
-\(k=1\) (\(\sin\pi x\), \(N=512\)) & 7.9\% & 52.4\% & 17.1\% & 0.2\% & 22.4\%\\
-\(k=2\) (\(\sin 2\pi x\), \(N=512\)) & 8.5\% & 63.1\% & 4.5\% & 0.6\% & 23.4\%\\
+Uniform lid (\(N=512; 0.05,0.10\)) & \(1.110\times10^{-2}\) & 54.6\% & 22.9\% & 9.5\% & 0.1\% & 12.9\%\\
+\(k=1\) (\(N=512; 0.05,0.10\)) & \(7.173\times10^{-3}\) & 7.9\% & 52.4\% & 17.1\% & 0.2\% & 22.4\%\\
+\(k=2\) (\(N=512; 0.05,0.10\)) & \(1.190\times10^{-2}\) & 8.5\% & 63.1\% & 4.5\% & 0.6\% & 23.4\%\\
 \midrule
-\(B_1\) total (\(N=256\)) & 2.3\% & 65.3\% & 4.4\% & 0.8\% & 27.2\%\\
-\(B_2\) total (\(N=256\)) & 1.9\% & 91.9\% & 0.7\% & 0.0\% & 5.6\%\\
-\(B_2\) fluctuating (\(D_{\mathrm{fluct}}\)) & 1.3\% & 94.2\% & 0.2\% & 0.0\% & 4.3\%\\
-\(B_3\) total (\(N=256\)) & 6.9\% & 76.2\% & 6.5\% & 0.0\% & 10.3\%\\
-\(B_3\) fluctuating (\(D_{\mathrm{fluct}}\)) & 1.5\% & 95.3\% & 0.3\% & 0.0\% & 2.9\%\\
+\(B_1\) total (\(0.05,0.10\)) & \(1.192\times10^{-2}\) & 2.3\% & 65.3\% & 4.4\% & 0.8\% & 27.2\%\\
+\(B_2\) total (\(0.05,0.10\)) & \(1.366\times10^{-2}\) & 1.9\% & 91.9\% & 0.7\% & 0.0\% & 5.6\%\\
+\(B_2\) fluct.\ (\(0.05,0.10\)) & \(1.265\times10^{-2}\) & 1.3\% & 94.2\% & 0.2\% & 0.0\% & 4.3\%\\
+\(B_3\) total (\(0.05,0.10\)) & \(1.132\times10^{-2}\) & 6.9\% & 76.2\% & 6.5\% & 0.0\% & 10.3\%\\
+\(B_3\) fluct.\ (\(0.05,0.10\)) & \(5.907\times10^{-3}\) & 1.5\% & 95.3\% & 0.3\% & 0.0\% & 2.9\%\\
+\midrule
+\(B_1\) total (\(0.03,0.08\)) / (\(0.08,0.12\)) & \(1.192\times10^{-2}\) & --- & 57.9\% / 66.9\% & --- & --- & 37.1\% / 22.8\%\\
+\(B_2\) total (\(0.03,0.08\)) / (\(0.08,0.12\)) & \(1.366\times10^{-2}\) & --- & 81.9\% / 94.8\% & --- & --- & 16.4\% / 1.7\%\\
+\(B_2\) fluct.\ (\(0.03,0.08\)) / (\(0.08,0.12\)) & \(1.265\times10^{-2}\) & --- & 83.8\% / 96.9\% & --- & --- & ---\\
+\(B_3\) total (\(0.03,0.08\)) / (\(0.08,0.12\)) & \(1.132\times10^{-2}\) & --- & 68.9\% / 77.9\% & --- & --- & 21.0\% / 5.9\%\\
+\(B_3\) fluct.\ (\(0.03,0.08\)) / (\(0.08,0.12\)) & \(5.907\times10^{-3}\) & --- & 88.6\% / 96.5\% & --- & --- & ---\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete steady mean-vorticity budget
-\(\nu\nabla^2\overline{\omega}+\mathcal{S}_\omega-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}=0\)
-at \(Re=500\), \(E^\ast=0.25\) and \(N=256\) (Main Sec.~6.4 and Main Fig.~15).}
+\caption{Complete steady mean-vorticity budget and signed projections at
+\(Re=500\), \(E^\ast=0.25\) and \(N=256\) (Main Sec.~6.4 and Main Figs.~15 and~17).}
 \label{tab:s27_vorticity_budget}
 \scriptsize
-\begin{tabular}{ccccccc}
+\begin{tabular}{ccccccccc}
 \toprule
-Branch & Region & \(\|\nu\nabla^2\overline{\omega}\|_2\) & \(\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2\) & \(\|\mathcal{S}_\omega\|_2\) & \(\|\text{res}\|_2\) & \(R_\omega\)\\
+Branch & Region & \(\|\nu\nabla^2\overline{\omega}\|_2\) & \(\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2\) & \(\|\mathcal{S}_\omega\|_2\) & \(\|\text{res}\|_2\) & \(R_\omega\) & \(\cos(\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega})\) & comp.\(\mathcal{S}_\omega\)\\
 \midrule
-\(B_1\) & Full interior & 3.038 & 3.048 & 0.040 & 0.085 & 2.8\%\\
-\(B_1\) & Upper (\(y\ge0.8\)) & 6.176 & 6.205 & 0.077 & 0.155 & 2.5\%\\
-\(B_2\) & Full interior & 1.650 & 0.266 & 1.429 & 0.116 & 7.0\%\\
-\(B_2\) & Upper (\(y\ge0.8\)) & 3.373 & 0.570 & 2.941 & 0.227 & 6.7\%\\
-\(B_3\) & Full interior & 2.010 & 2.189 & 0.594 & 0.111 & 5.1\%\\
-\(B_3\) & Upper (\(y\ge0.8\)) & 4.111 & 4.504 & 1.128 & 0.196 & 4.4\%\\
+\(B_1\) & Full interior & 3.038 & 3.048 & 0.040 & 0.085 & 2.8\% & \(-0.249\) & \(-0.003\)\\
+\(B_1\) & Upper (\(y\ge0.8\)) & 6.176 & 6.205 & 0.077 & 0.155 & 2.5\% & \(-0.253\) & \(-0.003\)\\
+\(B_2\) & Full interior & 1.650 & 0.266 & 1.429 & 0.116 & 7.0\% & \(+0.988\) & \(+0.855\)\\
+\(B_2\) & Upper (\(y\ge0.8\)) & 3.373 & 0.570 & 2.941 & 0.227 & 6.7\% & \(+0.986\) & \(+0.860\)\\
+\(B_3\) & Full interior & 2.010 & 2.189 & 0.594 & 0.111 & 5.1\% & \(-0.084\) & \(-0.025\)\\
+\(B_3\) & Upper (\(y\ge0.8\)) & 4.111 & 4.504 & 1.128 & 0.196 & 4.4\% & \(-0.147\) & \(-0.040\)\\
 \bottomrule
 \end{tabular}
 \end{table}
