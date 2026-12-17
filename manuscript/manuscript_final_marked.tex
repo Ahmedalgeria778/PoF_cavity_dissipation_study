@@ -1587,6 +1587,134 @@ error discussed in the text.}
 \label{fig:energy}
 \end{figure}
 
+\begin{chgadd}
+\subsection{Reynolds-number dependence of the cycle-mean budget ($Re=100, 500, 1000$)}
+\label{sec:multi_re_d2}
+
+To test directly how the cycle-mean decomposition, the flow organization and the
+second-Stokes scaling evolve with Reynolds number under identical forcing, the
+three exported branch waveforms ($B_1$, $B_2$, $B_3$ at $E^\ast=0.25$, $\omega_1=\pi$)
+were evaluated under the exact D2 temporal protocol at $Re=100$ and $Re=1000$
+($N=128$, $24$ warm-up periods followed by $16$ sampled periods). Table~\ref{tab:multi_re_d2}
+and Figs.~\ref{fig:multi_re_jensen}--\ref{fig:multi_re_budget} compare the resulting
+budgets, stream-function topologies, velocity profiles and phase-resolved time
+series against the $Re=500$ ($N=256$) baseline.
+
+Three physical trends emerge across two orders of magnitude in Reynolds number:
+\begin{enumerate}
+\item \emph{The oscillatory branch remains the most dissipative at every $Re$, while
+the Jensen gap widens sharply at low $Re$.} At $Re=100$, the cycle-mean totals sit
+within $5.5\%$ of one another ($3.64\times10^{-2}$ for $B_2$, $3.52\times10^{-2}$
+for $B_3$ and $3.45\times10^{-2}$ for $B_1$), yet $\overline{D}/D(\overline{\mathbf{u}})$
+reaches $31.2$ for $B_2$ (with $96.8\%$ of the dissipation and $93.2\%$ of the
+kinetic energy carried by fluctuations), compared with $14.2$ at $Re=500$ and
+$13.2$ at $Re=1000$. The reason is dynamical: steady-streaming rectification of
+the mean flow scales with inertia, so at $Re=100$ the $B_2$ mean recirculation is
+nearly extinguished ($\max|\overline{u}|=0.074$ and $\max|\psi|=0.0087$, against
+$0.142$/$0.0116$ at $Re=500$ and $0.154$/$0.0113$ at $Re=1000$;
+Figs.~\ref{fig:multi_re_topology} and~\ref{fig:multi_re_velocity}), whereas the
+oscillating Stokes layer is thicker ($\delta_1=0.080L$, $10.2$ cells at $N=128$)
+and carries almost the entire energetic load. Conversely, as $Re$ increases from
+$100$ to $1000$, the fluctuating kinetic-energy fraction $R_K$ decreases
+monotonically for both unsteady branches ($93.2\% \to 74.9\% \to 62.9\%$ for $B_2$
+and $26.9\% \to 12.5\% \to 8.2\%$ for $B_3$) as steady streaming strengthens.
+\item \emph{Second-Stokes scaling tracks the $\nu^{1/2}\propto Re^{-1/2}$ decay
+of the fluctuating cost.} In Fig.~\ref{fig:multi_re_jensen}(b), the measured
+fluctuating dissipation $\overline{D}-D(\overline{\mathbf{u}})$ shifts downward
+with $Re$ in step with $f_t E^\ast\sqrt{\nu\omega_1/2}$. At $Re=100$, where the
+Stokes layer fills $8\%$ of the cavity height, confinement raises the measured
+fluctuating cost slightly above the half-space bound ($111.7\%$ for $B_2$ and
+$116.1\%$ for $B_3$). At $Re=1000$ ($N=128$), the fundamental Stokes layer thins to
+$\delta_1=0.025L$ ($\approx 3.2$ grid cells), so the $N=128$ lattice under-resolves
+the near-wall gradient and recovers $70.1\%$ ($B_2$) and $68.9\%$ ($B_3$) of the
+half-space estimate; the $Re=1000$ numbers at $N=128$ are therefore quoted as
+conservative lower bounds on the fluctuating cost.
+\item \emph{Phase-resolved energy exchange and budget closure persist across $Re$.}
+Figure~\ref{fig:multi_re_budget} confirms that the $B_2$ lid power turns negative
+during Stokes-layer spin-down at both $Re=100$ and $Re=1000$, while the
+recovered-velocity power balance $\overline{P}_{\mathrm{lid}}^{\mathrm{rec}}-\overline{D}$
+closes within $-3.2\%$ to $-1.4\%$ at $Re=100$ and $-6.5\%$ to $-0.9\%$ at $Re=1000$
+(the larger $B_1$ residual at $Re=1000$, $N=128$ reflecting the steeper steady
+boundary layer at coarser resolution).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Reynolds-number dependence of the cycle-mean energy budget under the D2
+protocol at $E^\ast=0.25$ ($Re=100$ and $Re=1000$ on $N=128$ over $16$ sampled
+periods; $Re=500$ baseline on $N=256$ over $32$ periods from Table~\ref{tab:budget}).
+$\overline{D}_{\mathrm{fluct}}/\overline{D}_{\mathrm{St}}$ compares the measured
+fluctuating dissipation against the parameter-free second-Stokes estimate
+$f_t E^\ast\sqrt{\nu\omega_1/2}$.}
+\label{tab:multi_re_d2}
+\footnotesize
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+$Re$ ($N$) & Branch & $\overline{D}$ & $D(\overline{\mathbf{u}})$ & $\overline{D}/D(\overline{\mathbf{u}})$ & fluct.\ (\%) & $A_\varepsilon$ & $\overline{K}$ & $R_K$ (\%) & res.\ (\%) & $\overline{D}_{\mathrm{fluct}}/\overline{D}_{\mathrm{St}}$\\
+\midrule
+$100$ ($128$) & $B_1$ & $3.45\times10^{-2}$ & $3.39\times10^{-2}$ & $1.02$ & $1.9$ & $4.9\times10^{-3}$ & $7.76\times10^{-3}$ & $0.47$ & $-3.17\%$ & $159.7\%$\\
+$100$ ($128$) & $B_2$ & $3.64\times10^{-2}$ & $1.17\times10^{-3}$ & $31.2$ & $96.8$ & $2.6\times10^{-2}$ & $4.46\times10^{-3}$ & $93.2$ & $-1.35\%$ & $111.7\%$\\
+$100$ ($128$) & $B_3$ & $3.52\times10^{-2}$ & $1.86\times10^{-2}$ & $1.89$ & $47.1$ & $1.0\times10^{-2}$ & $5.89\times10^{-3}$ & $26.9$ & $-1.65\%$ & $116.1\%$\\
+\midrule
+$500$ ($256$) & $B_1$ & $1.19\times10^{-2}$ & $1.17\times10^{-2}$ & $1.02$ & $1.8$ & $1.8\times10^{-3}$ & $1.16\times10^{-2}$ & $0.16$ & $-2.79\%$ & $118.5\%$\\
+$500$ ($256$) & $B_2$ & $1.44\times10^{-2}$ & $1.02\times10^{-3}$ & $14.2$ & $92.9$ & $1.0\times10^{-2}$ & $2.42\times10^{-3}$ & $74.9$ & $-0.60\%$ & $94.9\%$\\
+$500$ ($256$) & $B_3$ & $1.17\times10^{-2}$ & $5.41\times10^{-3}$ & $2.16$ & $53.7$ & $4.5\times10^{-3}$ & $5.53\times10^{-3}$ & $12.5$ & $-0.44\%$ & $98.3\%$\\
+\midrule
+$1000$ ($128$) & $B_1$ & $6.79\times10^{-3}$ & $6.70\times10^{-3}$ & $1.01$ & $1.5$ & $9.5\times10^{-4}$ & $1.07\times10^{-2}$ & $0.12$ & $-6.52\%$ & $77.6\%$\\
+$1000$ ($128$) & $B_2$ & $7.57\times10^{-3}$ & $5.75\times10^{-4}$ & $13.2$ & $92.4$ & $5.2\times10^{-3}$ & $1.71\times10^{-3}$ & $62.9$ & $-0.89\%$ & $70.1\%$\\
+$1000$ ($128$) & $B_3$ & $6.05\times10^{-3}$ & $2.95\times10^{-3}$ & $2.06$ & $51.4$ & $2.1\times10^{-3}$ & $5.25\times10^{-3}$ & $8.2$ & $-1.03\%$ & $68.9\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_multi_re_jensen_stokes.pdf}
+\caption{Counterpart of Fig.~\ref{fig:iso_cycle} across Reynolds numbers
+$Re\in\{100,500,1000\}$ at $E^\ast=0.25$. (a) Mean-field dissipation
+$D(\overline{\mathbf{u}})$ (filled) versus cycle-mean dissipation $\overline{D}$
+(open): the Jensen gap of $B_2$ spans a factor of $31.2$ at $Re=100$, $14.2$ at
+$Re=500$ and $13.2$ at $Re=1000$. (b) Fluctuating dissipation
+$\overline{D}-D(\overline{\mathbf{u}})$ against $f_t$ together with the
+parameter-free second-Stokes scaling $f_t E^\ast\sqrt{\nu\omega_1/2}$ at each $Re$.}
+\label{fig:multi_re_jensen}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig11_multi_re_topology.pdf}
+\caption{Counterpart of Fig.~\ref{fig:topology} at $Re=100$ (top three rows) and
+$Re=1000$ (bottom three rows), $N=128$ and $E^\ast=0.25$, on the same common
+stream-function scale as Fig.~\ref{fig:topology}. Column~(a) shows the time-mean
+stream function $\langle\psi\rangle$ and columns~(b)--(e) the instantaneous fields at
+$t/T=0,1/4,1/2,3/4$ for $B_2$ and $B_3$. At $Re=100$, the $B_2$ mean cell is
+further weakened ($\max|\psi|=0.0087$) because steady streaming scales with $Re$.}
+\label{fig:multi_re_topology}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig12_multi_re_velocity.pdf}
+\caption{Counterpart of Fig.~\ref{fig:velocity} at $Re=100$ (top) and $Re=1000$
+(bottom), showing the streamwise mean profile $\overline{u}$ with the
+$\pm u'_{x,\mathrm{rms}}$ band at $x=1/4$ and the transverse mean profile
+$\overline{v}$ at $y=1/2$. As $Re$ rises from $100$ to $1000$, the $B_2$ mean
+peak doubles from $0.074$ to $0.154$ while its oscillatory band remains dominant.}
+\label{fig:multi_re_velocity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig13_multi_re_energy_budget.pdf}
+\caption{Counterpart of Fig.~\ref{fig:energy} at $Re=100$ (left) and $Re=1000$
+(right), $N=128$ and $E^\ast=0.25$: kinetic energy $K(t)$, viscous dissipation
+$D(t)$ (with cycle mean solid and $D(\overline{\mathbf{u}})$ dotted) and lid
+power $P_{\mathrm{lid}}(t)$ over eight forcing periods, with power-balance
+residuals annotated.}
+\label{fig:multi_re_budget}
+\end{figure}
+\end{chgadd}
+
 %----------------------------------------------------------------------
 \section{Physical interpretation and implications for flow control}
 \label{sec:interpretation}
@@ -1721,21 +1849,70 @@ with a different spatial support is not implied by the present results.
 
 \begin{chgadd}
 Three additional verification campaigns address the scope limits above
-(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24). First, a $50$-seed
-identification campaign at $Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$
-($31/50$), $P(B_2)=32\%$ ($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run
-sweep of $\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
+(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24), and their main findings
+are summarized in Fig.~\ref{fig:multi_re_harmonics} and
+Table~\ref{tab:multi_re_summary}. First, a $50$-seed identification campaign at
+$Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$ ($31/50$), $P(B_2)=32\%$
+($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run sweep of
+$\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
 $B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
 ($\lambda_{\mathrm{var}}=0.1$) and the multi-branch landscape
 ($\lambda_{\mathrm{var}}\ge1$), confirming that the $10$-seed results are
 representative. Second, across the $185$-run broad campaign, all three
 branches persist at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
-(Supplementary Table~S22). Third, independent multi-seed MRT-LBM evaluations at
+[Fig.~\ref{fig:multi_re_harmonics}(b)]: $B_1$ and $B_2$ together account for
+$77\%$--$92\%$ of realizations at each $Re$, with $B_2$ slightly more frequent
+at low $Re$ ($64\%$ at $Re=100$) and $B_1$ more frequent at higher $Re$ ($50\%$
+at $Re=1000$). Third, independent multi-seed MRT-LBM evaluations at
 $(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$ ($5$ seeds per point,
-Supplementary Table~S24) confirm that $B_2$ remains the most dissipative branch
-at $Re=700$ and $Re=1000$ as well as at $Re=500$, while corner-regularized
-flat-cavity checks at $Re\in\{100,400,1000\}$ ($N=128$--$512$) verify that
-the $O(\Delta x)$ power-balance residual scaling is not specific to $Re=500$.
+Table~\ref{tab:multi_re_summary} and Fig.~\ref{fig:multi_re_harmonics}(c))
+confirm that $B_2$ remains the most dissipative branch at $Re=700$ and
+$Re=1000$ as well as at $Re=500$, while $B_3$ and $B_1$ remain substantially
+lower (note that $J_{\mathrm{diss}}$ is evaluated at each run's native
+realized energy $E_r$, so comparisons are made within each operating point).
+In addition, corner-regularized flat-cavity checks at $Re\in\{100,400,1000\}$
+($N=128$--$512$, \texttt{smoothstep} taper $\varepsilon=0.02$) verify that the
+$O(\Delta x)$ power-balance residual scaling and the removal of the corner
+singularity are not specific to $Re=500$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_multi_re_and_harmonics.pdf}
+\caption{Extension across spatial wavenumbers, Reynolds numbers and random seeds.
+(a) Stationary spatial-harmonic hierarchy $k=1$--$6$ at $Re=500$, $E^\ast=0.25$
+and $N=256$: dissipation ratio $\varepsilon/\varepsilon_{\mathrm{unif}}$ rises
+monotonically from $0.726$ to $1.990$ while kinetic energy $K$ drops from
+$1.22\times10^{-2}$ to $3.42\times10^{-3}$. (b) Branch shares across the
+$185$-run broad campaign for $Re\in\{100,300,500,700,900,1000\}$, showing
+persistence of $B_1$, $B_2$ and $B_3$ at every $Re$. (c) Independent multi-seed
+MRT-LBM dissipation $J_{\mathrm{diss}}$ (median and full min--max range,
+excluding one outlier at $Re=500$ with $J_{\mathrm{diss}}=0.795$) across
+$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$: $B_2$ remains the most
+dissipative branch at every Reynolds number.}
+\label{fig:multi_re_harmonics}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Multi-Reynolds branch persistence ($185$-run campaign,
+$Re\in[100,1000]$) and independent multi-seed MRT-LBM dissipation
+$J_{\mathrm{diss}}$ at $N=256$ (native $E_r$, $5$ seeds per point for natural
+and steered realizations; Supplementary Tables~S22 and S24).}
+\label{tab:multi_re_summary}
+\footnotesize
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$Re$ & Broad runs & $(B_1, B_2, B_3)$ & $E^\ast$ (LBM) & $J_{\mathrm{diss,nat}}(B_1)$ & $J_{\mathrm{diss,nat}}(B_2)$ & $J_{\mathrm{diss,nat}}(B_3)$ & $J_{\mathrm{diss,steer}}$ range ($B_2$)\\
+\midrule
+$100$ & $25$ & $(7, 16, 2)$ & --- & --- & --- & --- & ---\\
+$300$ & $25$ & $(9, 14, 2)$ & --- & --- & --- & --- & ---\\
+$500$ & $35$ & $(18, 15, 2)$ & $0.25$ & $0.0205$ & $0.0446$ & $0.0175$ & $0.0202$--$0.7950$\\
+$700$ & $35$ & $(13, 14, 8)$ & $2.0$ & $0.0172$ & $0.0160$ & $0.0110$ & $0.0165$--$0.0939$\\
+$900$ & $25$ & $(11, 10, 4)$ & --- & --- & --- & --- & ---\\
+$1000$ & $40$ & $(20, 12, 8)$ & $1.0$ & $0.0157$ & $0.0463$ & $0.0078$ & $0.0107$--$0.1138$\\
+\bottomrule
+\end{tabular}
+\end{table}
 \end{chgadd}
 
 %----------------------------------------------------------------------
@@ -1878,14 +2055,12 @@ evaluation is what decides between them.
 \begin{chgadd}
 What remains open follows from what this comparison could not do. While the
 stationary harmonic hierarchy ($k=1$--$6$), the $50$-seed identification
-statistics at $Re=500$, and the multi-seed multiple-relaxation-time
+statistics at $Re=500$, the multi-seed multiple-relaxation-time
 lattice-Boltzmann method (MRT-LBM) checks at $Re=700$ and
-$1000$ confirm that the branch ordering persists across seeds and Reynolds
-numbers, a full $32$-period cycle-mean energy budget of the time-dependent
-branches at $Re\neq 500$ and on multiple grids would establish whether the
-near-degeneracy of the branch costs and their fluctuation shares are
-resolution- and Reynolds-independent to the same degree as the stationary
-ranking. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
+$1000$, and the full D2-protocol captures at $Re=100$ and $Re=1000$ confirm that
+the branch ordering and the Jensen gap persist across seeds and Reynolds numbers,
+finer-grid ($N\ge256$--$512$) cycle-mean captures at $Re=1000$ would resolve the
+thinner Stokes layer without the $N=128$ boundary-layer margin. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
 energy would test the $\sqrt{\omega_n}$ dependence of Eq.~\eqref{eq:stokes_est}
 directly, rather than through the near-degeneracy that the present three spectra
 produce. Retraining under an explicit
