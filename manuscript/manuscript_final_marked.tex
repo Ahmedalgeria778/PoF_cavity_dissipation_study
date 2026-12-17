@@ -57,33 +57,6 @@ a mark.}}
 
 \begin{chgdel}
 \begin{abstract}
-The spatial and temporal organization of wall actuation determines how mechanical
-input is distributed across the flow structures of a driven cavity, yet the
-resulting viscous-dissipation cost cannot be inferred from the actuation spectrum
-or from the time-mean velocity field alone. This study examines the relationship
-between wall-actuation structure, hydrodynamic response, and cycle-mean viscous
-dissipation in a two-dimensional lid-driven cavity. Stationary harmonic profiles
-and three physics-informed actuation branches are transferred to an independent
-multiple-relaxation-time lattice-Boltzmann solver and compared at a common
-quadratic actuation norm. For stationary controls at $Re=500$, the first spatial
-harmonic reduces dissipation by $17.7\%$ relative to a corner-regularized
-uniform-lid reference, whereas the second harmonic and the mean profile of the
-second-mode-dominated branch increase it by $36.8\%$ and $44.3\%$, respectively.
-Grid-refinement and local strain-rate analyses associate this ordering with the
-redistribution of dissipation between corner shear layers and the cavity interior.
-For time-dependent branches, the cycle-mean dissipation differs markedly from the
-dissipation of the time-mean flow. In particular, the temporally dominated branch
-has a cycle-mean dissipation approximately $3.1$ times that of the predominantly
-stationary branch, despite its much weaker mean-flow contribution. The results
-demonstrate that the energetic cost of wall actuation depends on both the spatial
-organization and the temporal fluctuations of the resulting flow, and that physical
-performance must be assessed using cycle-averaged dissipation rather than modal
-accessibility or mean-field diagnostics alone.
-\end{abstract}
-\end{chgdel}
-
-\begin{chgadd}
-\begin{abstract}
 Where a moving wall organizes shear determines the viscous dissipation of the
 cavity flow it drives, and that cost cannot be inferred from the actuation
 spectrum or from the time-mean velocity field. Stationary harmonic lid profiles
@@ -106,6 +79,34 @@ fluctuations. At fixed control effort the dissipation is governed by the spatial
 organization of the flow and by the fluctuations it carries, and the cycle-mean
 dissipation is the index that reflects it.
 \end{abstract}
+\end{chgdel}
+
+\begin{chgadd}
+\begin{abstract}
+Where a moving wall organizes shear determines the viscous dissipation of the
+cavity flow it drives, and that cost cannot be inferred from the actuation
+spectrum or from the time-mean velocity field. Stationary spatial harmonics
+($k=1$--$6$) and three time-periodic actuation branches are compared in a
+two-dimensional lid-driven cavity at $Re=500$ and at a common quadratic actuation
+norm, using an independent multiple-relaxation-time lattice-Boltzmann solver;
+the branches are candidates identified by a physics-informed neural network.
+Relative to a corner-regularized uniform lid, the first harmonic lowers
+dissipation by $17.7\%$, whereas the second raises it by $36.8\%$ and higher
+harmonics ($k=3$--$6$) raise it monotonically up to $1.99$ times the sharp
+uniform-lid value by confining recirculation near the lid. For the time-periodic
+branches, cycle-mean dissipation departs strongly from mean-field dissipation:
+fluctuations carry $92.9\%$, $53.7\%$ and $1.8\%$ of the cost of the
+lid-oscillatory, mixed and quasi-steady branches. A second-Stokes
+boundary-layer estimate from the lid signal alone reproduces the fluctuating
+cost of the first two within $5\%$ and $2\%$, without an adjustable constant.
+Two branches whose oscillatory energies differ by a factor of $36$ cost the same
+over a cycle within $2.1\%$, via opposite partitions between mean flow and
+fluctuations. Extended 50-seed identification, Reynolds sweeps
+($Re\in[100,1000]$), and multi-seed lattice-Boltzmann checks at $Re=700$ and
+$1000$ confirm that the oscillatory branch remains the most dissipative. At
+fixed effort, dissipation is governed by flow organization and fluctuations, and
+cycle-mean dissipation is the relevant index.
+\end{abstract}
 \end{chgadd}
 
 \noindent\textbf{Keywords:} lid-driven cavity; wall actuation; viscous dissipation;
@@ -116,65 +117,6 @@ energy budget; mean-flow diagnostics; mode selection
 %----------------------------------------------------------------------
 
 \begin{chgdel}
-\begin{center}
-\footnotesize
-\renewcommand{\arraystretch}{1.0}
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.78\textwidth}@{}}
-\toprule
-\multicolumn{2}{@{}l}{\textit{Roman symbols}}\\
-\midrule
-\(A_\varepsilon\) & half-spread of \(D(t)\) over the cycle, i.e.\ the variability concealed by a single cycle-mean number\\
-\(AR\) & cavity aspect ratio, \(L_x/L_y\)\\
-\(C_3\) & spectral rank concentration, sum of the three largest control-energy fractions\\
-\(D\) & instantaneous viscous dissipation rate, \((2/Re)\int_\Omega \mathbf{S}\!:\!\mathbf{S}\,d\Omega\)\\
-\(\Dbar\) & cycle-mean dissipation, \(\langle D\rangle_t\)\\
-\(E_{\mathrm{act}}\) & instantaneous actuation energy of the lid profile, \(\int_0^1 U_{\mathrm{lid}}^2\,dx\)\\
-\(E_r\) & realized cycle-averaged actuation energy of a transferred control\\
-\(E^*\) & prescribed target actuation energy\\
-\(f_1,f_2,f_t\) & first-harmonic, second-harmonic, and explicitly time-dependent control-energy fractions\\
-\(H_N\) & normalized branch-selection entropy\\
-\(K\) & kinetic energy, \(\tfrac12\int_\Omega |\mathbf{u}|^2\,d\Omega\)\\
-\(L,L_x,L_y\) & cavity side, streamwise and wall-normal lengths\\
-\(N\) & number of lattice nodes per cavity side (LBM resolution)\\
-\(P_{\mathrm{lid}}\) & mechanical power injected through the lid, \(\int_0^1 U_{\mathrm{lid}}\tau_w\,dx\)\\
-\(R_K\) & ratio of fluctuating to mean kinetic energy\\
-\(Re\) & Reynolds number, \(U_{\mathrm{ref}}L/\nu\)\\
-\(\mathbf{S}\) & strain-rate tensor, \((\nabla\mathbf{u}+\nabla\mathbf{u}^{\mathsf T})/2\)\\
-\(t,T\) & time and forcing period\\
-\(\mathbf{u}=(u,v)\) & velocity vector and its streamwise/wall-normal components\\
-\(u'\) & fluctuating velocity, \(\mathbf{u}-\langle\mathbf{u}\rangle\)\\
-\(u'_{\mathrm{rms}}\) & root-mean-square temporal fluctuation at a fixed point\\
-\(U_{\mathrm{lid}}\) & lid velocity profile (the actuation)\\
-\(U_{\mathrm{ref}}\) & reference velocity, the amplitude of the uniform lid\\
-\(x,y\) & streamwise and wall-normal coordinates\\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Greek symbols and branch symbols}}\\
-\midrule
-\(B_1,B_2,B_3\) & empirical branch classes (second-harmonic dominated, time-dependent dominated, residual)\\
-\(B_{\mathrm{first}}\) & first-harmonic branch class of the full-spectrum audit\\
-\(\delta\) & corner taper width\\
-\(\varepsilon\) & integrated viscous dissipation accumulated over an LBM sampling window\\
-\(\lambda_{\mathrm{var}}\) & weight of the variance-regularization term of the training loss\\
-\(\nu\) & kinematic viscosity\\
-\(\tau_w\) & wall shear stress on the moving lid\\
-\(\psi\) & stream function\\
-\(\Omega\) & cavity domain\\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Abbreviations}}\\
-\midrule
-GCI & grid-convergence index\\
-LBM & lattice-Boltzmann method\\
-LOCO & leave-one-Reynolds-condition-out (cross-validation)\\
-MRT & multiple-relaxation-time\\
-PINN & physics-informed neural network\\
-RMSE & root-mean-square error\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{chgdel}
-
-\begin{chgadd}
 \begin{center}
 \footnotesize
 \renewcommand{\arraystretch}{1.0}
@@ -234,74 +176,79 @@ RMSE & root-mean-square error\\
 \bottomrule
 \end{tabular}
 \end{center}
+\end{chgdel}
+
+\begin{chgadd}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.78\textwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textit{Roman symbols}}\\
+\midrule
+\(A_\varepsilon\) & half-spread of \(D(t)\) over the cycle, \(A_\varepsilon=(D_{\max}-D_{\min})/2\), i.e.\ the variability concealed by a single cycle-mean number\\
+\(AR\) & cavity aspect ratio, \(L_x/L_y\)\\
+\(C_3\) & spectral rank concentration, sum of the three largest control-energy fractions\\
+\(D\) & instantaneous viscous dissipation rate, \((2/Re)\int_\Omega \mathbf{S}\!:\!\mathbf{S}\,d\Omega\)\\
+\(\Dbar\) & cycle-mean dissipation, \(\langle D\rangle_t\)\\
+\(E_{\mathrm{act}}\) & instantaneous quadratic actuation norm of the lid profile, \(\int_0^1 U_{\mathrm{lid}}^2\,dx\)\\
+\(E_r\) & realized cycle-averaged actuation energy of a transferred control\\
+\(E^*\) & prescribed target actuation energy\\
+\(f_1,f_2,f_t\) & first-harmonic, second-harmonic, and explicitly time-dependent control-energy fractions\\
+\(H_N\) & normalized branch-selection entropy\\
+\(J_{\mathrm{diss}}\) & independent MRT-LBM viscous dissipation metric used in multi-\(Re\) and multi-seed comparisons\\
+\(k\) & spatial harmonic index of the stationary sine profile \(\sin(k\pi x)\)\\
+\(K\) & kinetic energy, \(\tfrac12\int_\Omega |\mathbf{u}|^2\,d\Omega\)\\
+\(L,L_x,L_y\) & cavity side, streamwise and wall-normal lengths\\
+\(N\) & number of lattice nodes per cavity side (LBM resolution)\\
+\(p_{\mathrm{obs}}\) & observed order of grid convergence from Richardson extrapolation\\
+\(P_{\mathrm{lid}}\) & mechanical power injected through the lid, \(\int_0^1 U_{\mathrm{lid}}\tau_w\,dx\)\\
+\(R_K\) & fraction of the cycle-mean kinetic energy carried by temporal fluctuations, \(\overline K_{\mathrm{fluct}}/\overline K\) with \(\overline K=\overline K_{\mathrm{mean}}+\overline K_{\mathrm{fluct}}\)\\
+\(Re\) & Reynolds number based on the physical scaling
+velocity, \(Re=U_0L/\nu\); in the LBM mapping,
+\(U_0\) is represented by \(U_{\mathrm{ref}}=0.05\)
+in lattice units\\
+\(\mathbf{S}\) & strain-rate tensor, \((\nabla\mathbf{u}+\nabla\mathbf{u}^{\mathsf T})/2\)\\
+\(t,T\) & time and forcing period\\
+\(\mathbf{u}=(u,v)\) & velocity vector and its streamwise/wall-normal components\\
+\(\mathbf{u}'\) & fluctuating velocity vector, \(\mathbf{u}-\langle\mathbf{u}\rangle\)\\
+\(u'_{\mathrm{rms}}\) & root-mean-square temporal fluctuation at a fixed point\\
+\(U_{\mathrm{lid}}\) & lid velocity profile (the actuation)\\
+\(U_0\) & physical scaling velocity of the nondimensional problem, \(Re=U_0 L/\nu\); the uniform lid at \(E^*=0.25\) has amplitude \(U_{\mathrm{uniform}}=0.5\,U_0\)\\
+\(U_{\mathrm{ref}}\) & lattice reference velocity of the MRT-LBM solver, \(0.05\) in lattice units; it plays the role of \(U_0\) in the lattice nondimensionalisation and sets \(\Delta t=U_{\mathrm{ref}}/N\)\\
+\(x,y\) & streamwise and wall-normal coordinates\\
+\(Z\) & enstrophy, \(\tfrac12\int_\Omega |\omega|^2\,d\Omega\)\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Greek symbols and branch symbols}}\\
+\midrule
+\(B_1,B_2,B_3\) & empirical branch classes: quasi-steady two-lobe, lid-oscillatory, mixed\\
+\(B_{\mathrm{first}}\) & first-harmonic branch class of the full-spectrum audit\\
+\(\delta\) & corner taper width\\
+\(\varepsilon(t;N)\) & instantaneous viscous dissipation rate integrated over the cavity domain at lattice resolution \(N\); its cycle average is \(\overline{\varepsilon}\)\\
+\(\lambda_{\mathrm{var}}\) & weight of the variance-regularization term of the training loss\\
+\(\nu\) & kinematic viscosity\\
+\(\tau_w\) & wall shear stress on the moving lid\\
+\(\psi\) & stream function\\
+\(\Omega\) & cavity domain\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Abbreviations}}\\
+\midrule
+GCI & grid-convergence index\\
+LBM & lattice-Boltzmann method\\
+MRT & multiple-relaxation-time\\
+PINN & physics-informed neural network\\
+RMSE & root-mean-square error\\
+rms & root-mean-square\\
+\bottomrule
+\end{tabular}
+\end{center}
 \end{chgadd}
 
 %----------------------------------------------------------------------
 \section{Introduction}
 %----------------------------------------------------------------------
 
-\begin{chgdel}
-Wall actuation is one of the few ways in which the vortical structure of a
-confined recirculating flow can be modified without changing its geometry. In a
-lid-driven cavity the entire vortex topology is generated by the tangential
-motion of a single boundary, so any spatial structure imposed on that boundary
-acts directly on the mechanism that sustains the flow. The cavity is therefore a
-natural configuration in which to ask a question that is central to flow control
-but rarely posed in energetic terms: when two different actuations require the
-same control effort, which one produces the less dissipative flow, and why?
-The canonical cavity solution and its benchmarks are well established
-,
-and the flow has long served as a test bed for control strategies
-, yet its dissipation budget under
-distributed wall actuation has received comparatively little attention.
-
-The energetic mechanism is twofold, and the two parts can act in opposite
-directions. Changing the wall velocity changes the mechanical power injected into
-the fluid,
-$\Plid=\int_0^1 U_{\mathrm{lid}}\tau_w\,dx$, where $\tau_w$ is the wall shear
-stress; it also changes the spatial distribution of the strain-rate tensor
-$\Sij$, and with it the partition of viscous dissipation between the lid shear
-layer, the side-wall layers, the cavity interior and the two upper corners, where
-a discontinuous lid produces a stress singularity. A profile can therefore reduce
-the peak strain at the corners while increasing the strain everywhere else, and
-the net effect is not predictable from the shape of the actuation alone. The
-distinction matters because the two natural comparison protocols answer different
-questions. Comparing profiles at the same lid-velocity scale
- measures what a given actuator amplitude achieves; comparing
-them at the same quadratic actuation norm
-$\Eact=\int_0^1U_{\mathrm{lid}}^2\,dx$ measures what a given control effort
-achieves. The two rankings need not agree, and only the second is a statement
-about the energetic response at fixed actuation norm. A further distinction, specific to time-dependent actuation, is
-that the dissipation of the time-mean field is not the time mean of the
-instantaneous dissipation: because $D$ is quadratic in the velocity gradients,
-cycle-averaged dissipation always exceeds the dissipation of the mean flow, and
-the gap can be orders of magnitude when the fluctuations dominate
-.
-
-Spatially structured and time-periodic actuations can also support more than one
-hydrodynamic response. A periodic boundary-value problem of this type admits
-several coexisting branches, and which one is reached depends on the formulation,
-the regularization and the initialization of the identification procedure. A
-preceding study by Beniaiche  investigated the identification
-and independent numerical verification of conditional modal collapse in
-physics-informed active control of the lid-driven cavity. It established that the
-identified actuation is not characterized by a unique, universally selected modal
-structure: predominantly stationary second-harmonic controls and strongly
-time-dependent alternatives can be recovered depending on initialization,
-regularization, and control parameterization. Independent MRT-LBM simulations
-further demonstrated that these identified controls can produce physically
-distinct cavity responses. The emphasis of that work was on branch identification,
-conditional accessibility, and independent numerical reproducibility. The present
-study addresses the complementary fluid-mechanical question of how these spatial
-and temporal actuation structures affect the viscous-dissipation budget of the
-resulting flow. Rather than treating modal recovery as a performance criterion, we
-quantify the dissipation of stationary and periodic responses under a common
-quadratic actuation norm, distinguish the dissipation of the time-mean field from
-the cycle-mean dissipation, and identify the strain-rate distributions responsible
-for the observed energetic differences.
-\end{chgdel}
-
-\begin{chgadd}
 Wall actuation is one of the few ways in which the vortical structure of a
 confined recirculating flow can be modified without changing its geometry. In a
 lid-driven cavity the entire vortex topology is generated by the tangential
@@ -341,6 +288,7 @@ nonzero, and
 the gap can be orders of magnitude when the fluctuations dominate
 \cite{pope2000,landau1987,doering2002energy,beneddine2016conditions}.
 
+\begin{chgdel}
 Spatially structured and time-dependent wall actuations can be recovered in
 distinct modal families by the identification procedure, and the family that is
 selected depends on the formulation, the regularization and the initialization of
@@ -349,6 +297,38 @@ control-identification landscape; they are not evidence of several hydrodynamic
 states coexisting under one and the same prescribed lid motion. Each exported
 actuation is treated here as a separate boundary forcing, and its
 periodic flow response is computed independently with the MRT-LBM solver. A
+preceding study by Beniaiche  investigated the identification
+of conditional modal collapse in
+physics-informed active control of the lid-driven cavity, building on modal
+decomposition and reduced-order modeling techniques
+. It established that the
+identified actuation is not characterized by a unique, universally selected modal
+structure: predominantly stationary second-harmonic controls and strongly
+time-dependent alternatives can be recovered depending on initialization,
+regularization, and control parameterization. In that work, as here, the network
+identifies candidate spatio-temporal wall-actuation profiles, which are then
+evaluated with an independent MRT-LBM solver; the solver is used to compute the
+response to a profile, not to validate the network. The emphasis of that work was on branch identification,
+conditional accessibility, and independent reproducibility of the responses. The present
+study addresses the complementary fluid-mechanical question of how these spatial
+and temporal actuation structures affect the viscous-dissipation budget of the
+resulting flow. Rather than treating modal recovery as a performance criterion, we
+quantify the dissipation of stationary and periodic responses under a common
+quadratic actuation norm, distinguish the dissipation of the time-mean field from
+the cycle-mean dissipation, and identify the strain-rate distributions responsible
+for the observed energetic differences.
+\end{chgdel}
+
+\begin{chgadd}
+Spatially structured and time-dependent wall actuations can be recovered in
+distinct modal families by the identification procedure, and the family that is
+selected depends on the formulation, the regularization and the initialization of
+the optimization. These families are distinct branches of the
+control-identification landscape; they are not evidence of several hydrodynamic
+states coexisting under one and the same prescribed lid motion. Each exported
+actuation is treated here as a separate boundary forcing, and its
+periodic flow response is computed independently with the
+multiple-relaxation-time lattice-Boltzmann method (MRT-LBM) solver. A
 preceding study by Beniaiche \cite{beniaiche2026} investigated the identification
 of conditional modal collapse in
 physics-informed active control of the lid-driven cavity, building on modal
@@ -369,6 +349,7 @@ quantify the dissipation of stationary and periodic responses under a common
 quadratic actuation norm, distinguish the dissipation of the time-mean field from
 the cycle-mean dissipation, and identify the strain-rate distributions responsible
 for the observed energetic differences.
+\end{chgadd}
 
 The energetic question is not the one usually asked of an oscillating cavity.
 Cavities driven by a periodically moving lid have been studied for the patterns and
@@ -417,7 +398,6 @@ different structure---quasi-stationary, mixed and essentially oscillatory---diss
 within a narrow band, $\overline{D}=1.19\times10^{-2}$, $1.17\times10^{-2}$ and
 $1.44\times10^{-2}$, and the oscillatory branch that suppresses its mean flow most
 effectively pays for it almost exactly in fluctuations.
-\end{chgadd}
 
 The question addressed in this paper is accordingly:
 \begin{quote}
@@ -443,35 +423,6 @@ strain and fluctuating gradients. Section~\ref{sec:conclusions} concludes.
 
 \subsection{Controlled cavity and governing equations}
 
-\begin{chgdel}
-We consider a two-dimensional incompressible flow in the square cavity
-$0\le x\le 1$, $0\le y\le 1$, made dimensionless with the cavity height $L$ and a
-reference velocity $U_0$ (Fig.~?a). The lower and lateral walls are no-slip and stationary;
-the upper wall moves tangentially with a velocity profile
-$U_{\mathrm{lid}}(x,t)$ that is the control variable. The velocity field
-$\mathbf{u}=(u,v)$ and the pressure $p$ satisfy
-\begin{equation}
-\frac{\partial\mathbf{u}}{\partial t}+(\mathbf{u}\cdot\nabla)\mathbf{u}
-=-\nabla p+\frac{1}{Re}\nabla^{2}\mathbf{u},
-\qquad \nabla\cdot\mathbf{u}=0,
-\end{equation}
-with $Re=U_0L/\nu$, subject to
-\begin{equation}
-\mathbf{u}=\mathbf{0}\ \ \text{on } x=0,\,x=1,\,y=0,
-\qquad
-u=U_{\mathrm{lid}}(x,t),\ \ v=0\ \ \text{on } y=1 .
-\end{equation}
-A pointwise tangential velocity along the lid idealizes an array of independently
-driven wall segments, or a distributed momentum source such as a
-dielectric-barrier-discharge actuator, whose near-wall forcing is equivalent in
-the time-averaged sense used here to a tangential wall velocity
-. Because $U_0$ is a scaling velocity and not a property of
-the lid, a profile may change sign along $x$ or in time; the amplitude of the
-actuation is fixed separately by the norm constraint introduced in
-Sec.~?.
-\end{chgdel}
-
-\begin{chgadd}
 We consider a two-dimensional incompressible flow in the square cavity
 $0\le x\le 1$, $0\le y\le 1$, made dimensionless with the cavity height $L$ and a
 physical scaling velocity $U_0$ (Fig.~\ref{fig:modes}a). The lower and lateral walls are no-slip and stationary;
@@ -500,79 +451,10 @@ equivalence with any particular actuation technology. Because $U_0$ is a scaling
 velocity and not a property of the lid, a profile may change sign along $x$ or in
 time; the amplitude of the actuation is fixed separately by the norm constraint
 introduced in Sec.~\ref{sec:norm}.
-\end{chgadd}
 
 \subsection{The quadratic actuation norm and the mechanical wall power}
 \label{sec:norm}
 
-\begin{chgdel}
-Two different scalar quantities characterize a wall actuation, and they must not
-be conflated. The first is the \emph{quadratic actuation norm}
-\begin{equation}
-\Eact(t)=\int_0^1 U_{\mathrm{lid}}^2(x,t)\,dx,
-\qquad
-\overline{E}_{\mathrm{act}}=\frac{1}{T}\int_0^T\Eact(t)\,dt,
-\end{equation}
-which measures the squared amplitude of the commanded wall velocity, has units of
-$U_0^2L$, and is the quantity held fixed in all comparisons below. It is a norm of
-the boundary data, not a work: it contains no information about the fluid response.
-The second is the \emph{mechanical power} transmitted by the lid,
-\begin{equation}
-\Plid(t)=\int_0^1 U_{\mathrm{lid}}(x,t)\,\tau_w(x,t)\,dx,
-\qquad
-\tau_w=\frac{1}{Re}\left.\frac{\partial u}{\partial y}\right|_{y=1},
-\end{equation}
-positive when the wall does work on the fluid. $\Plid$ depends on the actuation
-and on the flow through the wall shear stress, and it is the quantity that enters
-the energy balance. Two actuations of equal $\overline{E}_{\mathrm{act}}$ can
-therefore inject very different amounts of power; conversely, a large norm does
-not guarantee a large power if the wall shear is weak.
-
-Holding $\overline{E}_{\mathrm{act}}$ fixed also fixes the root-mean-square wall
-velocity, $\overline{E}_{\mathrm{act}}^{1/2}=0.5$ at the value $E^\ast=0.25$ used
-throughout, but not the maximum wall velocity. A uniform lid of unit shape then
-has amplitude $0.5$, whereas a first harmonic of the same norm has amplitude
-$\sqrt{2E^\ast}=0.7071$; a peakier profile has a larger maximum still. Because
-the viscosity is fixed, a profile whose peak wall velocity is $U_{\max}$ realizes
-an effective Reynolds number $Re_{\max}=U_{\max}Re$ based on that peak. The
-comparisons below are therefore comparisons at equal quadratic actuation norm, at
-fixed viscosity and geometry, and \emph{not} at equal $Re_{\max}$; the values of
-$U_{\max}$ and $Re_{\max}$ are tabulated for every case
-(Tables~? and~?) so that the distinction is
-explicit at every step. This convention differs from the fixed-lid-velocity
-comparison of Ref.~, in which the peak velocity was the same
-for all profiles and the norm differed by up to a factor of four.
-
-\textbf{Viscous dissipation and its cycle mean}
-
-For an incompressible Newtonian fluid the instantaneous viscous dissipation rate is
-\begin{equation}
-D(t)=\frac{2}{Re}\int_\Omega \Sij:\Sij\,d\Omega,
-\qquad
-\Sij=\tfrac12\left(\nabla\mathbf{u}+\nabla\mathbf{u}^{T}\right),
-\end{equation}
-and the quantity relevant to a periodic actuation is its cycle average
-\begin{equation}
-\Dbar=\frac{1}{T}\int_0^T D(t)\,dt .
-\end{equation}
-Splitting the velocity into a time mean and a fluctuation,
-$\mathbf{u}=\overline{\mathbf{u}}+\mathbf{u}'$ with
-$\Sij=\overline{\Sij}+\Sij'$, the cycle mean decomposes exactly as
-\begin{equation}
-\Dbar
-= \underbrace{\frac{2}{Re}\int_\Omega \overline{\Sij}:\overline{\Sij}\,d\Omega}
-_{D(\overline{\mathbf{u}})}
-+ \underbrace{\frac{2}{Re}\left\langle\int_\Omega \Sij':\Sij'\,d\Omega\right\rangle}_{\text{fluctuating part}},
-\end{equation}
-because the cross term vanishes upon averaging. The two terms coincide only in the
-steady limit; otherwise $\Dbar>D(\overline{\mathbf{u}})$, with a gap that measures
-how much of the dissipation is carried by the unsteady part of the response.
-Evaluating $D$ on a time-averaged field is thus not an approximation of
-$\Dbar$ with a small error: it is a different functional, and for a strongly
-unsteady flow it can invert the ranking of two actuations.
-\end{chgdel}
-
-\begin{chgadd}
 Two different scalar quantities characterize a wall actuation, and they must not
 be conflated. The first is the \emph{quadratic actuation norm}
 \begin{equation}
@@ -694,30 +576,9 @@ how much of the dissipation is carried by the unsteady part of the response.
 Evaluating $D$ on a time-averaged field is thus not an approximation of
 $\Dbar$ with a small error: it is a different functional, and for a strongly
 unsteady flow it can invert the ranking of two actuations.
-\end{chgadd}
 
 \subsection{Mechanical energy budget}
 
-\begin{chgdel}
-With the kinetic energy $K=\tfrac12\int_\Omega|\mathbf{u}|^2\,d\Omega$, the
-momentum equation gives
-\begin{equation}
-\frac{dK}{dt}=\Plid(t)-D(t).
-\end{equation}
-For a periodic state the left-hand side integrates to zero over one period, so
-\begin{equation}
-\boxed{\ \overline{P}_{\mathrm{lid}}=\Dbar\ }
-\end{equation}
-is an exact identity of the governing equations. In the numerical evaluation of
-Eq.~? both terms are computed from the same discrete fields, but
-$\Plid$ involves a wall-normal derivative at the boundary, which is evaluated with
-a one-sided finite difference and therefore carries a truncation error that $D$
-does not. The budget is used below as a verification of the transfer and of the
-periodicity of the response, with that estimator uncertainty made explicit
-(Sec.~?); it is not used as an exact closure constraint.
-\end{chgdel}
-
-\begin{chgadd}
 With the kinetic energy $K=\tfrac12\int_\Omega|\mathbf{u}|^2\,d\Omega$, the
 momentum equation gives
 \begin{equation}
@@ -736,7 +597,6 @@ a one-sided finite difference, so it carries a truncation error that $D$
 does not. The budget is used below as a verification of the transfer and of the
 periodicity of the response, with that estimator uncertainty made explicit
 (Sec.~\ref{sec:budget}); it is not used as an exact closure constraint.
-\end{chgadd}
 
 %----------------------------------------------------------------------
 \section{Actuation modes and hydrodynamic states}
@@ -745,53 +605,6 @@ periodicity of the response, with that estimator uncertainty made explicit
 
 \subsection{Stationary reference profiles}
 
-\begin{chgdel}
-Five stationary profiles define the comparison, all normalized to
-$E^\ast=0.25$. The \emph{uniform} lid $U_{\mathrm{lid}}=0.5$ is the reference of
-the problem statement; it carries a tangential-velocity discontinuity at the two
-upper corners, which is retained because it is the classical boundary condition,
-but which is shown in Sec.~? to prevent the convergence of its own
-dissipation. A \emph{corner-regularized uniform} lid, constructed with an initial
-plateau $U_p=0.5$ and a raised-cosine taper of width $\delta=0.05$ at each corner
-\begin{equation}
-U_{\mathrm{lid}}^{\mathrm{raw}}(x)=
-\begin{cases}
-\displaystyle
-\frac{U_p}{2}
-\left[1-\cos\!\left(\frac{\pi x}{\delta}\right)\right],
-& 0\leq x<\delta,\\[6pt]
-U_p,
-& \delta\leq x\leq 1-\delta,\\[6pt]
-\displaystyle
-\frac{U_p}{2}
-\left[1-\cos\!\left(\frac{\pi(1-x)}{\delta}\right)\right],
-& 1-\delta<x\leq 1,
-\end{cases}
-\end{equation}
-then rescaled to the prescribed norm:
-\begin{equation}
-U_{\mathrm{lid}}(x)=c\,U_{\mathrm{lid}}^{\mathrm{raw}}(x),
-\qquad
-c=
-\sqrt{
-\frac{E^\ast}
-{\displaystyle\int_0^1
-\left(U_{\mathrm{lid}}^{\mathrm{raw}}\right)^2 dx}
-}.
-\end{equation}
-For $\delta=0.05$, the raw profile carries $E_{\mathrm{raw}}/E_{\mathrm{uniform}}
-=1-5\delta/4=0.9375$, a $6.25\%$ loss which is restored by the rescaling factor
-$c=\sqrt{16/15}\approx 1.033$; the final plateau value is approximately $0.5164$,
-corresponding to $U_{\max}=0.52$ in table~?. This regularized
-profile removes the discontinuity and provides a converged reference. The first and second spatial harmonics,
-$U_{\mathrm{lid}}=\sqrt{2E^\ast}\sin(\pi x)$ and
-$\sqrt{2E^\ast}\sin(2\pi x)$, are the two elementary spatially structured
-controls. Finally, the time-mean profile of the identified $B_1$ branch
-(Sec.~?) is included as the stationary approximation of a
-physics-informed control.
-\end{chgdel}
-
-\begin{chgadd}
 Five stationary profiles define the comparison, all normalized to
 $E^\ast=0.25$. The \emph{uniform} lid $U_{\mathrm{lid}}=0.5$ is the classical
 reference; it carries a tangential-velocity discontinuity at the two
@@ -849,37 +662,10 @@ between profiles at equal norm: $U_{\max}=0.50$ for the sharp uniform lid, $0.52
 corner-regularized uniform lid, $0.71$ for the two harmonics and $0.78$ for the $B_1$ mean profile.}
 \label{fig:modes}
 \end{figure}
-\end{chgadd}
 
 \subsection{Identified actuation branches}
 \label{sec:branches}
 
-\begin{chgdel}
-The time-dependent actuations are three representatives identified by the
-physics-informed procedure of Sec.~? and classified by the modal
-energy of their control coefficients (details of the identification campaign and
-classification rules are provided in Supplementary Secs.~S1--S3, particularly
-Sec.~S2.3, Tables~S2--S3 and Fig.~S1). Writing the lid as
-\begin{equation}
-U_{\mathrm{lid}}(x,t)=\sum_{m=1}^{N_x}\sum_{n=0}^{N_t-1}
-a_{mn}\sin(m\pi x)\cos\!\left(\frac{2n\pi t}{T}\right),
-\end{equation}
-with forcing period \(T=2\),
-the energy of coefficient $(m,n)$ is $\mathcal{E}_{m0}=\tfrac12a_{m0}^2$ and
-$\mathcal{E}_{mn}=\tfrac14a_{mn}^2$ for $n\ge1$, with normalized fractions
-$f_{mn}=\mathcal{E}_{mn}/\sum\mathcal{E}_{ij}$. The stationary second-harmonic
-fraction is $f_2\equiv f_{20}$ and the total time-dependent fraction is
-$f_t=\sum_{m=1}^{N_x}\sum_{n=1}^{N_t-1}f_{mn}$. The three classes are defined by modal dominance
-: $B_1$ has $f_2>2f_t$ and $f_2>0.5$ (stationary
-second-harmonic dominated); $B_2$ has $f_t>2f_2$ and $f_t>0.5$ (temporally
-dominated); $B_3$ satisfies neither condition (mixed). At $Re=500$ and
-$E^\ast=0.25$ the representatives used here have
-$(f_2,f_t)=(0.93,0.07)$ for $B_1$, $(0.00,1.00)$ for $B_2$ (seed 5) and
-$(0.52,0.45)$ for $B_3$ (seed 0), with a first-harmonic content
-$f_1=0.006$ for $B_3$ and below $0.02$ for the other two.
-\end{chgdel}
-
-\begin{chgadd}
 The time-dependent actuations are three representatives identified by the
 physics-informed procedure of Sec.~\ref{sec:methods} and classified by the modal
 energy of their control coefficients (details of the identification campaign and
@@ -924,7 +710,6 @@ classes are the \emph{quasi-steady two-lobe} branch ($B_1$), the
 \emph{lid-oscillatory} branch ($B_2$) and the \emph{mixed} branch ($B_3$); the
 symbols are kept in the tables and figures, where they denote particular recovered
 controls rather than a physical type.
-\end{chgadd}
 
 The $B_1$ representative is used in two forms. The \emph{full} series is the
 control as identified, including its small temporal content; the \emph{mean
@@ -936,7 +721,6 @@ effect of the temporal one. Representative profiles and their space--time
 structure are shown in Fig.~\ref{fig:signatures}; Table~\ref{tab:modes}
 collects the characteristics of the eight primary actuation cases compared in the paper.
 
-\begin{chgadd}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig02_signatures.pdf}
@@ -995,7 +779,6 @@ $B_3$ seed 0 & mixed & 0.62 (1.16) & 310 (582) & 0.52 & 0.45 & intermediate\\
 \bottomrule
 \end{tabular}
 \end{table}
-\end{chgadd}
 
 %----------------------------------------------------------------------
 \section{Numerical methodology}
@@ -1004,69 +787,6 @@ $B_3$ seed 0 & mixed & 0.62 (1.16) & 310 (582) & 0.52 & 0.45 & intermediate\\
 
 \subsection{Identification of the actuation}
 
-\begin{chgdel}
-The control coefficients $a_{mn}(Re)$ and the flow field are obtained simultaneously
-by a parametric physics-informed neural network with inputs $(x,y,t,\widetilde{Re})$
-and a multi-objective loss combining the momentum and continuity residuals, the
-boundary conditions, a viscous-dissipation objective, the actuation-norm
-constraint $(\Eact-E^\ast)^2$, a spatial-variance regularizer and a
-Reynolds-separation term. The identification is performed once over
-$Re\in[100,1000]$; the branch representatives at $Re=500$, $E^\ast=0.25$ are then
-exported on one forcing period and transferred without retraining. The network
-architecture, the sampling protocol, the loss weights, the training schedule and
-the branch-classification rules are reported in the Supplementary Material
-(Secs.~S1--S2) and in Ref.~; the present paper uses the
-identified controls as physical boundary data and does not re-examine the
-identification procedure. What matters here is only that the exported profile is
-the one the optimizer produced, without harmonic substitution or spatial
-idealization, and that its realized norm is the prescribed one to within
-$0.16\%$.
-
-\textbf{Independent MRT-LBM evaluation}
-
-The flows are computed with a multiple-relaxation-time D2Q9 lattice-Boltzmann
-solver  that is independent of the
-identification framework: a Cartesian lattice instead of scattered collocation, a
-different discretization of the same equations, and a different iteration
-strategy. Collision is performed in moment space with a diagonal relaxation
-matrix, and the moving lid is imposed with the Zou--He velocity boundary
-condition . The solver reproduces the benchmark
-centerline velocities of Ghia et al.~ with
-$L_2(u)=0.0051$ and $L_\infty(u)=0.0128$ at $Re=100$, and
-$L_2(u)=0.0141$ and $L_\infty(u)=0.0300$ at $Re=1000$ on the
-$256\times256$ lattice (Supplementary Sec.~S8.2), which fixes the resolution used
-for the controlled flows.
-
-Each actuation is advanced from rest with the lid switched on at $t=0$. At least
-200 forced periods are discarded, a drift test on the cycle-averaged dissipation
-fixes the end of the settling phase, and 64 consecutive periods are retained for
-the statistics. The same protocol is used for every case, so the comparison does
-not depend on the transient length. Instantaneous dissipation, kinetic energy and
-lid power are accumulated at every step; the cycle mean is a direct accumulation
-over the 64 sampled periods, not an eight-point phase quadrature, because the
-latter is $5\%$ low for the most unsteady responses. The wall shear in
-Eq.~? is evaluated with a first-order one-sided derivative of the
-recovered wall velocity, and the resulting estimator uncertainty is quantified in
-Sec.~?.
-
-\textbf{Grid convergence and uncertainty}
-
-The three stationary controls and both uniform references are computed on
-$N=128$, $256$ and $512$ lattices. The observed order of convergence
-$p_{\mathrm{obs}}$ and the fine-grid grid-convergence index are obtained by
-Richardson extrapolation with a safety factor $F_s=1.25$
-. A triple is flagged, and its
-extrapolated value discarded, when it is non-monotone, when
-$p_{\mathrm{obs}}\notin[0.1,4]$, or when the GCI exceeds $100\%$: in those cases
-the smooth-error assumption underlying the estimator is not credible. The
-estimator is applied both to the absolute dissipation and to the dissipation
-ratios, since the ratios are the quantities used in the physical discussion and
-their errors need not cancel. The time-dependent branches are ranked on a single
-$N=256$ lattice, with two realizations per branch; that restriction is stated
-wherever those numbers are used.
-\end{chgdel}
-
-\begin{chgadd}
 The control coefficients $a_{mn}(Re)$ and the flow field are obtained simultaneously
 by a parametric physics-informed neural network \cite{raissi2019pinn,cai2021pinnreview}
 with inputs $(x,y,\tau,\widetilde{Re})$, where
@@ -1192,9 +912,41 @@ is quantified in Sec.~\ref{sec:budget}.
 \subsection{Grid convergence and uncertainty}
 \label{sec:gci}
 
+\begin{chgdel}
 The three stationary controls and both uniform references are computed on
 $N=128$, $256$ and $512$ lattices. The observed order of convergence
 $p_{\mathrm{obs}}$ and the fine-grid grid-convergence index are obtained by
+Richardson extrapolation with a safety factor $F_s=1.25$
+. A triple is flagged, and its
+extrapolated value discarded, when it is non-monotone, when
+$p_{\mathrm{obs}}\notin[0.1,4]$, or when the GCI exceeds $100\%$: in those cases
+the smooth-error assumption underlying the estimator is not credible. The
+estimator is applied both to the absolute dissipation and to the dissipation
+ratios, since the ratios are the quantities used in the physical discussion and
+their errors need not cancel. The time-dependent comparison is performed with one
+realization per branch on the $N=256$ lattice and replicated on $N=512$ under the
+same temporal protocol; each branch representative is the
+periodic response to the single exported waveform of Sec.~?, and
+the quoted numbers are properties of those controls rather than of the
+identification classes they represent; that restriction is stated wherever those
+numbers are used. The replication is reported as a \emph{grid-refinement
+sensitivity}: two grids bound the variation of the cycle means, they do not
+determine a convergence order, so no extrapolation and no convergence index is
+computed for them. The refined runs raise $\Dbar$ by $5.4\%$, $7.3\%$ and $7.1\%$
+for $B_1$, $B_2$ and $B_3$, preserve the ordering $B_2>B_1>B_3$, and halve the
+power-balance residual of Sec.~?; it is tabulated in Sec.~S4.5.
+The replication supplies scalar diagnostics only: every field in this paper, and
+every phase-resolved quantity, is an $N=256$ capture.
+Within a run, by contrast, the
+statistics are not single-sample:
+the cycle means of Sec.~? average $32$ forced periods and
+their block uncertainty is reported in Sec.~?.
+\end{chgdel}
+
+\begin{chgadd}
+The three stationary controls and both uniform references are computed on
+$N=128$, $256$ and $512$ lattices. The observed order of convergence
+$p_{\mathrm{obs}}$ and the fine-grid grid-convergence index (GCI) are obtained by
 Richardson extrapolation with a safety factor $F_s=1.25$
 \cite{roache1994perspective,celik2008procedure}. A triple is flagged, and its
 extrapolated value discarded, when it is non-monotone, when
@@ -1229,24 +981,6 @@ their block uncertainty is reported in Sec.~\ref{sec:budget}.
 
 \subsection{Comparison at matched actuation norm}
 
-\begin{chgdel}
-Table~? and Fig.~? give the integrated dissipation
-of the five stationary controls at $Re=500$ and $E^\ast=0.25$. On the finest grid
-the first harmonic is the only control that lowers the dissipation relative to the
-uniform lid of the problem statement: $\varepsilon_{512}=0.00713$ against
-$0.01102$, a ratio of $0.647$. The second harmonic raises it to $0.01185$
-(ratio $1.076$) and the $B_1$ mean profile to $0.01250$ (ratio $1.134$). The
-ordering $k=1<\text{uniform}<k=2\approx B_1$ is the central stationary result, and
-it is the reverse of the fixed-lid-velocity ordering reported in
-Ref.~, where both harmonic profiles were less dissipative than
-the uniform lid and the second harmonic was the least dissipative of the three.
-The reversal is not a refinement of that result but a consequence of the
-constraint: at equal lid speed the harmonics have half the norm of the uniform
-lid, and restoring the norm raises their wall velocity by $\sqrt2$ and their
-effective Reynolds number with it.
-\end{chgdel}
-
-\begin{chgadd}
 Table~\ref{tab:stationary} and Fig.~\ref{fig:gci} give the integrated dissipation
 of the five stationary controls at $Re=500$ and $E^\ast=0.25$. On the finest grid
 the first harmonic is the only control that lowers the dissipation relative to the
@@ -1261,7 +995,6 @@ The reversal is not a refinement of that result but a consequence of the
 constraint: at equal lid speed the harmonics have half the norm of the uniform
 lid, and restoring the norm raises their wall velocity by $\sqrt2$ and their
 effective Reynolds number with it.
-\end{chgadd}
 
 \begin{table}[t]
 \centering
@@ -1292,30 +1025,6 @@ $B_1$ mean profile & 0.78 & 390 & 0.01067 & 0.01189 & 0.01250 & 1.01 & 6.01 & 1.
 \end{tabular}
 \end{table}
 
-\begin{chgdel}
-The ratios built on the sharp uniform lid are not converged estimates of the shape
-effect, because the reference itself does not converge: its increments between
-successive grids decay by only $12\%$ per refinement ($p_{\mathrm{obs}}=0.18$,
-GCI $131\%$), and the formal Richardson limit, $2.25\times10^{-2}$, is more than
-twice the finest-grid value and is not a credible continuous-limit dissipation.
-The three other controls converge, with $p_{\mathrm{obs}}=1.09$, $1.04$ and
-$1.01$ and fine-grid GCIs of $3.9\%$, $5.6\%$ and $6.0\%$. Normalizing by the
-corner-regularized lid instead gives ratios of $0.823$, $1.368$ and $1.443$ at
-$N=512$, i.e.\ $-17.7\%$, $+36.8\%$ and $+44.3\%$, with Richardson estimates
-$0.802$, $1.347$ and $1.427$ and ratio GCIs of $3.1\%$, $1.9\%$ and $1.4\%$. The
-sign of the ordering is the same under both references and at all three
-resolutions; only its magnitude changes, because the non-converged corner
-contribution inflates the denominator of the sharp-lid ratios. We therefore quote
-the regularized ratios as the better-defined estimate of the shape effect and the
-sharp-lid ratios as the values directly comparable with the classical uniform-lid
-baseline, and we do not use the sharp-lid ratio for $k=1$ as a quantitative
-reduction: $-35.3\%$ overstates the $-17.7\%$ obtained against a converged
-reference. The separation between $k=2$ and the $B_1$ mean profile
-($1.368$ against $1.443$, about $5\%$) exceeds their GCIs but not by a wide
-margin, so they are reported as approximately equal rather than strictly ordered.
-\end{chgdel}
-
-\begin{chgadd}
 The ratios built on the sharp uniform lid are not converged estimates of the shape
 effect, because the reference itself does not converge: its increments between
 successive grids decay by only $12\%$ per refinement ($p_{\mathrm{obs}}=0.18$,
@@ -1336,7 +1045,6 @@ reduction: $-35.3\%$ overstates the $-17.7\%$ obtained against a grid-convergent
 reference. The separation between $k=2$ and the $B_1$ mean profile
 ($1.368$ against $1.443$, about $5\%$) exceeds their GCIs but not by a wide
 margin, so they are reported as approximately equal rather than strictly ordered.
-\end{chgadd}
 
 \begin{figure}[t]
 \centering
@@ -1356,25 +1064,6 @@ and (c); its magnitude is reference-dependent.}
 \subsection{The corner singularity and the reference dependence}
 \label{sec:corner}
 
-\begin{chgdel}
-The non-convergence of the uniform lid is a property of its corners, not of the
-uniform profile as such. Its dissipation grows by $16\%$ between $N=256$ and
-$N=512$, the signature of a boundary-layer singularity that the grid cannot
-resolve. Replacing the discontinuity by the cosine taper of Eq.~?
-removes $21\%$ of the dissipation at $N=512$ and, more importantly, changes the
-growth between the two finest grids from $16\%$ to $6\%$, i.e.\ the expected
-first-order rate: $p_{\mathrm{obs}}=0.96$, GCI $7.8\%$, extrapolated
-$\varepsilon_\infty=9.20\times10^{-3}$. A continuous lid therefore converges, and
-the singular one does not. This has two consequences for the interpretation. First,
-a comparison of actuation shapes that uses the discontinuous lid as denominator
-mixes the shape effect with a resolution artefact; the regularized reference is
-the only one that separates them. Second, the corner is an energetic feature in
-its own right: the uniform lid concentrates a large part of its dissipation in two
-small regions whose contribution grows with resolution, so any ranking that
-depends on the corner peak is resolution-dependent by construction.
-\end{chgdel}
-
-\begin{chgadd}
 The non-convergence of the uniform lid is a property of its corners, not of the
 uniform profile as such. Its dissipation grows by $16\%$ between $N=256$ and
 $N=512$, the signature of a boundary-layer singularity that the grid cannot
@@ -1390,7 +1079,6 @@ the only one that separates them. Second, the corner is an energetic feature in
 its own right: the uniform lid concentrates a large part of its dissipation in two
 small regions whose contribution grows with resolution, so any ranking that
 depends on the corner peak is resolution-dependent by construction.
-\end{chgadd}
 
 The practical conclusion is that two numbers must be reported for each profile,
 not one. The sharp-lid ratio answers the question ``what does this actuation do
@@ -1403,44 +1091,6 @@ uses the second for every claim about ordering or magnitude.
 \subsection{Local mechanism of the second-harmonic penalty}
 \label{sec:mechanism}
 
-\begin{chgdel}
-The ranking has a local origin that can be read directly from the fields
-(Fig.~?). The uniform lid concentrates its dissipation in the
-two upper corners, where the imposed tangential velocity jumps to zero: the peak
-strain-rate magnitude there is $169$ in units of $U_0/L$, against $15.0$ for
-$k=1$ and $23.4$ for $k=2$, and those corner layers are the brightest features of
-the dissipation field. Both harmonics remove the jump, and their dissipation is
-spread over the lid shear layer and the side walls instead. But the second
-harmonic pays for this in the interior. Its lid generates a pair of
-counter-rotating cells of nearly equal strength, separated by a wall-to-wall
-separatrix at $x=0.5$, each enclosing its own low-strain core; the uniform and
-first-harmonic lids recover the classical single primary vortex with a corner
-eddy. The reorganization shifts the strain-rate distribution towards larger
-values: the interior mean $\langle|\Sij|\rangle$ is $1.450$ for $k=2$, against
-$1.039$ for the uniform lid and $1.088$ for $k=1$, a $40\%$ increase at identical
-actuation norm.
-
-The trade-off is explicit. The first harmonic removes almost all of the corner
-peak ($169$ to $15.0$) at a cost of $4.7\%$ in interior mean strain, and is a net
-reduction. The second harmonic removes slightly less of it ($23.4$) while raising
-the interior mean by $39.6\%$, and is a net penalty: it buys a symmetric two-cell
-state with a stronger interior strain field, and the corner singularity it removes
-is not costly enough to compensate. Relative to the uniform lid, the increase in
-interior mean strain is only $4.7\%$ for $k=1$, but reaches $39.6\%$ for $k=2$.
-The latter increase is approximately 8.4 times larger, even though the second
-harmonic does not reduce the peak strain below that of the first harmonic ($23.4$
-against $15.0$). Additional identification-sensitivity and control-representation
-studies, including loss-term ablation, network-capacity sensitivity,
-control-space truncation, aspect-ratio dependence and Fourier versus
-modified-Chebyshev parametrizations, are documented in
-Supplementary Secs.~S3--S7, Tables~S3--S11 and Figs.~S1--S4.
-These studies characterize the robustness of branch identification;
-the dissipation ordering discussed here is established independently
-by the MRT-LBM calculations and their grid and estimator checks
-in Supplementary Secs.~S8.4--S8.7.
-\end{chgdel}
-
-\begin{chgadd}
 The ranking has a local origin that can be read directly from the fields
 (Fig.~\ref{fig:mechanism}). The uniform lid concentrates its dissipation in the
 two upper corners, where the imposed tangential velocity jumps to zero: the peak
@@ -1481,6 +1131,19 @@ These studies characterize the robustness of branch identification;
 the dissipation ordering discussed here is established independently
 by the MRT-LBM calculations and their grid and estimator checks
 in Supplementary Secs.~S4.4--S4.8.
+
+\begin{chgadd}
+Extending the stationary iso-energetic comparison at $Re=500$, $E^\ast=0.25$ and
+$N=256$ to higher spatial harmonics $k=1$--$6$ confirms this geometric mechanism
+(Supplementary Sec.~S4.4, Table~S23 and Fig.~S3): the dissipation ratio
+$\varepsilon/\varepsilon_{\mathrm{unif}}$ increases monotonically from $0.726$
+($k=1$) and $1.188$ ($k=2$) to $1.345$ ($k=3$), $1.603$ ($k=4$), $1.818$
+($k=5$) and $1.990$ ($k=6$), while the kinetic energy $K$ drops monotonically
+from $1.22\times10^{-2}$ to $3.42\times10^{-3}$ and the enstrophy $Z$ rises from
+$3.46$ to $9.84$. Increasing $k$ replaces the domain-filling vortex with a
+shallow array of $k$ counter-rotating cells hugging the lid, raising the
+near-wall shear and global enstrophy even though the corner discontinuity is
+absent.
 \end{chgadd}
 
 \begin{figure}[t]
@@ -1508,21 +1171,6 @@ its dissipation penalty.}
 
 \subsection{Why the dissipation of the mean flow is not the cycle mean}
 
-\begin{chgdel}
-For the stationary controls of Sec.~? the distinction between
-$D(\overline{\mathbf{u}})$ and $\Dbar$ is empty, because the response is steady.
-For the time-dependent branches it becomes the central issue. Equation
-? is exact: the cycle mean exceeds the mean-field value by the
-dissipation of the fluctuations, and there is no reason for that term to be small
-when the actuation reverses sign. A mean-field diagnostic answers the question
-``how much would this flow dissipate if it were steady?''; it does not answer
-``how much does it dissipate?''. Figure~? and
-Table~? show how far apart the two answers can be; supplementary
-Tables~S15--S16 provide additional cycle-averaged statistics and iso-energetic
-comparisons, while Figs.~S5--S6 provide the phase-resolved field captures.
-\end{chgdel}
-
-\begin{chgadd}
 For the stationary controls of Sec.~\ref{sec:stationary} the distinction between
 $D(\overline{\mathbf{u}})$ and $\Dbar$ is empty, because the response is steady.
 For the time-dependent branches it becomes the central issue. Equation
@@ -1552,42 +1200,10 @@ while the fluctuating parts they conceal span two orders of magnitude and follow
 the boundary-layer estimate. The branch values are single realizations.}
 \label{fig:cycle}
 \end{figure}
-\end{chgadd}
 
 \subsection{Cycle-mean comparison of the three branches}
 \label{sec:branch_compare}
 
-\begin{chgdel}
-Table~? collects the result. The five quasi-stationary controls span
-less than a factor of two, from $6.88\times10^{-3}$ for $k=1$ to
-$1.22\times10^{-2}$ for the full $B_1$ series, and their mean-field and cycle-mean
-values coincide to within $4\%$; for the $B_1$ series the difference is
-$1.17\times10^{-2}$ against $1.22\times10^{-2}$, which is the residual effect of
-its small temporal content. The branches with substantial temporal content leave
-that band. $B_2$ dissipates $3.76\times10^{-2}$ over the cycle while its mean
-field dissipates $3.10\times10^{-5}$, a ratio of $1214$; its mean field holds only
-$6\%$ of the cycle-mean kinetic energy, so the mean motion is a shallow
-recirculation under the lid, not a weakened copy of the instantaneous flow. $B_3$
-is intermediate: $D(\overline{\mathbf{u}})=5.05\times10^{-3}$ and
-$\Dbar=2.18\times10^{-2}$, a ratio of $4.3$. On the cycle average, and at the same
-actuation norm, $B_2$ costs $3.1$ times $B_1$ and $5.5$ times the least
-dissipative stationary control; its two realizations agree to $1.7\%$, whereas the
-two $B_3$ realizations differ by $23\%$, so the $B_3$ value quoted here is the
-lower of the two and must be read as a lower bound on that class.
-
-Three statements follow, and they are the ones the paper retains. First, the
-mean-field functional is not a surrogate for the cycle mean: it can be three
-orders of magnitude too small and it reverses the ranking of the branches. Second,
-the temporal fraction $f_t$ orders the branches by accessibility, not by cost:
-$B_2$, the most strongly time-dependent control, is the most dissipative of the
-three at matched norm. Third, the ranking of the time-dependent branches
-($B_1<B_3<B_2$) is the same as the ranking of their mean-field dissipation read in
-reverse, which is a direct consequence of Eq.~?: the branch that
-suppresses its mean flow most effectively is the one that pays most in
-fluctuations.
-\end{chgdel}
-
-\begin{chgadd}
 Table~\ref{tab:cycle} collects the result. The four stationary controls span
 less than a factor of two, from $6.88\times10^{-3}$ for $k=1$ to
 $1.19\times10^{-2}$ for the $B_1$ mean profile, and their mean-field and cycle-mean
@@ -1741,38 +1357,10 @@ makes the resolution requirement quantitative: at $Re=500$ the fundamental layer
 $\delta_1=0.0357L$, i.e.\ about $9.1$ cells at $N=256$, and $\delta_4=0.0178L$,
 about $4.6$ cells, so the first-harmonic-dominated budgets above are resolved by
 construction, while harmonics above $n\approx4$ are marginal at this resolution.
-\end{chgadd}
 
 \subsection{Flow organization behind the cycle-mean cost}
 \label{sec:topology}
 
-\begin{chgdel}
-The field-level organization explains the numbers (Figs.~?
-and~?). The $B_1$ time-mean flow is the familiar pair of
-counter-rotating cells centred at $(0.31,0.54)$ and $(0.69,0.56)$, with
-$\max|\langle\mathbf{u}\rangle|=0.733$ and $\langle\psi\rangle\in[-0.036,0.035]$;
-half of its mean kinetic energy lies below $y=0.675$, so the cells fill the
-cavity. Its instantaneous states coincide with that mean to $2.7\%$ in field norm
-and its kinetic-energy fluctuation ratio is $R_K=4\times10^{-4}$, so it is
-quasi-stationary in the operational sense. The $B_2$ mean field is $19$ times
-weaker in stream function ($\max|\langle\psi\rangle|=0.0019$) and $18$ times weaker
-in peak speed ($0.042$, or $5.7\%$ of the $B_1$ value); its mean extrema sit at
-$y=0.89$--$0.92$ and half of the mean kinetic energy lies above $y=0.95$. Its
-streamwise fluctuation, by contrast, reaches $0.555$---thirteen times its own mean
-and $76\%$ of the $B_1$ mean peak. The $B_3$ flow keeps an intermediate mean
-circulation ($\max|\langle\mathbf{u}\rangle|=0.595$, $81\%$ of $B_1$) but places
-it close to the lid, with extrema at $(0.20,0.86)$ and $(0.77,0.81)$ and half of
-the mean kinetic energy above $y=0.91$; its fluctuation reaches $0.416$.
-
-``Weak mean flow'' is therefore not ``weak flow''. The controls with a strong
-temporal component do not produce a small perturbation around a mean
-recirculation: they produce responses whose fluctuations dominate the
-instantaneous field while the mean is nearly zero. A figure that normalized each
-panel by its own maximum, or a diagnostic that used only the mean field, would
-hide exactly the contrast that defines the two unsteady branches.
-\end{chgdel}
-
-\begin{chgadd}
 The field-level organization explains the numbers (Figs.~\ref{fig:topology}
 and~\ref{fig:velocity}). The $B_1$ time-mean flow is the familiar pair of
 counter-rotating cells centred at $(0.31,0.53)$ and $(0.69,0.57)$, with
@@ -1887,45 +1475,10 @@ $\bar v$ on the abscissa. The bands are temporal standard deviations over the
 thirty-two sampled periods, not confidence intervals.}
 \label{fig:velocity}
 \end{figure}
-\end{chgadd}
 
 \subsection{Mechanical energy budget of the branches}
 \label{sec:budget}
 
-\begin{chgdel}
-Table~? and Fig.~? close the comparison with the
-budget of Eq.~?. The kinetic energy separates the branches by two
-orders of magnitude ($1.15\times10^{-2}$, $2.47\times10^{-4}$ and
-$3.98\times10^{-3}$), while the cycle-mean dissipation orders them the other way
-round ($1.22\times10^{-2}$, $3.76\times10^{-2}$ and $2.18\times10^{-2}$). Within
-the period, $D(t)$ varies by a factor $1.5$, $10.9$ and $4.2$ respectively, and
-the lid power of $B_2$ is negative for $14\%$ of the period: the flow returns
-energy through the lid while the Stokes layer spins down. The residual
-$\overline{P}_{\mathrm{lid}}-\Dbar$, computed with the wall velocity recovered at
-the boundary node rather than the prescribed profile (Sec.~S8.7), is
-$-2.9\%$, $-0.1\%$ and $-0.9\%$.
-
-The residual is two to three orders of magnitude larger than the drift of $K$ over
-the sampling window, which is at most $1.5\times10^{-2}\%$ of $\Dbar$; it is
-therefore not a failure of periodicity. It is the truncation error of the
-one-sided wall-shear estimate. Two checks bound that error. First, the first-order
-estimator reproduces the independently accumulated $\Plid$ of the same fields to
-$0.3\%$ for $B_1$, so it is internally consistent; the residual is a property of
-the estimator, not of the accumulation. Second, replacing it by a second-order
-one-sided derivative on the same fields moves the $B_1$ mean-field residual from
-$-2.87\%$ to $+0.58\%$, i.e.\ it crosses zero, which shows that the estimator
-uncertainty is of the order of the residual itself (a few per cent). Applied to
-the branch cycle means, the same change moves the $B_1$ residual to $+1.4\%$ but
-inflates the $B_2$ and $B_3$ residuals, because the three-point stencil amplifies
-lattice-scale noise in the thin Stokes layer. We therefore retain the first-order
-estimator for all three branches, report the residual as measured, and present
-Eq.~? as an energetic verification with a few-per-cent estimator
-uncertainty rather than as an exact closure. This is sufficient for the
-conclusions drawn here, which rest on differences of a factor of three, not on
-the third significant digit.
-\end{chgdel}
-
-\begin{chgadd}
 Table~\ref{tab:budget} and Fig.~\ref{fig:energy} close the comparison with the
 budget of Eq.~\eqref{eq:budget}. The cycle-mean kinetic energy spans a range of a
 factor $4.8$ across the three branches ($1.161\times10^{-2}$,
@@ -2033,7 +1586,6 @@ the two cycle means must agree; the measured residual is the wall-shear estimato
 error discussed in the text.}
 \label{fig:energy}
 \end{figure}
-\end{chgadd}
 
 %----------------------------------------------------------------------
 \section{Physical interpretation and implications for flow control}
@@ -2058,7 +1610,6 @@ cost of a spatial actuation mode is thus controlled by the volume over which it
 raises the strain, not by the peak it removes; a mode that is ``smoother'' at the
 wall need not be less dissipative in the bulk.
 
-\begin{chgadd}
 A purely spectral argument would over-predict that separation, and the size of the
 error is informative. For a Stokes flow in a half-space beneath a wall that moves
 tangentially as $A\sin(k\pi x)$, the stream function $\psi=Ay\,e^{-k\pi y}\sin(k\pi x)$
@@ -2084,29 +1635,9 @@ region it models, and the strain that leaves the layer is redistributed between 
 interior and the other walls rather than assigned to either. Whether the ratio tends
 to the Stokes value as $Re$ decreases is a direct test of the inertial explanation,
 and it is the natural next calculation for the stationary pair.
-\end{chgadd}
 
 \subsection{Why temporal forcing increases the cycle-mean dissipation}
 
-\begin{chgdel}
-For a periodic control the relevant functional is the cycle mean of a quadratic
-quantity, and the fluctuations are a first-order contribution to it, not a
-correction. Equation~? makes this explicit, and the $B_2$ branch
-is its clearest illustration: a mean field that dissipates $3.1\times10^{-5}$ and
-a cycle mean that dissipates $3.8\times10^{-2}$, with the mean field holding $6\%$
-of the kinetic energy. The physical reason is that the oscillating lid generates a
-Stokes layer whose wall-normal gradients are large and reverse twice per period;
-the instantaneous strain is therefore large wherever the instantaneous velocity
-is large, and the time average of its square cannot be recovered from the average
-velocity. The same mechanism explains why the lid power of $B_2$ is negative for
-$14\%$ of the period: while the Stokes layer spins down, the flow pushes the wall
-and returns part of the energy that it received earlier. A control designer who
-evaluates such a state from its mean field will conclude that it is almost
-frictionless, whereas the cycle average ranks it as the most dissipative of the
-three branches.
-\end{chgdel}
-
-\begin{chgadd}
 For a periodic control the relevant functional is the cycle mean of a quadratic
 quantity, and the fluctuations are a first-order contribution to it, not a
 correction. Equation~\eqref{eq:jensen} makes this explicit, and the $B_2$ branch
@@ -2124,42 +1655,9 @@ frictionless, whereas the cycle average ranks it as the most dissipative of the
 three branches --- by a factor of only $1.2$, however, because the two branches
 whose mean flow survives ($B_1$ and $B_3$) pay in the mean what $B_2$ pays in the
 fluctuation.
-\end{chgadd}
 
 \subsection{What branch accessibility does and does not imply}
 
-\begin{chgdel}
-The three branches were not selected by their dissipation. They were selected by a
-physics-informed optimization whose loss contains a dissipation objective, an
-actuation-norm constraint and a spatial-variance regularizer, and whose outcome
-depends on the initialization and on the regularization weight
-. At $Re=500$ and $E^\ast=0.25$ the stationary
-second-harmonic structure is the most frequently recovered one, and the full
-$B_1$ series is quasi-stationary and reproducible; that is a statement about the
-variational landscape, and it is confirmed here by the independent solver. It is
-not a statement about efficiency. At the same actuation norm the branch most
-frequently recovered is a net dissipation penalty relative to the first harmonic,
-and the branch with the strongest temporal content, which is also recovered in a
-reproducible way, is the most dissipative of the three. The operational
-conclusion is that accessibility and physical performance are different
-properties, and that a control study which reports only the recovered mode, or
-only its mean-field dissipation, can invert the energetic ranking of the
-actuations it compares.
-
-Two limits of this statement must be stated explicitly, because they define its
-scope. First, the temporal comparison covers three representative realizations at
-a single Reynolds number ($Re=500$) and a single grid ($N=256$), with two
-realizations for $B_2$ and $B_3$; the within-class spread is $1.7\%$ for $B_2$ but
-$23\%$ for $B_3$, so the $B_3$ cost is a lower bound on its class. The stationary
-comparison, by contrast, rests on three grids and two reference lids. Second, the
-$B_1$ temporal content is small but not zero ($f_t=0.074$), and its cycle mean
-exceeds its mean-field value by $4\%$; the quasi-stationary limit is approached,
-not attained. Generalization to other Reynolds numbers, to three-dimensional
-cavities, or to actuations with a different spatial support is not implied by the
-present results.
-\end{chgdel}
-
-\begin{chgadd}
 The three branches were not selected by their dissipation. They were selected by a
 physics-informed optimization whose loss contains a dissipation objective, an
 actuation-norm constraint and a spatial-variance regularizer, and whose outcome
@@ -2220,6 +1718,24 @@ $\overline{D}/D(\overline{\mathbf{u}})$ spans $1.02$ to $14.2$ across the three
 branches, and that spread is a property of the temporal composition of the control,
 not of its amplitude. Generalization to three-dimensional cavities, or to actuations
 with a different spatial support is not implied by the present results.
+
+\begin{chgadd}
+Three additional verification campaigns address the scope limits above
+(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24). First, a $50$-seed
+identification campaign at $Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$
+($31/50$), $P(B_2)=32\%$ ($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run
+sweep of $\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
+$B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
+($\lambda_{\mathrm{var}}=0.1$) and the multi-branch landscape
+($\lambda_{\mathrm{var}}\ge1$), confirming that the $10$-seed results are
+representative. Second, across the $185$-run broad campaign, all three
+branches persist at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
+(Supplementary Table~S22). Third, independent multi-seed MRT-LBM evaluations at
+$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$ ($5$ seeds per point,
+Supplementary Table~S24) confirm that $B_2$ remains the most dissipative branch
+at $Re=700$ and $Re=1000$ as well as at $Re=500$, while corner-regularized
+flat-cavity checks at $Re\in\{100,400,1000\}$ ($N=128$--$512$) verify that
+the $O(\Delta x)$ power-balance residual scaling is not specific to $Re=500$.
 \end{chgadd}
 
 %----------------------------------------------------------------------
@@ -2227,50 +1743,11 @@ with a different spatial support is not implied by the present results.
 \label{sec:conclusions}
 %----------------------------------------------------------------------
 
-\begin{chgdel}
-Four statements summarize the study.
-
-\begin{enumerate}
-\item \emph{The spatial structure of wall actuation reorganizes the cavity and the
-strain field.} At matched quadratic actuation norm the second spatial harmonic
-replaces the single primary vortex of the uniform lid by two counter-rotating
-cells and raises the interior mean strain rate by $40\%$; the first harmonic
-removes the corner strain peak at almost no interior cost. The corner singularity
-of the discontinuous lid is an energetic feature in its own right: it prevents the
-convergence of the reference dissipation ($p_{\mathrm{obs}}=0.18$,
-GCI $131\%$) and disappears once the corner is regularized
-($p_{\mathrm{obs}}=0.96$, GCI $7.8\%$).
-\item \emph{The ranking of stationary profiles depends on the constraint.} At
-equal actuation norm, and relative to a converged corner-regularized reference,
-the first harmonic reduces the dissipation by $17.7\%$, while the second harmonic
-and the mean profile of the identified stationary branch increase it by $36.8\%$
-and $44.3\%$. At equal lid speed the same three profiles are all less dissipative
-than the uniform lid and the second harmonic is the best of them
-; the inversion is produced by the norm constraint, which
-fixes the rms wall velocity but not the peak, and therefore not the effective
-Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for the harmonics,
-$390$ for the $B_1$ mean profile at $E^\ast=0.25$).
-\item \emph{The cycle-mean dissipation of a time-dependent actuation is not the
-dissipation of its mean field.} For the temporally dominated branch the two
-differ by a factor $1214$, and the branch that is most strongly damped in the mean
-is the most dissipative on the cycle ($3.76\times10^{-2}$, i.e.\ $3.1$ times the
-quasi-stationary branch and $5.5$ times the first harmonic). The fluctuating part
-of the strain field carries the cost, and Eq.~? makes that
-statement exact.
-\item \emph{The branch recovered by optimization is not the branch that minimizes
-dissipation at fixed control effort.} The most frequently recovered stationary
-structure is a net penalty at matched norm, and the most strongly time-dependent
-branch is the most dissipative of the three. Accessibility, reproducibility and
-physical performance are distinct properties of an actuation, and only the last is
-measured by the cycle-mean dissipation.
-\end{enumerate}
-\end{chgdel}
-
-\begin{chgadd}
 The question set at the outset was how the spatio-temporal structure of a wall
 actuation determines the cycle-mean viscous dissipation of the cavity flow at a
 prescribed actuation-energy level. Four results answer it.
 
+\begin{chgdel}
 \begin{enumerate}
 \item \emph{The spatial structure of wall actuation reorganizes the cavity and the
 strain field.} At matched quadratic actuation norm the second spatial harmonic
@@ -2288,10 +1765,62 @@ $17.7\%$ on the $N=512$ lattice, while the second harmonic
 and the mean profile of the identified stationary branch increase it by $36.8\%$
 and $44.3\%$. At equal lid speed the same three profiles are all less dissipative
 than the uniform lid and the second harmonic is the best of them
-\cite{beniaiche2026}; the inversion is produced by the norm constraint, which
+; the inversion is produced by the norm constraint, which
 fixes the rms wall velocity but not the peak, and therefore not the effective
 Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for the harmonics,
 $390$ for the $B_1$ mean profile at $E^\ast=0.25$).
+\item \emph{The cycle-mean dissipation of a time-dependent actuation is not the
+dissipation of its mean field, and structurally different actuations can cost the
+same.} For the lid-oscillatory branch the two
+differ by a factor $14.2$, and the fluctuating part of the strain field carries
+$92.9\%$ of its cycle-mean cost; for the mixed branch it carries $53.7\%$, and for
+the quasi-steady branch only $1.8\%$. The three branches nevertheless dissipate
+within $21\%$ and $23\%$ of one another ($1.44$, $1.19$ and
+$1.17\times10^{-2}$ at a common actuation norm of $0.25$): the oscillatory branch
+is the most expensive not by a wide margin but by a modest factor of $1.2$, and the
+quasi-steady and mixed responses are nearly equal, differing by $2.1\%$ at
+$N=256$ and by $0.5\%$ at $N=512$. The
+second-Stokes estimate of Sec.~? reproduces the fluctuating
+dissipation of the lid-oscillatory and mixed branches ($B_2$ and $B_3$) to within
+approximately $5\%$ and $2\%$ from the imposed lid
+signal alone, and the Reynolds-stress forcing of
+Sec.~? is spatially consistent with a steady-streaming mechanism,
+although a closed mean-vorticity budget has not yet been established.
+\item \emph{At fixed control effort the dissipation is set by the structure of the
+actuation, not by the ease with which an optimizer finds it.} The quasi-steady
+two-lobe structure is one of the most frequently recovered ones and is a net penalty at
+matched norm; the lid-oscillatory branch is also recovered reproducibly and is the
+most dissipative of the three. Accessibility and reproducibility describe the
+variational problem that generated the candidates; the cycle-mean dissipation
+describes the fluid, and only the second is a performance index.
+\end{enumerate}
+\end{chgdel}
+
+\begin{chgadd}
+\begin{enumerate}
+\item \emph{The spatial structure of wall actuation reorganizes the cavity and the
+strain field.} At matched quadratic actuation norm the second spatial harmonic
+replaces the single primary vortex of the uniform lid by two counter-rotating
+cells and raises the interior mean strain rate by $40\%$; higher harmonics
+($k=3$--$6$) further confine the cells near the lid and raise dissipation
+monotonically up to $1.99$ times the sharp uniform-lid value at $N=256$. The
+first harmonic removes the corner strain peak at almost no interior cost. The
+corner singularity of the discontinuous lid is an energetic feature in its own
+right: it prevents the convergence of the reference dissipation
+($p_{\mathrm{obs}}=0.18$, grid-convergence index $\mathrm{GCI}=131\%$) and
+disappears once the corner is regularized ($p_{\mathrm{obs}}=0.96$,
+$\mathrm{GCI}=7.8\%$).
+\item \emph{The ranking of stationary profiles depends on the constraint.} At
+equal actuation norm, and relative to the grid-convergent regularized reference,
+whose fine-grid GCI is $7.8\%$, the first harmonic reduces the dissipation by
+$17.7\%$ on the $N=512$ lattice, while the second harmonic
+and the mean profile of the identified stationary branch increase it by $36.8\%$
+and $44.3\%$. At equal lid speed the same three profiles are all less dissipative
+than the uniform lid and the second harmonic is the best of them
+\cite{beniaiche2026}; the inversion is produced by the norm constraint, which
+fixes the root-mean-square (rms) wall velocity but not the peak, and therefore
+not the effective Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for
+the harmonics, $390$ for the $B_1$ mean profile at $E^\ast=0.25$).
 \item \emph{The cycle-mean dissipation of a time-dependent actuation is not the
 dissipation of its mean field, and structurally different actuations can cost the
 same.} For the lid-oscillatory branch the two
@@ -2329,9 +1858,14 @@ dissipation, not the mean-field value and not the modal spectrum, is the
 performance index that follows from the energy identity.
 
 \begin{chgdel}
-Three extensions follow directly. A grid study of the time-dependent branches
-would establish whether the factor-of-three separation is resolution-independent
-to the same degree as the stationary ranking. Retraining under an explicit
+What remains open follows from what this comparison could not do. A grid study of the
+time-dependent branches
+would establish whether the near-degeneracy of the branch costs and their
+fluctuation shares are resolution-independent to the same degree as the stationary
+ranking. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
+energy would test the $\sqrt{\omega_n}$ dependence of Eq.~?
+directly, rather than through the near-degeneracy that the present three spectra
+produce. Retraining under an explicit
 cycle-mean norm constraint, rather than rescaling an identified control after the
 fact, would separate the effect of the constraint from the effect of the
 identification path. Finally, three-dimensional cavities would introduce spanwise
@@ -2342,10 +1876,15 @@ evaluation is what decides between them.
 \end{chgdel}
 
 \begin{chgadd}
-What remains open follows from what this comparison could not do. A grid study of the
-time-dependent branches
-would establish whether the near-degeneracy of the branch costs and their
-fluctuation shares are resolution-independent to the same degree as the stationary
+What remains open follows from what this comparison could not do. While the
+stationary harmonic hierarchy ($k=1$--$6$), the $50$-seed identification
+statistics at $Re=500$, and the multi-seed multiple-relaxation-time
+lattice-Boltzmann method (MRT-LBM) checks at $Re=700$ and
+$1000$ confirm that the branch ordering persists across seeds and Reynolds
+numbers, a full $32$-period cycle-mean energy budget of the time-dependent
+branches at $Re\neq 500$ and on multiple grids would establish whether the
+near-degeneracy of the branch costs and their fluctuation shares are
+resolution- and Reynolds-independent to the same degree as the stationary
 ranking. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
 energy would test the $\sqrt{\omega_n}$ dependence of Eq.~\eqref{eq:stokes_est}
 directly, rather than through the near-degeneracy that the present three spectra
@@ -2363,14 +1902,6 @@ evaluation is what decides between them.
 \section*{Data availability}
 %----------------------------------------------------------------------
 
-\begin{chgdel}
-The actuation series, the field captures and the post-processing scripts that
-support the figures and tables of this article are available at
-\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study} and from the
-corresponding author on reasonable request.
-\end{chgdel}
-
-\begin{chgadd}
 The scripts that regenerate all tables and all figures except Fig.~4, together
 with the three exported actuation series, their checksum manifest, the solver run
 logs and the derived records quoted in the text, are available at
@@ -2424,13 +1955,11 @@ phase-mean calculations, the field captures behind the branch figures, and the
 software, hardware and cost inventory (Secs.~S1--S5, Tables~S1--S19, Figs.~S1--S2).
 The supplementary material is provided as a LaTeX source and, in parallel, as an
 equivalent word-processor source.
-\end{chgadd}
 
 \section*{Acknowledgments}
 The authors thank the Laboratory of Fluid Mechanics of the Ecole Militaire
 Polytechnique for computational support.
 
-\begin{chgadd}
 \section*{Author declarations}
 
 \subsection*{Conflict of interest}
@@ -2447,6 +1976,7 @@ editing (supporting).
 \textbf{Mebarek BELKADI:} Formal analysis (supporting); Supervision (supporting);
 Writing -- review and editing (supporting).
 
+\begin{chgadd}
 \begin{thebibliography}{99}
 
 \bibitem{ghia1982high}

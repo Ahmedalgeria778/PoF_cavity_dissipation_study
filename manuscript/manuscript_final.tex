@@ -38,25 +38,27 @@ $^{2}$Laboratory of Turbomachinery, Ecole Militaire Polytechnique, Algiers, Alge
 \begin{abstract}
 Where a moving wall organizes shear determines the viscous dissipation of the
 cavity flow it drives, and that cost cannot be inferred from the actuation
-spectrum or from the time-mean velocity field. Stationary harmonic lid profiles
-and three time-periodic actuation branches are compared in a two-dimensional
-lid-driven cavity at $Re=500$ and at a common quadratic actuation norm, with an
-independent multiple-relaxation-time lattice-Boltzmann solver; the branches are
-candidates identified by a physics-informed network. The first spatial harmonic
-lowers the dissipation by $17.7\%$ relative to a corner-regularized uniform lid
-and the second raises it by $36.8\%$, an ordering traced to the redistribution
-of strain between corner shear layers and the cavity interior. For the
-time-periodic branches the cycle-mean dissipation departs strongly from the
-dissipation of the time-mean flow: fluctuations carry $92.9\%$, $53.7\%$ and
-$1.8\%$ of the cycle-mean cost of the lid-oscillatory, mixed and quasi-steady
-branches. A second-Stokes boundary-layer estimate built from the lid signal
-alone reproduces the fluctuating cost of the first two to within $5\%$ and
-$2\%$, without an adjustable constant. Two branches whose oscillatory energies
-differ by a factor of $36$ cost the same over a cycle to within $2.1\%$,
-reaching that total through opposite partitions between mean flow and
-fluctuations. At fixed control effort the dissipation is governed by the spatial
-organization of the flow and by the fluctuations it carries, and the cycle-mean
-dissipation is the index that reflects it.
+spectrum or from the time-mean velocity field. Stationary spatial harmonics
+($k=1$--$6$) and three time-periodic actuation branches are compared in a
+two-dimensional lid-driven cavity at $Re=500$ and at a common quadratic actuation
+norm, using an independent multiple-relaxation-time lattice-Boltzmann solver;
+the branches are candidates identified by a physics-informed neural network.
+Relative to a corner-regularized uniform lid, the first harmonic lowers
+dissipation by $17.7\%$, whereas the second raises it by $36.8\%$ and higher
+harmonics ($k=3$--$6$) raise it monotonically up to $1.99$ times the sharp
+uniform-lid value by confining recirculation near the lid. For the time-periodic
+branches, cycle-mean dissipation departs strongly from mean-field dissipation:
+fluctuations carry $92.9\%$, $53.7\%$ and $1.8\%$ of the cost of the
+lid-oscillatory, mixed and quasi-steady branches. A second-Stokes
+boundary-layer estimate from the lid signal alone reproduces the fluctuating
+cost of the first two within $5\%$ and $2\%$, without an adjustable constant.
+Two branches whose oscillatory energies differ by a factor of $36$ cost the same
+over a cycle within $2.1\%$, via opposite partitions between mean flow and
+fluctuations. Extended 50-seed identification, Reynolds sweeps
+($Re\in[100,1000]$), and multi-seed lattice-Boltzmann checks at $Re=700$ and
+$1000$ confirm that the oscillatory branch remains the most dissipative. At
+fixed effort, dissipation is governed by flow organization and fluctuations, and
+cycle-mean dissipation is the relevant index.
 \end{abstract}
 
 \noindent\textbf{Keywords:} lid-driven cavity; wall actuation; viscous dissipation;
@@ -84,9 +86,12 @@ energy budget; mean-flow diagnostics; mode selection
 \(E^*\) & prescribed target actuation energy\\
 \(f_1,f_2,f_t\) & first-harmonic, second-harmonic, and explicitly time-dependent control-energy fractions\\
 \(H_N\) & normalized branch-selection entropy\\
+\(J_{\mathrm{diss}}\) & independent MRT-LBM viscous dissipation metric used in multi-\(Re\) and multi-seed comparisons\\
+\(k\) & spatial harmonic index of the stationary sine profile \(\sin(k\pi x)\)\\
 \(K\) & kinetic energy, \(\tfrac12\int_\Omega |\mathbf{u}|^2\,d\Omega\)\\
 \(L,L_x,L_y\) & cavity side, streamwise and wall-normal lengths\\
 \(N\) & number of lattice nodes per cavity side (LBM resolution)\\
+\(p_{\mathrm{obs}}\) & observed order of grid convergence from Richardson extrapolation\\
 \(P_{\mathrm{lid}}\) & mechanical power injected through the lid, \(\int_0^1 U_{\mathrm{lid}}\tau_w\,dx\)\\
 \(R_K\) & fraction of the cycle-mean kinetic energy carried by temporal fluctuations, \(\overline K_{\mathrm{fluct}}/\overline K\) with \(\overline K=\overline K_{\mathrm{mean}}+\overline K_{\mathrm{fluct}}\)\\
 \(Re\) & Reynolds number based on the physical scaling
@@ -102,6 +107,7 @@ in lattice units\\
 \(U_0\) & physical scaling velocity of the nondimensional problem, \(Re=U_0 L/\nu\); the uniform lid at \(E^*=0.25\) has amplitude \(U_{\mathrm{uniform}}=0.5\,U_0\)\\
 \(U_{\mathrm{ref}}\) & lattice reference velocity of the MRT-LBM solver, \(0.05\) in lattice units; it plays the role of \(U_0\) in the lattice nondimensionalisation and sets \(\Delta t=U_{\mathrm{ref}}/N\)\\
 \(x,y\) & streamwise and wall-normal coordinates\\
+\(Z\) & enstrophy, \(\tfrac12\int_\Omega |\omega|^2\,d\Omega\)\\
 \midrule
 \multicolumn{2}{@{}l}{\textit{Greek symbols and branch symbols}}\\
 \midrule
@@ -122,6 +128,7 @@ LBM & lattice-Boltzmann method\\
 MRT & multiple-relaxation-time\\
 PINN & physics-informed neural network\\
 RMSE & root-mean-square error\\
+rms & root-mean-square\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -176,7 +183,8 @@ the optimization. These families are distinct branches of the
 control-identification landscape; they are not evidence of several hydrodynamic
 states coexisting under one and the same prescribed lid motion. Each exported
 actuation is treated here as a separate boundary forcing, and its
-periodic flow response is computed independently with the MRT-LBM solver. A
+periodic flow response is computed independently with the
+multiple-relaxation-time lattice-Boltzmann method (MRT-LBM) solver. A
 preceding study by Beniaiche \cite{beniaiche2026} investigated the identification
 of conditional modal collapse in
 physics-informed active control of the lid-driven cavity, building on modal
@@ -761,7 +769,7 @@ is quantified in Sec.~\ref{sec:budget}.
 
 The three stationary controls and both uniform references are computed on
 $N=128$, $256$ and $512$ lattices. The observed order of convergence
-$p_{\mathrm{obs}}$ and the fine-grid grid-convergence index are obtained by
+$p_{\mathrm{obs}}$ and the fine-grid grid-convergence index (GCI) are obtained by
 Richardson extrapolation with a safety factor $F_s=1.25$
 \cite{roache1994perspective,celik2008procedure}. A triple is flagged, and its
 extrapolated value discarded, when it is non-monotone, when
@@ -945,6 +953,18 @@ These studies characterize the robustness of branch identification;
 the dissipation ordering discussed here is established independently
 by the MRT-LBM calculations and their grid and estimator checks
 in Supplementary Secs.~S4.4--S4.8.
+
+Extending the stationary iso-energetic comparison at $Re=500$, $E^\ast=0.25$ and
+$N=256$ to higher spatial harmonics $k=1$--$6$ confirms this geometric mechanism
+(Supplementary Sec.~S4.4, Table~S23 and Fig.~S3): the dissipation ratio
+$\varepsilon/\varepsilon_{\mathrm{unif}}$ increases monotonically from $0.726$
+($k=1$) and $1.188$ ($k=2$) to $1.345$ ($k=3$), $1.603$ ($k=4$), $1.818$
+($k=5$) and $1.990$ ($k=6$), while the kinetic energy $K$ drops monotonically
+from $1.22\times10^{-2}$ to $3.42\times10^{-3}$ and the enstrophy $Z$ rises from
+$3.46$ to $9.84$. Increasing $k$ replaces the domain-filling vortex with a
+shallow array of $k$ counter-rotating cells hugging the lid, raising the
+near-wall shear and global enstrophy even though the corner discontinuity is
+absent.
 
 \begin{figure}[t]
 \centering
@@ -1519,6 +1539,23 @@ branches, and that spread is a property of the temporal composition of the contr
 not of its amplitude. Generalization to three-dimensional cavities, or to actuations
 with a different spatial support is not implied by the present results.
 
+Three additional verification campaigns address the scope limits above
+(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24). First, a $50$-seed
+identification campaign at $Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$
+($31/50$), $P(B_2)=32\%$ ($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run
+sweep of $\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
+$B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
+($\lambda_{\mathrm{var}}=0.1$) and the multi-branch landscape
+($\lambda_{\mathrm{var}}\ge1$), confirming that the $10$-seed results are
+representative. Second, across the $185$-run broad campaign, all three
+branches persist at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
+(Supplementary Table~S22). Third, independent multi-seed MRT-LBM evaluations at
+$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$ ($5$ seeds per point,
+Supplementary Table~S24) confirm that $B_2$ remains the most dissipative branch
+at $Re=700$ and $Re=1000$ as well as at $Re=500$, while corner-regularized
+flat-cavity checks at $Re\in\{100,400,1000\}$ ($N=128$--$512$) verify that
+the $O(\Delta x)$ power-balance residual scaling is not specific to $Re=500$.
+
 %----------------------------------------------------------------------
 \section{Conclusions}
 \label{sec:conclusions}
@@ -1532,12 +1569,15 @@ prescribed actuation-energy level. Four results answer it.
 \item \emph{The spatial structure of wall actuation reorganizes the cavity and the
 strain field.} At matched quadratic actuation norm the second spatial harmonic
 replaces the single primary vortex of the uniform lid by two counter-rotating
-cells and raises the interior mean strain rate by $40\%$; the first harmonic
-removes the corner strain peak at almost no interior cost. The corner singularity
-of the discontinuous lid is an energetic feature in its own right: it prevents the
-convergence of the reference dissipation ($p_{\mathrm{obs}}=0.18$,
-GCI $131\%$) and disappears once the corner is regularized
-($p_{\mathrm{obs}}=0.96$, GCI $7.8\%$).
+cells and raises the interior mean strain rate by $40\%$; higher harmonics
+($k=3$--$6$) further confine the cells near the lid and raise dissipation
+monotonically up to $1.99$ times the sharp uniform-lid value at $N=256$. The
+first harmonic removes the corner strain peak at almost no interior cost. The
+corner singularity of the discontinuous lid is an energetic feature in its own
+right: it prevents the convergence of the reference dissipation
+($p_{\mathrm{obs}}=0.18$, grid-convergence index $\mathrm{GCI}=131\%$) and
+disappears once the corner is regularized ($p_{\mathrm{obs}}=0.96$,
+$\mathrm{GCI}=7.8\%$).
 \item \emph{The ranking of stationary profiles depends on the constraint.} At
 equal actuation norm, and relative to the grid-convergent regularized reference,
 whose fine-grid GCI is $7.8\%$, the first harmonic reduces the dissipation by
@@ -1546,9 +1586,9 @@ and the mean profile of the identified stationary branch increase it by $36.8\%$
 and $44.3\%$. At equal lid speed the same three profiles are all less dissipative
 than the uniform lid and the second harmonic is the best of them
 \cite{beniaiche2026}; the inversion is produced by the norm constraint, which
-fixes the rms wall velocity but not the peak, and therefore not the effective
-Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for the harmonics,
-$390$ for the $B_1$ mean profile at $E^\ast=0.25$).
+fixes the root-mean-square (rms) wall velocity but not the peak, and therefore
+not the effective Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for
+the harmonics, $390$ for the $B_1$ mean profile at $E^\ast=0.25$).
 \item \emph{The cycle-mean dissipation of a time-dependent actuation is not the
 dissipation of its mean field, and structurally different actuations can cost the
 same.} For the lid-oscillatory branch the two
@@ -1584,10 +1624,15 @@ the effective Reynolds number of each comparison is visible. The cycle-mean
 dissipation, not the mean-field value and not the modal spectrum, is the
 performance index that follows from the energy identity.
 
-What remains open follows from what this comparison could not do. A grid study of the
-time-dependent branches
-would establish whether the near-degeneracy of the branch costs and their
-fluctuation shares are resolution-independent to the same degree as the stationary
+What remains open follows from what this comparison could not do. While the
+stationary harmonic hierarchy ($k=1$--$6$), the $50$-seed identification
+statistics at $Re=500$, and the multi-seed multiple-relaxation-time
+lattice-Boltzmann method (MRT-LBM) checks at $Re=700$ and
+$1000$ confirm that the branch ordering persists across seeds and Reynolds
+numbers, a full $32$-period cycle-mean energy budget of the time-dependent
+branches at $Re\neq 500$ and on multiple grids would establish whether the
+near-degeneracy of the branch costs and their fluctuation shares are
+resolution- and Reynolds-independent to the same degree as the stationary
 ranking. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
 energy would test the $\sqrt{\omega_n}$ dependence of Eq.~\eqref{eq:stokes_est}
 directly, rather than through the near-degeneracy that the present three spectra

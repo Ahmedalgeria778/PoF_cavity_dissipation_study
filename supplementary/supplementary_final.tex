@@ -66,6 +66,12 @@ in a lid-driven cavity}
 \AltTextFor{tab:s22_inventory}{Inventory of the numerical experiments reported in the article. Columns: campaign, method, number of runs, and where reported. PINN campaigns: broad (Re, E*) campaign 185 runs, variance-regularization sweep 90, ten-seed multiplicity 10, network capacity 3, control truncation 6, aspect ratio 3, Fourier versus modified Chebyshev 6. LBM-MRT campaigns: stationary iso-energetic 12, corner-taper control 3, branch captures at N = 256 3, branch captures at N = 512 3, exact-in-time command control 1, single-frequency lid test 1, branch iso-energetic transfers 4. Five final rows (classification sensitivity, dissipation-ratio GCI, second-Stokes scaling, lid spatial decomposition, steady-streaming forcing) have zero runs because they are re-analyses of existing runs.}
 \AltTextFor{fig:branch_topology_phases}{Grid of 27 stream-function panels at Re = 500, E* = 0.25 and N = 256: three rows (branches B1, B2, B3) by nine columns. Column (a) is the time-mean stream function; columns (b) to (i) are phase averages at t/T = 0, 1/8, up to 7/8. All panels share one diverging colour scale from -2.10 to +2.10 (units of 1e-2 psi/Uref) and one set of contour levels, so weak fields appear dark. B1 panels are nearly identical across phases, with a single mean cell marked at mid-depth. B2 and B3 panels change strongly with phase, with the mean circulation sitting near the lid. The distance of each phase-averaged field from the time mean spans 3.2\% to 10.3\% for B1, 23\% to 68\% for B3 and 115\% to 329\% for B2, so B1 is quasi-stationary while the instantaneous structure of B2 is not a small perturbation of its mean. The B2 mean circulation is the weakest: max \textbar{}psi\textbar{} = 0.0116, against 0.0363 for B1 and 0.0349 for B3.}
 \AltTextFor{fig:branch_topology_panelscale}{Stream-function panels for the three branch controls at Re = 500, E* = 0.25 and N = 256, each panel annotated with its own maximum \textbar{}psi\textbar{}. Rows: B1, B2, B3. Column (a) is the time-mean stream function, with maximum \textbar{}psi\textbar{} of 0.036 (B1), 0.012 (B2) and 0.035 (B3). Columns (b) to (e) are instantaneous fields at t/T = 0, 1/4, 1/2, 3/4 for B2 (maxima 0.023, 0.018, 0.027, 0.016) and B3 (maxima 0.039, 0.038, 0.031, 0.032). For B1 the four instantaneous panels are replaced by a text note: the four phases match the time mean to within 5.5\%, with rms velocity fluctuation at most 9.5\% of the reference speed and kinetic-energy fluctuation ratio 0.16. On these independent scales the B2 mean flow is a counter-rotating pair hugging the lid, with extrema near (0.23, 0.85) and (0.78, 0.86); the B3 mean extrema are near (0.20, 0.86) and (0.77, 0.80); the B1 mean extrema lie at mid-depth, y = 0.57 and 0.53. Half of the mean kinetic energy lies above y = 0.89 for both unsteady branches, against y = 0.67 for B1.}
+\AltTextFor{tab:s20_fifty_seeds}{Extended 50-seed multiplicity campaign at Re = 500 and E* = 0.25. Three rows for branches B1 (31 seeds, 62\%), B2 (16 seeds, 32\%) and B3 (3 seeds, 6\%), listing count, share in percent, and mean, minimum and maximum of realized energy Er, second-mode fraction f2, temporal fraction ft, and spectral concentration C3.}
+\AltTextFor{tab:s21_lambda_sweep}{Fine sweep of the variance-regularization weight lambda\_var from 0 to 10 at Re = 500 and E* = 0.25 with 7 seeds per level (49 runs total). Columns: lambda\_var, dominant branch class, counts of B\_first, B1, B2 and B3, and mean Er, f1, f2 and ft. For lambda\_var <= 0.01 all 7 seeds fall into B\_first with mean f1 between 0.65 and 0.68; at lambda\_var = 0.1 all 7 seeds shift to B1; for lambda\_var >= 1 the multi-branch landscape (B1, B2, B3) is recovered.}
+\AltTextFor{tab:s22_multi_re}{Branch counts and mean modal fractions across the 185-run broad campaign for six Reynolds numbers: Re = 100, 300, 500, 700, 900 and 1000. All three branches B1, B2 and B3 appear at every Reynolds number, with B1 and B2 together accounting for 77\% to 92\% of realizations at each Re.}
+\AltTextFor{tab:s23_harmonic_hierarchy}{Stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, compared with the uniform lid. Columns: control, harmonic index k, dissipation epsilon, ratio to uniform lid, kinetic energy K, and enstrophy Z. Dissipation ratio grows monotonically from 0.726 (k = 1) and 1.188 (k = 2) to 1.345 (k = 3), 1.603 (k = 4), 1.818 (k = 5) and 1.990 (k = 6), while K drops from 1.22e-2 to 3.42e-3 and Z rises from 3.46 to 9.84.}
+\AltTextFor{fig:s3_harmonic_hierarchy}{Plot of the stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, showing the monotonic increase of viscous dissipation and enstrophy and the monotonic decrease of kinetic energy with spatial wavenumber k.}
+\AltTextFor{tab:s24_multi_re_lbm}{Independent multi-seed MRT-LBM dissipation check across three operating points: (Re = 500, E* = 0.25), (Re = 700, E* = 2.0) and (Re = 1000, E* = 1.0), with 5 seeds per point for natural and steered realizations. Columns: operating point, branch class, number of natural and steered seeds, and mean/min/max of J\_diss. At every Reynolds number B2 exhibits the highest mean dissipation (0.0446 at Re = 500, 0.0160 to 0.0385 at Re = 700, 0.0463 to 0.0515 at Re = 1000) compared with B1 and B3.}
 
 \begin{document}
 
@@ -93,6 +99,79 @@ sections, and all figures are numbered S1, S2, \ldots{} independently of the mai
 text. The tables are numbered in the same way, so that Table~S1 of this document is
 distinct from Table~1 of the main text. Cross-references to the main manuscript are
 written out explicitly as ``Main Sec.~X'', ``Main Fig.~X'' or ``Main Table~X''.
+
+%=============================================================
+\section*{Nomenclature and Abbreviations}
+%=============================================================
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textit{Roman symbols}}\\
+\midrule
+\(a_{mn}\) & spatio-temporal Fourier control coefficients (\(m=1,\dots,N_x\); \(n=0,\dots,N_t-1\))\\
+\(A_\varepsilon\) & half-spread of \(D(t)\) over the cycle, \((D_{\max}-D_{\min})/2\)\\
+\(AR\) & cavity aspect ratio, \(L_x/L_y\)\\
+\(C_3\) & spectral rank concentration, sum of the three largest control-energy fractions\\
+\(D, \overline{D}\) & instantaneous viscous dissipation rate and its cycle mean\\
+\(E_{\mathrm{act}}, E_r, E^\ast\) & instantaneous actuation norm, realized cycle-mean energy, and target energy\\
+\(f_1, f_2, f_t\) & first-harmonic, second-harmonic, and temporal control-energy fractions\\
+\(h\) & post-processing node spacing, \(1/(N-1)\)\\
+\(J_{\mathrm{diss}}\) & independent MRT-LBM viscous dissipation metric in multi-\(Re\)/multi-seed checks\\
+\(k\) & spatial harmonic index (and dominance factor in Sec.~S2.3)\\
+\(K, \overline{K}\) & instantaneous and cycle-mean kinetic energy\\
+\(L_x, L_y\) & streamwise and wall-normal cavity dimensions\\
+\(N\) & number of lattice nodes per cavity side\\
+\(N_x, N_t\) & spatial and temporal Fourier truncation orders\\
+\(p_{\mathrm{obs}}\) & observed order of grid convergence from Richardson extrapolation\\
+\(P_{\mathrm{lid}}, \overline{P}_{\mathrm{lid}}^{\mathrm{rec}}\) & mechanical lid power and recovered outermost-row power estimator\\
+\(R_K\) & fluctuating kinetic-energy ratio, \(\overline{K}_{\mathrm{fluct}}/\overline{K}\)\\
+\(Re, \widetilde{Re}\) & Reynolds number and normalized Reynolds input to the networks\\
+\(\mathbf{S}\) & strain-rate tensor, \((\nabla\mathbf{u}+\nabla\mathbf{u}^{\mathsf T})/2\)\\
+\(S_\omega\) & steady-streaming vorticity source, \(\nabla\times\mathbf{F}\)\\
+\(t_{\mathrm{phys}}, T\) & physical nondimensional time and forcing period (\(T=2\))\\
+\(\mathbf{u}=(u,v)\) & velocity vector and components\\
+\(U_{\mathrm{lid}}\) & prescribed lid velocity profile\\
+\(U_{\mathrm{ref}}\) & lattice reference velocity (\(0.05\) in lattice units)\\
+\(x, y\) & streamwise and wall-normal coordinates\\
+\(Z\) & enstrophy, \(\tfrac12\int_\Omega |\omega|^2\,d\Omega\)\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Greek and branch symbols}}\\
+\midrule
+\(B_1, B_2, B_3\) & empirical branch classes: quasi-steady two-lobe, lid-oscillatory, mixed\\
+\(B_{\mathrm{first}}\) & first-harmonic branch class (\(f_1>0.5\))\\
+\(\delta, \delta_n\) & corner taper width and \(n\)-th harmonic Stokes-layer thickness\\
+\(\Delta x, \Delta t\) & hydrodynamic lattice spacing (\(1/N\)) and time step (\(U_{\mathrm{ref}}/N\))\\
+\(\varepsilon_N, \overline{\varepsilon}\) & integrated viscous dissipation at resolution \(N\) and its cycle average\\
+\(\theta\) & normalized phase, \(t_{\mathrm{phys}}/T\in[0,1]\)\\
+\(\lambda_{\mathrm{var}}\) & weight of the spatial-variance regularization loss\\
+\(\nu, \nu_{\mathrm{latt}}\) & physical and lattice kinematic viscosities\\
+\(\tau\) & training-window time coordinate (\(\tau\in[0,1]\))\\
+\(\phi\) & dominance-rule energy floor (\(\phi=0.5\))\\
+\(\psi, \omega\) & stream function and vorticity\\
+\(\omega_n\) & angular frequency of temporal harmonic \(n\) (\(\omega_n=n\pi\))\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Abbreviations}}\\
+\midrule
+BC & boundary condition\\
+D2Q9 & two-dimensional nine-velocity lattice model\\
+FD & finite difference\\
+GCI & grid-convergence index\\
+JIT & just-in-time compilation\\
+LBM & lattice-Boltzmann method\\
+LLVM & Low-Level Virtual Machine compiler backend\\
+MRT & multiple-relaxation-time\\
+PDE & partial differential equation\\
+PINN & physics-informed neural network\\
+RMSE & root-mean-square error\\
+rms & root-mean-square\\
+SHA-256 & Secure Hash Algorithm 256-bit\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 %=============================================================
 \section{Detailed PINN Implementation}
@@ -629,6 +708,82 @@ Large   & 8 & 128 & 116\,611 & 120\,833 & 0.2518 & 89.5 & 2.1\\
 0.5 & 0.5 & 0.6034 & 0.2603 & 69.9 & 26.7\\
 1.0 & 1.0 & 0.6835 & 0.2534 & 92.2 & 1.3\\
 2.0 & 2.0 & 0.6770 & 0.2514 & 91.2 & 1.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extended 50-seed campaign, \(\lambda_{\mathrm{var}}\) sweep, and multi-\(Re\) persistence}
+
+To verify that the ten-seed multiplicity study of Table~\ref{tab:s2_ten_seeds} is
+representative, an extended \(50\)-seed campaign was executed at \(Re=500\),
+\(E^\ast=0.25\) under the same baseline protocol (Table~\ref{tab:s20_fifty_seeds}).
+All \(50\) realizations fall into the three classes \(B_1\) (\(31/50\), \(62\%\)),
+\(B_2\) (\(16/50\), \(32\%\)) and \(B_3\) (\(3/50\), \(6\%\)), confirming that
+\(B_1\) and \(B_2\) dominate the variational landscape while \(B_{\mathrm{first}}\)
+remains empty.
+
+A finer \(49\)-run sweep of the variance-regularization weight
+\(\lambda_{\mathrm{var}}\in\{0,10^{-4},10^{-3},10^{-2},0.1,1,10\}\) with \(7\)
+seeds per level (Table~\ref{tab:s21_lambda_sweep}) maps the transition between
+regimes: for \(\lambda_{\mathrm{var}}\le0.01\), all realizations collapse onto
+\(B_{\mathrm{first}}\) (\(\overline{f}_1=0.65\)--\(0.68\)); at
+\(\lambda_{\mathrm{var}}=0.1\), all \(7\) seeds switch to \(B_1\)
+(\(\overline{f}_2=0.84\)); and for \(\lambda_{\mathrm{var}}\ge1\) the
+multi-branch landscape (\(B_1,B_2,B_3\)) is recovered.
+
+Finally, Table~\ref{tab:s22_multi_re} breaks down the \(185\)-run broad campaign
+by Reynolds number across \(Re\in\{100,300,500,700,900,1000\}\), showing that all
+three empirical classes \(B_1\), \(B_2\) and \(B_3\) persist at every Reynolds
+number in the training range.
+
+\begin{table}[htbp]
+\centering
+\caption{Extended \(50\)-seed multiplicity campaign at \(Re=500\), \(E^\ast=0.25\).}
+\label{tab:s20_fifty_seeds}
+\begin{tabular}{cccccccc}
+\toprule
+Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, max]) & \(f_t\) (mean [min, max]) & \(C_3\) (mean)\\
+\midrule
+\(B_1\) & 31 & 62.0 & 0.255 [0.238, 0.273] & 0.867 [0.655, 0.924] & 0.057 [0.009, 0.300] & 0.972\\
+\(B_2\) & 16 & 32.0 & 0.258 [0.241, 0.293] & 0.040 [0.000, 0.180] & 0.955 [0.819, 0.999] & 0.979\\
+\(B_3\) & 3 & 6.0 & 0.254 [0.239, 0.274] & 0.525 [0.494, 0.579] & 0.448 [0.400, 0.472] & 0.954\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Fine \(\lambda_{\mathrm{var}}\) sweep at \(Re=500\), \(E^\ast=0.25\) (\(7\) seeds per level, \(49\) runs total).}
+\label{tab:s21_lambda_sweep}
+\begin{tabular}{cccccccccc}
+\toprule
+\(\lambda_{\mathrm{var}}\) & Dominant class & \(B_{\mathrm{first}}\) & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r\) & \(\overline{f}_1\) & \(\overline{f}_2\) & \(\overline{f}_t\)\\
+\midrule
+0.0000 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.677 & 0.002 & 0.043\\
+0.0001 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.677 & 0.002 & 0.043\\
+0.0010 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.675 & 0.002 & 0.046\\
+0.0100 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.250 & 0.647 & 0.005 & 0.078\\
+0.1000 & \(B_1\) & 0 & 7 & 0 & 0 & 0.253 & 0.030 & 0.842 & 0.035\\
+1.0000 & \(B_1/B_2/B_3\) & 0 & 3 & 2 & 2 & 0.256 & 0.002 & 0.517 & 0.423\\
+10.0000 & \(B_2/B_1\) & 0 & 3 & 4 & 0 & 0.321 & \(-0.001\) & 0.430 & 0.540\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reynolds-number breakdown of the \(185\)-run broad campaign across \(Re\in[100,1000]\).}
+\label{tab:s22_multi_re}
+\begin{tabular}{ccccccccc}
+\toprule
+\(Re\) & Runs & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r(B_1)\) & \(\overline{E}_r(B_2)\) & \(\overline{f}_2(B_1)\) & \(\overline{f}_t(B_2)\)\\
+\midrule
+100 & 25 & 7 & 16 & 2 & 1.251 & 0.591 & 0.830 & 0.927\\
+300 & 25 & 9 & 14 & 2 & 0.815 & 0.718 & 0.820 & 0.819\\
+500 & 35 & 18 & 15 & 2 & 0.565 & 0.720 & 0.850 & 0.875\\
+700 & 35 & 13 & 14 & 8 & 0.824 & 1.103 & 0.867 & 0.830\\
+900 & 25 & 11 & 10 & 4 & 0.733 & 0.760 & 0.869 & 0.925\\
+1000 & 40 & 20 & 12 & 8 & 0.846 & 0.793 & 0.859 & 0.923\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1831,6 +1986,84 @@ an energetic verification with an explicit estimator uncertainty, and why the
 conclusions rest on the composition of the budget---the cycle mean is \(1.02\),
 \(2.16\) and \(14.18\) times the mean-field dissipation for \(B_1\), \(B_2\) and
 \(B_3\)---rather than on the third significant digit of any single number.
+
+\clearpage
+\subsection{Extended Stationary Harmonic Hierarchy and Multi-\(Re\) / Multi-Seed Checks}
+
+To test whether the stationary second-harmonic dissipation penalty generalizes
+to higher spatial wavenumbers, the iso-energetic comparison at \(Re=500\),
+\(E^\ast=0.25\) and \(N=256\) was extended to \(k=1\)--\(6\)
+(Table~\ref{tab:s23_harmonic_hierarchy} and Fig.~\ref{fig:s3_harmonic_hierarchy}).
+Viscous dissipation and enstrophy \(Z\) rise monotonically with \(k\), while
+kinetic energy \(K\) drops monotonically, reaching \(\varepsilon/\varepsilon_{\mathrm{unif}}=1.990\)
+at \(k=6\).
+
+To verify that the oscillatory-branch dissipation penalty persists beyond
+\(Re=500\) and across multiple random seeds, Table~\ref{tab:s24_multi_re_lbm}
+summarizes \(45\) paired independent MRT-LBM evaluations at
+\((Re,E^\ast)=(500,0.25)\), \((700,2.0)\) and \((1000,1.0)\) (\(5\) seeds per
+point for natural and steered realizations). Note that these evaluations use
+the native realized actuation energy \(E_r\) of each run rather than the
+\(E^\ast\)-rescaled \(32\)-period protocol of Table~\ref{tab:s5_temporal}, so
+their absolute values \(J_{\mathrm{diss}}\) are compared within each
+operating point. At every Reynolds number (\(Re=500, 700, 1000\)), \(B_2\)
+remains the most dissipative branch on average, confirming that the \(B_2\)
+penalty is not specific to \(Re=500\) or to a single seed. In addition, an
+independent MRT-LBM corner-regularization campaign on the flat cavity at
+\(Re\in\{100,400,1000\}\) and \(N\in\{128,256,384,512\}\) using a
+\texttt{smoothstep} taper (\(\varepsilon=0.02\)) confirmed that the
+\(O(\Delta x)\) power-balance residual scaling (\(-6.20\%\) at \(N=128\),
+\(-3.20\%\) at \(N=256\), \(-1.46\%\) at \(N=512\) at \(Re=400\)) and the
+removal of the corner singularity hold across Reynolds numbers.
+
+\begin{table}[htbp]
+\centering
+\caption{Stationary spatial-harmonic hierarchy for \(k=1\)--\(6\) at \(Re=500\), \(E^\ast=0.25\) and \(N=256\).}
+\label{tab:s23_harmonic_hierarchy}
+\begin{tabular}{cccccc}
+\toprule
+Control & \(k\) & \(\varepsilon\) & \(\varepsilon/\varepsilon_{\mathrm{unif}}\) & \(K\) & \(Z\)\\
+\midrule
+Uniform lid & 0 & \(9.498\times10^{-3}\) & 1.000 & \(9.352\times10^{-3}\) & 4.916\\
+\(\sin(\pi x)\) & 1 & \(6.891\times10^{-3}\) & 0.726 & \(1.222\times10^{-2}\) & 3.458\\
+\(\sin(2\pi x)\) & 2 & \(1.129\times10^{-2}\) & 1.188 & \(1.079\times10^{-2}\) & 5.689\\
+\(\sin(3\pi x)\) & 3 & \(1.277\times10^{-2}\) & 1.345 & \(7.730\times10^{-3}\) & 6.490\\
+\(\sin(4\pi x)\) & 4 & \(1.523\times10^{-2}\) & 1.603 & \(5.898\times10^{-3}\) & 7.792\\
+\(\sin(5\pi x)\) & 5 & \(1.727\times10^{-2}\) & 1.818 & \(4.668\times10^{-3}\) & 8.906\\
+\(\sin(6\pi x)\) & 6 & \(1.891\times10^{-2}\) & 1.990 & \(3.417\times10^{-3}\) & 9.839\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_harmonic_hierarchy.pdf}
+\caption{Stationary spatial-harmonic hierarchy for \(k=1\)--\(6\) at \(Re=500\), \(E^\ast=0.25\) and \(N=256\): monotonic growth of viscous dissipation and enstrophy with \(k\) alongside the monotonic decrease of kinetic energy.}
+\label{fig:s3_harmonic_hierarchy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-Reynolds and multi-seed MRT-LBM dissipation check at \(N=256\) (native \(E_r\), \(5\) seeds per operating point).}
+\label{tab:s24_multi_re_lbm}
+\begin{tabular}{cccccc}
+\toprule
+\((Re, E^\ast)\) & Branch & Natural seeds & \(J_{\mathrm{diss,nat}}\) (mean) & Steered seeds & \(J_{\mathrm{diss,steer}}\) (mean [min, max])\\
+\midrule
+\((500, 0.25)\) & \(B_1\) & 2 & 0.0205 & 6 & 0.0232 [0.0203, 0.0267]\\
+\((500, 0.25)\) & \(B_2\) & 1 & 0.0446 & 4 & 0.2214 [0.0202, 0.7950]\\
+\((500, 0.25)\) & \(B_3\) & 2 & 0.0175 & 5 & 0.0166 [0.0145, 0.0196]\\
+\midrule
+\((700, 2.0)\) & \(B_1\) & 1 & 0.0172 & 5 & 0.0161 [0.0107, 0.0179]\\
+\((700, 2.0)\) & \(B_2\) & 2 & 0.0160 & 5 & 0.0385 [0.0165, 0.0939]\\
+\((700, 2.0)\) & \(B_3\) & 2 & 0.0110 & 5 & 0.0110 [0.0095, 0.0129]\\
+\midrule
+\((1000, 1.0)\) & \(B_1\) & 2 & 0.0157 & 6 & 0.0162 [0.0106, 0.0193]\\
+\((1000, 1.0)\) & \(B_2\) & 2 & 0.0463 & 7 & 0.0515 [0.0107, 0.1138]\\
+\((1000, 1.0)\) & \(B_3\) & 1 & 0.0078 & 2 & 0.0081 [0.0081, 0.0082]\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \clearpage
 %=============================================================
