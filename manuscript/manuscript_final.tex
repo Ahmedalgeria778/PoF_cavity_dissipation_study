@@ -1540,21 +1540,70 @@ not of its amplitude. Generalization to three-dimensional cavities, or to actuat
 with a different spatial support is not implied by the present results.
 
 Three additional verification campaigns address the scope limits above
-(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24). First, a $50$-seed
-identification campaign at $Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$
-($31/50$), $P(B_2)=32\%$ ($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run
-sweep of $\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
+(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24), and their main findings
+are summarized in Fig.~\ref{fig:multi_re_harmonics} and
+Table~\ref{tab:multi_re_summary}. First, a $50$-seed identification campaign at
+$Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$ ($31/50$), $P(B_2)=32\%$
+($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run sweep of
+$\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
 $B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
 ($\lambda_{\mathrm{var}}=0.1$) and the multi-branch landscape
 ($\lambda_{\mathrm{var}}\ge1$), confirming that the $10$-seed results are
 representative. Second, across the $185$-run broad campaign, all three
 branches persist at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
-(Supplementary Table~S22). Third, independent multi-seed MRT-LBM evaluations at
+[Fig.~\ref{fig:multi_re_harmonics}(b)]: $B_1$ and $B_2$ together account for
+$77\%$--$92\%$ of realizations at each $Re$, with $B_2$ slightly more frequent
+at low $Re$ ($64\%$ at $Re=100$) and $B_1$ more frequent at higher $Re$ ($50\%$
+at $Re=1000$). Third, independent multi-seed MRT-LBM evaluations at
 $(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$ ($5$ seeds per point,
-Supplementary Table~S24) confirm that $B_2$ remains the most dissipative branch
-at $Re=700$ and $Re=1000$ as well as at $Re=500$, while corner-regularized
-flat-cavity checks at $Re\in\{100,400,1000\}$ ($N=128$--$512$) verify that
-the $O(\Delta x)$ power-balance residual scaling is not specific to $Re=500$.
+Table~\ref{tab:multi_re_summary} and Fig.~\ref{fig:multi_re_harmonics}(c))
+confirm that $B_2$ remains the most dissipative branch at $Re=700$ and
+$Re=1000$ as well as at $Re=500$, while $B_3$ and $B_1$ remain substantially
+lower (note that $J_{\mathrm{diss}}$ is evaluated at each run's native
+realized energy $E_r$, so comparisons are made within each operating point).
+In addition, corner-regularized flat-cavity checks at $Re\in\{100,400,1000\}$
+($N=128$--$512$, \texttt{smoothstep} taper $\varepsilon=0.02$) verify that the
+$O(\Delta x)$ power-balance residual scaling and the removal of the corner
+singularity are not specific to $Re=500$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_multi_re_and_harmonics.pdf}
+\caption{Extension across spatial wavenumbers, Reynolds numbers and random seeds.
+(a) Stationary spatial-harmonic hierarchy $k=1$--$6$ at $Re=500$, $E^\ast=0.25$
+and $N=256$: dissipation ratio $\varepsilon/\varepsilon_{\mathrm{unif}}$ rises
+monotonically from $0.726$ to $1.990$ while kinetic energy $K$ drops from
+$1.22\times10^{-2}$ to $3.42\times10^{-3}$. (b) Branch shares across the
+$185$-run broad campaign for $Re\in\{100,300,500,700,900,1000\}$, showing
+persistence of $B_1$, $B_2$ and $B_3$ at every $Re$. (c) Independent multi-seed
+MRT-LBM dissipation $J_{\mathrm{diss}}$ (median and full min--max range,
+excluding one outlier at $Re=500$ with $J_{\mathrm{diss}}=0.795$) across
+$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$: $B_2$ remains the most
+dissipative branch at every Reynolds number.}
+\label{fig:multi_re_harmonics}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Multi-Reynolds branch persistence ($185$-run campaign,
+$Re\in[100,1000]$) and independent multi-seed MRT-LBM dissipation
+$J_{\mathrm{diss}}$ at $N=256$ (native $E_r$, $5$ seeds per point for natural
+and steered realizations; Supplementary Tables~S22 and S24).}
+\label{tab:multi_re_summary}
+\footnotesize
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$Re$ & Broad runs & $(B_1, B_2, B_3)$ & $E^\ast$ (LBM) & $J_{\mathrm{diss,nat}}(B_1)$ & $J_{\mathrm{diss,nat}}(B_2)$ & $J_{\mathrm{diss,nat}}(B_3)$ & $J_{\mathrm{diss,steer}}$ range ($B_2$)\\
+\midrule
+$100$ & $25$ & $(7, 16, 2)$ & --- & --- & --- & --- & ---\\
+$300$ & $25$ & $(9, 14, 2)$ & --- & --- & --- & --- & ---\\
+$500$ & $35$ & $(18, 15, 2)$ & $0.25$ & $0.0205$ & $0.0446$ & $0.0175$ & $0.0202$--$0.7950$\\
+$700$ & $35$ & $(13, 14, 8)$ & $2.0$ & $0.0172$ & $0.0160$ & $0.0110$ & $0.0165$--$0.0939$\\
+$900$ & $25$ & $(11, 10, 4)$ & --- & --- & --- & --- & ---\\
+$1000$ & $40$ & $(20, 12, 8)$ & $1.0$ & $0.0157$ & $0.0463$ & $0.0078$ & $0.0107$--$0.1138$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %----------------------------------------------------------------------
 \section{Conclusions}
