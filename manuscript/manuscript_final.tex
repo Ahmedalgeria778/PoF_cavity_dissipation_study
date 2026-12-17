@@ -928,9 +928,61 @@ eddy. The reorganization shifts the strain-rate distribution towards larger
 values: the interior mean $\langle|\Sij|\rangle$ is $1.450$ for $k=2$, against
 $1.039$ for the uniform lid and $1.088$ for $k=1$, a $40\%$ increase at identical
 actuation norm. $\langle|\Sij|\rangle$ is a first-moment diagnostic,
-whereas the dissipation is proportional to $|\Sij|^2$; a full spatial decomposition
-of $D$ by zones (corners, wall layers, interior) would provide a more quantitative
-mechanism argument. The corner peak of $169$ at $N=512$ is a grid-dependent
+whereas the dissipation is proportional to $|\Sij|^2$. To quantify where the
+dissipation actually resides, Fig.~\ref{fig:spatial_decomp} and
+Table~\ref{tab:spatial_decomp} partition the domain $[0,1]^2$ into five disjoint
+regions: top corners ($y\ge 0.90$, $x\le 0.10$ or $x\ge 0.90$), lid shear layer
+($y\ge 0.95$ outside corners), side-wall layers ($x\le 0.05$ or $x\ge 0.95$
+outside corners/lid), bottom-wall layer ($y\le 0.05$ outside sides), and
+interior core. For the uniform lid at $N=512$, $54.6\%$ of the total dissipation
+sits in the two top corners and only $12.9\%$ in the core. The first harmonic
+($k=1$) cuts the corner share to $7.9\%$ ($52.4\%$ lid, $17.1\%$ sides,
+$22.4\%$ core), whereas $k=2$ places $63.1\%$ in the lid layer and $23.4\%$ in
+the core ($8.5\%$ corners) at a $1.66$-fold larger total. Applying the same
+decomposition to the time-dependent branches at $N=256$ reveals how $B_1$,
+$B_2$ and $B_3$ achieve comparable cycle-mean totals through opposite spatial
+and temporal partitions: $B_1$ dissipates $27.2\%$ in the interior core and
+$65.3\%$ in the lid layer, whereas $B_2$ concentrates $91.9\%$ of its total cost
+in the lid layer (and $94.2\%$ of its fluctuating dissipation $D_{\mathrm{fluct}}$
+there, with only $5.6\%$ in the core), and $B_3$ sits between them ($76.2\%$
+lid, $10.3\%$ core, with $95.3\%$ of $D_{\mathrm{fluct}}$ in the lid layer).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig14_spatial_decomposition.pdf}
+\caption{Integral spatial decomposition of viscous dissipation across five
+disjoint regions (top corners, lid layer, side walls, bottom wall, interior core)
+at $Re=500$. (a) Regional percentage shares for the stationary controls ($N=512$)
+and the three branches ($N=256$). (b) Separation into mean-field dissipation
+$D_i(\overline{\mathbf{u}})$ and fluctuating dissipation $D_{i,\mathrm{fluct}}$
+for $B_1$, $B_2$ and $B_3$: over $94\%$ of the fluctuating cost of $B_2$ and
+$B_3$ is confined to the lid Stokes layer.}
+\label{fig:spatial_decomp}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Regional percentage shares of viscous dissipation at $Re=500$ for the
+stationary controls ($N=512$) and the three branches ($N=256$, split into total
+and fluctuating parts; Supplementary Table~S26).}
+\label{tab:spatial_decomp}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Control & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
+\midrule
+Uniform lid ($N=512$) & $54.6\%$ & $22.9\%$ & $9.5\%$ & $0.1\%$ & $12.9\%$\\
+$k=1$ ($\sin\pi x$, $N=512$) & $7.9\%$ & $52.4\%$ & $17.1\%$ & $0.2\%$ & $22.4\%$\\
+$k=2$ ($\sin 2\pi x$, $N=512$) & $8.5\%$ & $63.1\%$ & $4.5\%$ & $0.6\%$ & $23.4\%$\\
+\midrule
+$B_1$ total ($N=256$) & $2.3\%$ & $65.3\%$ & $4.4\%$ & $0.8\%$ & $27.2\%$\\
+$B_2$ total ($N=256$) & $1.9\%$ & $91.9\%$ & $0.7\%$ & $0.0\%$ & $5.6\%$\\
+$B_2$ fluctuating ($D_{\mathrm{fluct}}$) & $1.3\%$ & $94.2\%$ & $0.2\%$ & $0.0\%$ & $4.3\%$\\
+$B_3$ total ($N=256$) & $6.9\%$ & $76.2\%$ & $6.5\%$ & $0.0\%$ & $10.3\%$\\
+$B_3$ fluctuating ($D_{\mathrm{fluct}}$) & $1.5\%$ & $95.3\%$ & $0.3\%$ & $0.0\%$ & $2.9\%$\\
+\bottomrule
+\end{tabular}
+\end{table} The corner peak of $169$ at $N=512$ is a grid-dependent
 quantity due to the velocity discontinuity singularity; its exact value should not
 be over-interpreted, though its presence and the effect of regularization are
 physically meaningful.
@@ -1168,11 +1220,33 @@ balance sheet rather than a coincidence: $B_1$ spends $1.17\times10^{-2}$ in its
 mean field and almost nothing in fluctuations, $B_3$ spends $5.4\times10^{-3}$ and
 $6.3\times10^{-3}$, and $B_2$ spends $1.0\times10^{-3}$ and $13.4\times10^{-3}$
 --- three different compositions, one total, except for $B_2$, which escapes the
-stationary floor and lands $21\%$ above it. A direct test of the
-$\sqrt{\omega_n}$ dependence is left for future work: it requires single-harmonic
-excitations at $n=1,2,4$ with identical oscillatory energy, whereas
-Supplementary Sec.~S4.5 only tabulates the harmonic budgets of the three controls
-already used here. Third, the estimate also
+stationary floor and lands $21\%$ above it. A direct test of the $\sqrt{\omega_n}$ dependence at fixed oscillatory energy
+($E_n=E^\ast=0.25$) was performed with single-harmonic lid excitations
+$U_{\mathrm{lid}}(x,t)=\sin(2\pi x)\cos(n\pi t)$ at $n=1,2,4$ ($Re=500$, $N=192$;
+Fig.~\ref{fig:stokes_freq} and Supplementary Table~S28). The measured fluctuating
+dissipation rises monotonically with frequency from $1.395\times10^{-2}$ ($n=1$)
+to $1.749\times10^{-2}$ ($n=2$) and $2.171\times10^{-2}$ ($n=4$), while the
+mean-field dissipation drops from $1.25\times10^{-3}$ to $4.17\times10^{-4}$.
+At $n=1$ ($\delta_1=6.9$ cells), $D_{\mathrm{fluct}}/D_{\mathrm{St}}=0.996$
+(agreement to $0.4\%$); as $\delta_n$ thins to $4.8$ cells ($n=2$) and $3.4$
+cells ($n=4$) on the fixed $N=192$ lattice, $D_{\mathrm{fluct}}/D_{\mathrm{St}}$
+shifts to $0.883$ and $0.775$, confirming both the $\sqrt{\omega_n}$ scaling
+and the quantitative Stokes-layer cell-count requirement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig16_stokes_frequency_law.pdf}
+\caption{Direct verification of the second-Stokes frequency scaling at $Re=500$,
+$E^\ast=0.25$ and $N=192$ for single-harmonic excitations
+$\sin(2\pi x)\cos(n\pi t)$ ($n=1,2,4$). (a) Measured $D_{\mathrm{fluct}}$ and
+$D(\overline{\mathbf{u}})$ versus $\sqrt{\omega_n}$ against the parameter-free
+Stokes prediction $E^\ast\sqrt{\nu\omega_n/2}$. (b) Ratio
+$D_{\mathrm{fluct}}/D_{\mathrm{St}}$ as a function of Stokes-layer thickness
+$\delta_n$ in grid cells.}
+\label{fig:stokes_freq}
+\end{figure}
+
+Third, the estimate also
 makes the resolution requirement quantitative: at $Re=500$ the fundamental layer is
 $\delta_1=0.0357L$, i.e.\ about $9.1$ cells at $N=256$, and $\delta_4=0.0178L$,
 about $4.6$ cells, so the first-harmonic-dominated budgets above are resolved by
@@ -1244,22 +1318,38 @@ the upper quarter of the domain ($47\%$ and $52\%$ of the cells positive for $B_
 and $B_3$), so it feeds a counter-rotating pair rather than a one-signed jet, which
 is why the $B_2$ mean is a weak pair of cells and not a unidirectional streaming
 channel.
-Two limits bound this reading: the mean pressure gradient and mean advection were
-not recovered, so the comparison is a magnitude budget of the forcing against the
-viscous term and not a closed balance; and the eight-bin quadrature lets the
-self-product of the higher lid harmonics alias into the phase mean, an energy share
-of $1.2\times10^{-4}$ in $B_2$, so aliasing cannot account for the factor $92$
-between the lid normal stresses of $B_2$ and $B_1$, nor for the factor $32$
-between $B_3$ and $B_1$. The conclusion the diagnostic
-does support is
-structural: the $B_2$ mean circulation is consistent with a Reynolds-stress-driven
-steady-streaming mechanism, not a stationary recirculation driven by a steady lid.
-The spatial distribution of the fluctuation forcing is compatible with the observed
-near-lid mean cells, although a closed mean-vorticity budget is not yet available.
-The $B_2$ mean field can accordingly be treated as energetically negligible while
-its fluctuations carry nearly the whole cost. The forcing and stress magnitudes are
-tabulated with their definitions and their limits in
-Supplementary Sec.~S4.7.
+To test this mechanism directly, we evaluate the complete steady mean-vorticity
+balance $\nu\nabla^2\overline{\omega}+\mathcal{S}_\omega-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}=0$
+from the archived eight-phase fields at $Re=500$, $N=256$
+(Fig.~\ref{fig:vorticity_budget} and Supplementary Table~S27). Excluding a
+five-cell boundary margin where second-order finite differences of vorticity
+reach the bounce-back walls, the normalized interior residual
+$R_\omega=\|\nu\nabla^2\overline{\omega}+\mathcal{S}_\omega-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2/\max(\|\nu\nabla^2\overline{\omega}\|_2,\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2,\|\mathcal{S}_\omega\|_2)$
+closes to $2.8\%$ for $B_1$, $7.0\%$ for $B_2$ ($6.7\%$ in the upper layer
+$y\ge0.8$) and $5.1\%$ for $B_3$ ($4.4\%$ in the upper layer). Crucially, the
+dominant balance shifts completely across branches: $B_1$ exhibits a classical
+advection--diffusion balance ($\|\nu\nabla^2\overline{\omega}\|_2=3.04$,
+$\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2=3.05$,
+$\|\mathcal{S}_\omega\|_2=0.04$), whereas $B_2$ is governed by a
+viscous--Reynolds-stress steady-streaming balance
+($\|\nu\nabla^2\overline{\omega}\|_2=1.65$, $\|\mathcal{S}_\omega\|_2=1.43$,
+with mean advection six times weaker at $0.27$), and $B_3$ exhibits a
+three-way balance ($2.01$, $2.19$ and $0.59$). This closes the vorticity
+budget and confirms quantitatively that the $B_2$ mean circulation is sustained by
+Reynolds-stress steady streaming.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig15_vorticity_budget.pdf}
+\caption{Complete mean-vorticity balance
+$\nu\nabla^2\overline{\omega}+\mathcal{S}_\omega-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}=0$
+for $B_1$, $B_2$ and $B_3$ at $Re=500$, $E^\ast=0.25$ and $N=256$ over the full
+interior and upper layer ($y\ge0.8$). $B_1$ is advection--diffusion dominated
+($R_\omega=2.8\%$), $B_2$ is governed by viscous diffusion balancing
+Reynolds-stress streaming ($R_\omega=7.0\%$, $6.7\%$ in the upper layer), and
+$B_3$ exhibits a three-way balance ($R_\omega=5.1\%$).}
+\label{fig:vorticity_budget}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -1665,68 +1755,68 @@ branches, and that spread is a property of the temporal composition of the contr
 not of its amplitude. Generalization to three-dimensional cavities, or to actuations
 with a different spatial support is not implied by the present results.
 
-Three additional verification campaigns address the scope limits above
-(Supplementary Secs.~S3.2 and S4.9, Tables~S20--S24), and their main findings
-are summarized in Fig.~\ref{fig:multi_re_harmonics} and
-Table~\ref{tab:multi_re_summary}. First, a $50$-seed identification campaign at
-$Re=500$, $E^\ast=0.25$ yields $P(B_1)=62\%$ ($31/50$), $P(B_2)=32\%$
-($16/50$) and $P(B_3)=6\%$ ($3/50$), and a $49$-run sweep of
-$\lambda_{\mathrm{var}}\in[0,10]$ maps the sharp transition from
-$B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
+Three additional verification campaigns address the identification and multi-$Re$
+scope limits above (Supplementary Secs.~S3.2 and S4.9, Tables~S20--S25), and
+their main findings are summarized in Fig.~\ref{fig:multi_re_harmonics} and
+Table~\ref{tab:multi_re_summary}. First, to avoid any ambiguity between
+identification populations, we distinguish the $185$-run broad $(Re,E^\ast)$
+campaign across $Re\in[100,1000]$ (pooled frequencies $\widehat{P}(B_1)=42.2\%$,
+$\widehat{P}(B_2)=43.8\%$, $\widehat{P}(B_3)=14.1\%$) from the dedicated
+$50$-seed campaign at the single condition $(Re=500, E^\ast=0.25)$, which yields
+$P(B_1)=62\%$ ($31/50$), $P(B_2)=32\%$ ($16/50$) and $P(B_3)=6\%$ ($3/50$), and
+from the $49$-run sweep of $\lambda_{\mathrm{var}}\in[0,10]$ mapping the sharp
+transition from $B_{\mathrm{first}}$ ($\lambda_{\mathrm{var}}\le0.01$) to $B_1$
 ($\lambda_{\mathrm{var}}=0.1$) and the multi-branch landscape
-($\lambda_{\mathrm{var}}\ge1$), confirming that the $10$-seed results are
-representative. Second, across the $185$-run broad campaign, all three
-branches persist at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
+($\lambda_{\mathrm{var}}\ge1$). These statistics characterize the variational
+identification landscape of the physics-informed neural network, which is
+distinct from the hydrodynamic response of each exported control evaluated by
+MRT-LBM. Second, across the $185$-run broad campaign, all three branches persist
+at every Reynolds number $Re\in\{100,300,500,700,900,1000\}$
 [Fig.~\ref{fig:multi_re_harmonics}(b)]: $B_1$ and $B_2$ together account for
-$77\%$--$92\%$ of realizations at each $Re$, with $B_2$ slightly more frequent
-at low $Re$ ($64\%$ at $Re=100$) and $B_1$ more frequent at higher $Re$ ($50\%$
-at $Re=1000$). Third, independent multi-seed MRT-LBM evaluations at
-$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$ ($5$ seeds per point,
-Table~\ref{tab:multi_re_summary} and Fig.~\ref{fig:multi_re_harmonics}(c))
-confirm that $B_2$ remains the most dissipative branch at $Re=700$ and
-$Re=1000$ as well as at $Re=500$, while $B_3$ and $B_1$ remain substantially
-lower (note that $J_{\mathrm{diss}}$ is evaluated at each run's native
-realized energy $E_r$, so comparisons are made within each operating point).
-In addition, corner-regularized flat-cavity checks at $Re\in\{100,400,1000\}$
-($N=128$--$512$, \texttt{smoothstep} taper $\varepsilon=0.02$) verify that the
-$O(\Delta x)$ power-balance residual scaling and the removal of the corner
-singularity are not specific to $Re=500$.
+$77\%$--$92\%$ of realizations at each $Re$. Third, as established under the
+exact D2 protocol in Sec.~\ref{sec:multi_re_d2} (Table~\ref{tab:multi_re_d2}),
+$B_2$ remains the most dissipative branch on the cycle average at $Re=100$, $500$
+and $1000$ (whereas an earlier legacy archive at $Re=700$, $E^\ast=2.0$ in
+Supplementary Table~S24 evaluated dissipation on the time-mean field
+$D(\overline{\mathbf{u}})$ rather than the cycle mean, where $B_1>B_2$ is
+expected). In addition, corner-regularized flat-cavity checks at
+$Re\in\{100,400,1000\}$ ($N=128$--$512$, \texttt{smoothstep} taper
+$\varepsilon=0.02$) verify that the $O(\Delta x)$ power-balance residual scaling
+and the removal of the corner singularity are not specific to $Re=500$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig09_multi_re_and_harmonics.pdf}
-\caption{Extension across spatial wavenumbers, Reynolds numbers and random seeds.
-(a) Stationary spatial-harmonic hierarchy $k=1$--$6$ at $Re=500$, $E^\ast=0.25$
-and $N=256$: dissipation ratio $\varepsilon/\varepsilon_{\mathrm{unif}}$ rises
+\caption{Extension across spatial wavenumbers and Reynolds numbers. (a)
+Stationary spatial-harmonic hierarchy $k=1$--$6$ at $Re=500$, $E^\ast=0.25$ and
+$N=256$: dissipation ratio $\varepsilon/\varepsilon_{\mathrm{unif}}$ rises
 monotonically from $0.726$ to $1.990$ while kinetic energy $K$ drops from
 $1.22\times10^{-2}$ to $3.42\times10^{-3}$. (b) Branch shares across the
 $185$-run broad campaign for $Re\in\{100,300,500,700,900,1000\}$, showing
-persistence of $B_1$, $B_2$ and $B_3$ at every $Re$. (c) Independent multi-seed
-MRT-LBM dissipation $J_{\mathrm{diss}}$ (median and full min--max range,
-excluding one outlier at $Re=500$ with $J_{\mathrm{diss}}=0.795$) across
-$(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and $(1000,1.0)$: $B_2$ remains the most
-dissipative branch at every Reynolds number.}
+persistence of $B_1$, $B_2$ and $B_3$ at every $Re$. (c) Legacy multi-seed
+mean-field dissipation archive across $(Re,E^\ast)=(500,0.25)$, $(700,2.0)$ and
+$(1000,1.0)$ (Supplementary Table~S24).}
 \label{fig:multi_re_harmonics}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Multi-Reynolds branch persistence ($185$-run campaign,
-$Re\in[100,1000]$) and independent multi-seed MRT-LBM dissipation
-$J_{\mathrm{diss}}$ at $N=256$ (native $E_r$, $5$ seeds per point for natural
-and steered realizations; Supplementary Tables~S22 and S24).}
+\caption{Multi-Reynolds branch persistence ($185$-run PINN campaign across
+$Re\in[100,1000]$) and D2-protocol cycle-mean dissipation $\overline{D}$ at
+$E^\ast=0.25$ ($Re=100, 1000$ on $N=128$; $Re=500$ on $N=256$; Supplementary
+Tables~S22 and S25).}
 \label{tab:multi_re_summary}
 \footnotesize
-\begin{tabular}{@{}cccccccc@{}}
+\begin{tabular}{@{}ccccccc@{}}
 \toprule
-$Re$ & Broad runs & $(B_1, B_2, B_3)$ & $E^\ast$ (LBM) & $J_{\mathrm{diss,nat}}(B_1)$ & $J_{\mathrm{diss,nat}}(B_2)$ & $J_{\mathrm{diss,nat}}(B_3)$ & $J_{\mathrm{diss,steer}}$ range ($B_2$)\\
+$Re$ & Broad PINN runs & $(B_1, B_2, B_3)$ & $\overline{D}(B_1)$ & $\overline{D}(B_2)$ & $\overline{D}(B_3)$ & $\overline{D}/D(\overline{\mathbf{u}})$ for $B_2$\\
 \midrule
-$100$ & $25$ & $(7, 16, 2)$ & --- & --- & --- & --- & ---\\
-$300$ & $25$ & $(9, 14, 2)$ & --- & --- & --- & --- & ---\\
-$500$ & $35$ & $(18, 15, 2)$ & $0.25$ & $0.0205$ & $0.0446$ & $0.0175$ & $0.0202$--$0.7950$\\
-$700$ & $35$ & $(13, 14, 8)$ & $2.0$ & $0.0172$ & $0.0160$ & $0.0110$ & $0.0165$--$0.0939$\\
-$900$ & $25$ & $(11, 10, 4)$ & --- & --- & --- & --- & ---\\
-$1000$ & $40$ & $(20, 12, 8)$ & $1.0$ & $0.0157$ & $0.0463$ & $0.0078$ & $0.0107$--$0.1138$\\
+$100$ & $25$ & $(7, 16, 2)$ & $3.45\times10^{-2}$ & $3.64\times10^{-2}$ & $3.52\times10^{-2}$ & $31.2$\\
+$300$ & $25$ & $(9, 14, 2)$ & --- & --- & --- & ---\\
+$500$ & $35$ & $(18, 15, 2)$ & $1.19\times10^{-2}$ & $1.44\times10^{-2}$ & $1.17\times10^{-2}$ & $14.2$\\
+$700$ & $35$ & $(13, 14, 8)$ & --- & --- & --- & ---\\
+$900$ & $25$ & $(11, 10, 4)$ & --- & --- & --- & ---\\
+$1000$ & $40$ & $(20, 12, 8)$ & $6.79\times10^{-3}$ & $7.57\times10^{-3}$ & $6.05\times10^{-3}$ & $13.2$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1765,22 +1855,21 @@ fixes the root-mean-square (rms) wall velocity but not the peak, and therefore
 not the effective Reynolds number ($Re_{\max}=250$ for the uniform lid, $354$ for
 the harmonics, $390$ for the $B_1$ mean profile at $E^\ast=0.25$).
 \item \emph{The cycle-mean dissipation of a time-dependent actuation is not the
-dissipation of its mean field, and structurally different actuations can cost the
-same.} For the lid-oscillatory branch the two
-differ by a factor $14.2$, and the fluctuating part of the strain field carries
-$92.9\%$ of its cycle-mean cost; for the mixed branch it carries $53.7\%$, and for
-the quasi-steady branch only $1.8\%$. The three branches nevertheless dissipate
-within $21\%$ and $23\%$ of one another ($1.44$, $1.19$ and
-$1.17\times10^{-2}$ at a common actuation norm of $0.25$): the oscillatory branch
-is the most expensive not by a wide margin but by a modest factor of $1.2$, and the
-quasi-steady and mixed responses are nearly equal, differing by $2.1\%$ at
-$N=256$ and by $0.5\%$ at $N=512$. The
-second-Stokes estimate of Sec.~\ref{sec:scaling} reproduces the fluctuating
-dissipation of the lid-oscillatory and mixed branches ($B_2$ and $B_3$) to within
-approximately $5\%$ and $2\%$ from the imposed lid
-signal alone, and the Reynolds-stress forcing of
-Sec.~\ref{sec:topology} is spatially consistent with a steady-streaming mechanism,
-although a closed mean-vorticity budget has not yet been established.
+dissipation of its mean field, and structurally different actuations can yield
+nearly identical cycle-mean costs through opposite partitions.} For the
+lid-oscillatory branch ($B_2$), $\overline{D}$ and $D(\overline{\mathbf{u}})$
+differ by a factor of $14.2$ at $Re=500$ ($31.2$ at $Re=100$ and $13.2$ at
+$Re=1000$), with fluctuations carrying $92.9\%$ of its cycle-mean cost
+($94.2\%$ confined to the lid Stokes layer) against $53.7\%$ for $B_3$ and
+$1.8\%$ for $B_1$ (which dissipates $27.2\%$ in the interior core). The three
+branches nevertheless dissipate within $21\%$ and $23\%$ of one another at
+$Re=500$ ($1.44$, $1.19$ and $1.17\times10^{-2}$), and within $5.5\%$ at
+$Re=100$. The second-Stokes estimate of Sec.~\ref{sec:scaling} reproduces the
+fluctuating dissipation of $B_2$ and $B_3$ within $5\%$ and $2\%$ and is
+confirmed directly by single-harmonic excitations at $n=1,2,4$
+(Fig.~\ref{fig:stokes_freq}), while the closed mean-vorticity budget
+(Fig.~\ref{fig:vorticity_budget}, $R_\omega=7.0\%$ for $B_2$) demonstrates
+that the $B_2$ mean circulation is sustained by Reynolds-stress steady streaming.
 \item \emph{At fixed control effort the dissipation is set by the structure of the
 actuation, not by the ease with which an optimizer finds it.} The quasi-steady
 two-lobe structure is one of the most frequently recovered ones and is a net penalty at
@@ -1801,22 +1890,22 @@ performance index that follows from the energy identity.
 
 What remains open follows from what this comparison could not do. While the
 stationary harmonic hierarchy ($k=1$--$6$), the $50$-seed identification
-statistics at $Re=500$, the multi-seed multiple-relaxation-time
-lattice-Boltzmann method (MRT-LBM) checks at $Re=700$ and
-$1000$, and the full D2-protocol captures at $Re=100$ and $Re=1000$ confirm that
-the branch ordering and the Jensen gap persist across seeds and Reynolds numbers,
-finer-grid ($N\ge256$--$512$) cycle-mean captures at $Re=1000$ would resolve the
-thinner Stokes layer without the $N=128$ boundary-layer margin. Single-harmonic lid excitations at $n=1,2,4$ with identical oscillatory
-energy would test the $\sqrt{\omega_n}$ dependence of Eq.~\eqref{eq:stokes_est}
-directly, rather than through the near-degeneracy that the present three spectra
-produce. Retraining under an explicit
-cycle-mean norm constraint, rather than rescaling an identified control after the
-fact, would separate the effect of the constraint from the effect of the
-identification path. Finally, three-dimensional cavities would introduce spanwise
-modes and test whether the two-cell second-harmonic state survives when the flow
-can vary along the span. The physics-informed identification remains, in this
-programme, the tool that generates the candidate actuations; the fluid-mechanical
-evaluation is what decides between them.
+statistics at $Re=500$, the full D2-protocol captures at $Re=100$ and $Re=1000$,
+the integral spatial decomposition, the closed vorticity budget and the
+single-harmonic Stokes frequency test ($n=1,2,4$) close the main physical gaps,
+four targeted extensions remain for future work: (i) a third grid resolution
+($N=728$) for the time-dependent branches at $Re=500$ and $N=256$--$512$ at
+$Re=1000$ to obtain Richardson convergence orders for both $D(\overline{\mathbf{u}})$
+and $D_{\mathrm{fluct}}$ (alongside an independent Taylor--Hood finite-element
+cross-validation), (ii) multi-seed hydrodynamic evaluation of $5$--$10$
+exported controls per branch in multiple-relaxation-time lattice-Boltzmann
+method (MRT-LBM) simulations to bound intra-class dispersion,
+(iii) retraining under an explicit cycle-mean norm constraint rather than
+rescaling after the fact, and (iv) three-dimensional cavities to test whether
+the two-cell second-harmonic state survives spanwise variations. The
+physics-informed identification remains, in this programme, the tool that
+generates the candidate actuations; the fluid-mechanical evaluation is what
+decides between them.
 
 %----------------------------------------------------------------------
 \section*{Data availability}

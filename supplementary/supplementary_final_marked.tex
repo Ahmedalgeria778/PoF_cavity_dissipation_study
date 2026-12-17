@@ -63,7 +63,7 @@ in a lid-driven cavity}
 \AltTextFor{tab:stokes_scaling}{Harmonic budget of the imposed lid signals and the second-Stokes estimate of the fluctuating dissipation for the three branches. Columns: branch, actuation energy in temporal harmonics E0 to E3, Stokes estimate, measured fluctuating dissipation, measured value as a percentage of the estimate, and Stokes-layer thickness of the fundamental and fourth harmonic in grid cells. B1: energy almost all in E0 (0.2469); estimate 1.81e-4 against measured 2.15e-4 (118.5\%). B2: energy mainly in E1 (0.2443); estimate 1.41e-2 against 1.34e-2 (94.9\%). B3: energy split between E0 (0.1380) and E1 (0.1081); estimate 6.38e-3 against 6.28e-3 (98.3\%). Layer thickness is 9.1 cells for the fundamental and 4.6 cells for the fourth harmonic in all rows.}
 \AltTextFor{tab:streaming_forcing}{Reynolds-stress forcing of the mean flow for the three branch captures at Re = 500, E* = 0.25 and N = 256. Columns: control, streamwise normal stress at the lid, norm of the forcing, norm of the viscous term, ratio of the two norms, ratio of their maxima, and the vorticity source with its location. B1: forcing-to-viscous ratio 0.0027, vorticity source 1.1 at (0.08, 0.99). B2: ratio 0.2593, source +23.7 at (0.36, 0.99). B3: ratio 0.0672, source -22.1 at (0.64, 0.99). The two unsteady branches have forcing ratios one to two orders of magnitude larger than B1, with vorticity sources of opposite sign just under the lid.}
 \AltTextFor{tab:s10_software}{Two-column table of software versions in two blocks. Identification (PINN): Python 3.10.12, PyTorch 2.0.1+cu118, NumPy 1.24.3, SciPy 1.11.1. Verification (MRT-LBM): Python 3.14.5, NumPy 2.5.3, SciPy 1.18.1, Numba 0.68.1 (LLVM JIT, parallel, float64), Matplotlib 3.11.2 (Agg backend), and a custom D2Q9 MRT solver with half-way bounce-back and lid momentum injection.}
-\AltTextFor{tab:s22_inventory}{Inventory of the numerical experiments reported in the article. Columns: campaign, method, number of runs, and where reported. PINN campaigns: broad (Re, E*) campaign 185 runs, variance-regularization sweep 90, ten-seed multiplicity 10, extended fifty-seed multiplicity 50, fine lambda\_var sweep 49, network capacity 3, control truncation 6, aspect ratio 3, Fourier versus modified Chebyshev 6. LBM-MRT campaigns: stationary iso-energetic 12, corner-taper control 3, stationary harmonic hierarchy k = 3 to 6 4, branch captures at N = 256 3, branch captures at N = 512 3, multi-Re D2 branch captures at Re = 100 and Re = 1000 (N = 128) 6, exact-in-time command control 1, single-frequency lid sweep 6, branch iso-energetic transfers 4, multi-Re and multi-seed check 60. Six final rows (classification sensitivity, multi-Re broad breakdown, dissipation-ratio GCI, second-Stokes scaling, lid spatial decomposition, steady-streaming forcing) have zero runs because they are re-analyses of existing runs.}
+\AltTextFor{tab:s22_inventory}{Inventory of the numerical experiments reported in the article. Columns: campaign, method, number of runs, and where reported. PINN campaigns: broad (Re, E*) campaign 185 runs, variance-regularization sweep 90, ten-seed multiplicity 10, extended fifty-seed multiplicity 50, fine lambda\_var sweep 49, network capacity 3, control truncation 6, aspect ratio 3, Fourier versus modified Chebyshev 6. LBM-MRT campaigns: stationary iso-energetic 12, corner-taper control 3, stationary harmonic hierarchy k = 3 to 6 4, branch captures at N = 256 3, branch captures at N = 512 3, multi-Re D2 branch captures at Re = 100 and Re = 1000 (N = 128) 6, exact-in-time command control 1, single-frequency lid sweep 6, Stokes frequency law n = 1, 2, 4 3, branch iso-energetic transfers 4, legacy multi-Re mean-field check 60. Eight final rows are re-analyses of existing runs with zero new runs.}
 \AltTextFor{fig:branch_topology_phases}{Grid of 27 stream-function panels at Re = 500, E* = 0.25 and N = 256: three rows (branches B1, B2, B3) by nine columns. Column (a) is the time-mean stream function; columns (b) to (i) are phase averages at t/T = 0, 1/8, up to 7/8. All panels share one diverging colour scale from -2.10 to +2.10 (units of 1e-2 psi/Uref) and one set of contour levels, so weak fields appear dark. B1 panels are nearly identical across phases, with a single mean cell marked at mid-depth. B2 and B3 panels change strongly with phase, with the mean circulation sitting near the lid. The distance of each phase-averaged field from the time mean spans 3.2\% to 10.3\% for B1, 23\% to 68\% for B3 and 115\% to 329\% for B2, so B1 is quasi-stationary while the instantaneous structure of B2 is not a small perturbation of its mean. The B2 mean circulation is the weakest: max \textbar{}psi\textbar{} = 0.0116, against 0.0363 for B1 and 0.0349 for B3.}
 \AltTextFor{fig:branch_topology_panelscale}{Stream-function panels for the three branch controls at Re = 500, E* = 0.25 and N = 256, each panel annotated with its own maximum \textbar{}psi\textbar{}. Rows: B1, B2, B3. Column (a) is the time-mean stream function, with maximum \textbar{}psi\textbar{} of 0.036 (B1), 0.012 (B2) and 0.035 (B3). Columns (b) to (e) are instantaneous fields at t/T = 0, 1/4, 1/2, 3/4 for B2 (maxima 0.023, 0.018, 0.027, 0.016) and B3 (maxima 0.039, 0.038, 0.031, 0.032). For B1 the four instantaneous panels are replaced by a text note: the four phases match the time mean to within 5.5\%, with rms velocity fluctuation at most 9.5\% of the reference speed and kinetic-energy fluctuation ratio 0.16. On these independent scales the B2 mean flow is a counter-rotating pair hugging the lid, with extrema near (0.23, 0.85) and (0.78, 0.86); the B3 mean extrema are near (0.20, 0.86) and (0.77, 0.80); the B1 mean extrema lie at mid-depth, y = 0.57 and 0.53. Half of the mean kinetic energy lies above y = 0.89 for both unsteady branches, against y = 0.67 for B1.}
 \AltTextFor{tab:s20_fifty_seeds}{Extended 50-seed multiplicity campaign at Re = 500 and E* = 0.25. Three rows for branches B1 (31 seeds, 62\%), B2 (16 seeds, 32\%) and B3 (3 seeds, 6\%), listing count, share in percent, and mean, minimum and maximum of realized energy Er, second-mode fraction f2, temporal fraction ft, and spectral concentration C3.}
@@ -73,6 +73,9 @@ in a lid-driven cavity}
 \AltTextFor{fig:s3_harmonic_hierarchy}{Plot of the stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, showing the monotonic increase of viscous dissipation and enstrophy and the monotonic decrease of kinetic energy with spatial wavenumber k.}
 \AltTextFor{tab:s24_multi_re_lbm}{Independent multi-seed MRT-LBM dissipation check across three operating points: (Re = 500, E* = 0.25), (Re = 700, E* = 2.0) and (Re = 1000, E* = 1.0), with 5 seeds per point for natural and steered realizations. Columns: operating point, branch class, number of natural and steered seeds, and mean/min/max of J\_diss. At every Reynolds number B2 exhibits the highest mean dissipation (0.0446 at Re = 500, 0.0160 to 0.0385 at Re = 700, 0.0463 to 0.0515 at Re = 1000) compared with B1 and B3.}
 \AltTextFor{tab:s25_multi_re_d2}{Cycle-mean energy budget of the three branch controls under the D2 protocol across Re = 100 (N = 128), Re = 500 (N = 256) and Re = 1000 (N = 128) at E* = 0.25. Columns: Re and N, branch, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), ratio Dbar/D(u\_bar), fluctuating share in percent, half-spread A\_eps, cycle-mean kinetic energy Kbar, fluctuating kinetic-energy ratio RK in percent, power-balance residual in percent, and ratio of fluctuating dissipation to second-Stokes estimate. The Jensen gap for B2 is 31.2 at Re = 100, 14.2 at Re = 500 and 13.2 at Re = 1000, while RK decreases monotonically with Re from 93.2\% to 62.9\%.}
+\AltTextFor{tab:s26_spatial_decomp}{Integral spatial decomposition of viscous dissipation across five disjoint regions (top corners, lid layer, side walls, bottom wall, interior core) at Re = 500. Uniform lid (N = 512) puts 54.6\% in the top corners and 12.9\% in the core; k = 1 puts 7.9\% in the corners and 52.4\% in the lid; k = 2 puts 63.1\% in the lid and 23.4\% in the core. Among the branches (N = 256), B1 puts 27.2\% in the core, whereas B2 puts 91.9\% in the lid layer and 94.2\% of its fluctuating dissipation there.}
+\AltTextFor{tab:s27_vorticity_budget}{Complete steady mean-vorticity balance for B1, B2 and B3 at Re = 500, E* = 0.25 and N = 256 over the interior and upper layer (y >= 0.8). Columns: branch, region, RMS norms of viscous diffusion, mean advection, Reynolds-stress vorticity source S\_omega, residual, and normalized residual R\_omega. B1 is advection-diffusion dominated (R\_omega = 2.8\%); B2 is viscous-streaming dominated (viscous 1.65, S\_omega 1.43, advection 0.27, R\_omega = 7.0\%); B3 is a three-way balance (R\_omega = 5.1\%).}
+\AltTextFor{tab:s28_stokes_freq}{Direct single-harmonic Stokes frequency test for sin(2*pi*x)*cos(n*pi*t) with n = 1, 2, 4 at Re = 500, E* = 0.25 and N = 192. Columns: harmonic n, frequency omega\_n, Stokes-layer thickness in grid cells, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), fluctuating dissipation D\_fluct, second-Stokes estimate D\_St, and ratio D\_fluct/D\_St. As n increases from 1 to 4, D\_fluct rises from 1.395e-2 to 2.171e-2 while D\_fluct/D\_St moves from 0.996 to 0.775 as the layer thins from 6.9 to 3.4 cells.}
 
 
 %-------------------------- marked-up version --------------------------
@@ -2027,17 +2030,17 @@ Viscous dissipation and enstrophy \(Z\) rise monotonically with \(k\), while
 kinetic energy \(K\) drops monotonically, reaching \(\varepsilon/\varepsilon_{\mathrm{unif}}=1.990\)
 at \(k=6\).
 
-To verify that the oscillatory-branch dissipation penalty persists beyond
-\(Re=500\) and across multiple random seeds, Table~\ref{tab:s24_multi_re_lbm}
-summarizes \(45\) paired independent MRT-LBM evaluations at
+To verify multi-seed dispersion across operating points, Table~\ref{tab:s24_multi_re_lbm}
+summarizes \(45\) paired evaluations from a legacy MRT-LBM archive at
 \((Re,E^\ast)=(500,0.25)\), \((700,2.0)\) and \((1000,1.0)\) (\(5\) seeds per
-point for natural and steered realizations). Note that these evaluations use
-the native realized actuation energy \(E_r\) of each run rather than the
-\(E^\ast\)-rescaled \(32\)-period protocol of Table~\ref{tab:s5_temporal}, so
-their absolute values \(J_{\mathrm{diss}}\) are compared within each
-operating point. At every Reynolds number (\(Re=500, 700, 1000\)), \(B_2\)
-remains the most dissipative branch on average, confirming that the \(B_2\)
-penalty is not specific to \(Re=500\) or to a single seed. In addition, an
+point for natural and steered realizations). Unlike the D2 cycle-mean protocol of
+Tables~\ref{tab:s5_temporal} and~\ref{tab:s25_multi_re_d2}, this legacy archive
+evaluates \(J_{\mathrm{diss}}\) on the time-averaged velocity field
+\(D(\overline{\mathbf{u}})\) at each run's native realized energy \(E_r\),
+which is why \(B_1\) exceeds \(B_2\) on the natural mean-field metric at
+\(Re=700\) (\(0.0172\) vs.\ \(0.0160\)). Under the exact D2 cycle-mean protocol
+at \(Re=100, 500, 1000\) (Table~\ref{tab:s25_multi_re_d2}), \(B_2\) is
+consistently the most dissipative branch on the cycle average. In addition, an
 independent MRT-LBM corner-regularization campaign on the flat cavity at
 \(Re\in\{100,400,1000\}\) and \(N\in\{128,256,384,512\}\) using a
 \texttt{smoothstep} taper (\(\varepsilon=0.02\)) confirmed that the
@@ -2073,7 +2076,9 @@ Uniform lid & 0 & \(9.498\times10^{-3}\) & 1.000 & \(9.352\times10^{-3}\) & 4.91
 
 \begin{table}[htbp]
 \centering
-\caption{Multi-Reynolds and multi-seed MRT-LBM dissipation check at \(N=256\) (native \(E_r\), \(5\) seeds per operating point).}
+\caption{Legacy multi-Reynolds and multi-seed MRT-LBM mean-field dissipation
+archive at \(N=256\) (evaluated on the time-mean field at native \(E_r\),
+\(5\) seeds per operating point).}
 \label{tab:s24_multi_re_lbm}
 \begin{tabular}{cccccc}
 \toprule
@@ -2119,6 +2124,76 @@ Main Figs.~10--13.
 1000 (128) & \(B_1\) & \(6.79\times10^{-3}\) & \(6.70\times10^{-3}\) & 1.01 & 1.5 & \(9.5\times10^{-4}\) & \(1.07\times10^{-2}\) & 0.12 & \(-6.52\%\) & 77.6\%\\
 1000 (128) & \(B_2\) & \(7.57\times10^{-3}\) & \(5.75\times10^{-4}\) & 13.2 & 92.4 & \(5.2\times10^{-3}\) & \(1.71\times10^{-3}\) & 62.9 & \(-0.89\%\) & 70.1\%\\
 1000 (128) & \(B_3\) & \(6.05\times10^{-3}\) & \(2.95\times10^{-3}\) & 2.06 & 51.4 & \(2.1\times10^{-3}\) & \(5.25\times10^{-3}\) & 8.2 & \(-1.03\%\) & 68.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:s26_spatial_decomp}--\ref{tab:s28_stokes_freq} document the
+three targeted verification studies reported in Main Secs.~5.3, 6.3 and 6.4:
+the integral spatial decomposition of viscous dissipation across five disjoint
+regions (Table~\ref{tab:s26_spatial_decomp}), the complete steady mean-vorticity
+budget closing the steady-streaming mechanism (Table~\ref{tab:s27_vorticity_budget}),
+and the direct single-harmonic Stokes frequency test for \(n=1,2,4\) at
+\(Re=500\), \(E^\ast=0.25\) and \(N=192\) (Table~\ref{tab:s28_stokes_freq}).
+
+\begin{table}[htbp]
+\centering
+\caption{Integral spatial decomposition of viscous dissipation across five
+disjoint regions at \(Re=500\) (Main Sec.~5.3 and Main Fig.~14).}
+\label{tab:s26_spatial_decomp}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+Control & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
+\midrule
+Uniform lid (\(N=512\)) & 54.6\% & 22.9\% & 9.5\% & 0.1\% & 12.9\%\\
+\(k=1\) (\(\sin\pi x\), \(N=512\)) & 7.9\% & 52.4\% & 17.1\% & 0.2\% & 22.4\%\\
+\(k=2\) (\(\sin 2\pi x\), \(N=512\)) & 8.5\% & 63.1\% & 4.5\% & 0.6\% & 23.4\%\\
+\midrule
+\(B_1\) total (\(N=256\)) & 2.3\% & 65.3\% & 4.4\% & 0.8\% & 27.2\%\\
+\(B_2\) total (\(N=256\)) & 1.9\% & 91.9\% & 0.7\% & 0.0\% & 5.6\%\\
+\(B_2\) fluctuating (\(D_{\mathrm{fluct}}\)) & 1.3\% & 94.2\% & 0.2\% & 0.0\% & 4.3\%\\
+\(B_3\) total (\(N=256\)) & 6.9\% & 76.2\% & 6.5\% & 0.0\% & 10.3\%\\
+\(B_3\) fluctuating (\(D_{\mathrm{fluct}}\)) & 1.5\% & 95.3\% & 0.3\% & 0.0\% & 2.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete steady mean-vorticity budget
+\(\nu\nabla^2\overline{\omega}+\mathcal{S}_\omega-(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}=0\)
+at \(Re=500\), \(E^\ast=0.25\) and \(N=256\) (Main Sec.~6.4 and Main Fig.~15).}
+\label{tab:s27_vorticity_budget}
+\scriptsize
+\begin{tabular}{ccccccc}
+\toprule
+Branch & Region & \(\|\nu\nabla^2\overline{\omega}\|_2\) & \(\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2\) & \(\|\mathcal{S}_\omega\|_2\) & \(\|\text{res}\|_2\) & \(R_\omega\)\\
+\midrule
+\(B_1\) & Full interior & 3.038 & 3.048 & 0.040 & 0.085 & 2.8\%\\
+\(B_1\) & Upper (\(y\ge0.8\)) & 6.176 & 6.205 & 0.077 & 0.155 & 2.5\%\\
+\(B_2\) & Full interior & 1.650 & 0.266 & 1.429 & 0.116 & 7.0\%\\
+\(B_2\) & Upper (\(y\ge0.8\)) & 3.373 & 0.570 & 2.941 & 0.227 & 6.7\%\\
+\(B_3\) & Full interior & 2.010 & 2.189 & 0.594 & 0.111 & 5.1\%\\
+\(B_3\) & Upper (\(y\ge0.8\)) & 4.111 & 4.504 & 1.128 & 0.196 & 4.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Direct single-harmonic Stokes frequency test for
+\(\sin(2\pi x)\cos(n\pi t)\) at \(Re=500\), \(E^\ast=0.25\) and \(N=192\)
+(Main Sec.~6.3 and Main Fig.~16).}
+\label{tab:s28_stokes_freq}
+\scriptsize
+\begin{tabular}{cccccccc}
+\toprule
+\(n\) & \(\omega_n\) & \(\delta_n\) (cells) & \(\overline{D}\) & \(D(\overline{\mathbf{u}})\) & \(D_{\mathrm{fluct}}\) & \(D_{\mathrm{St}}\) & \(D_{\mathrm{fluct}}/D_{\mathrm{St}}\)\\
+\midrule
+1 & \(\pi\) & 6.9 & \(1.521\times10^{-2}\) & \(1.254\times10^{-3}\) & \(1.395\times10^{-2}\) & \(1.401\times10^{-2}\) & 0.996\\
+2 & \(2\pi\) & 4.8 & \(1.831\times10^{-2}\) & \(8.175\times10^{-4}\) & \(1.749\times10^{-2}\) & \(1.982\times10^{-2}\) & 0.883\\
+4 & \(4\pi\) & 3.4 & \(2.213\times10^{-2}\) & \(4.175\times10^{-4}\) & \(2.171\times10^{-2}\) & \(2.803\times10^{-2}\) & 0.775\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2259,14 +2334,17 @@ Branch captures at \(N=512\) & LBM-MRT & 3 & Sec.~S4.5; Table~\ref{tab:res_sensi
 Multi-\(Re\) D2 branch captures (\(Re=100,1000\)) & LBM-MRT & 6 & Main Sec.~6.6, Table~5, Figs.~10--13; Table~\ref{tab:s25_multi_re_d2}\\
 Exact-in-time command control (\(B_2\), \(N=256\)) & LBM-MRT & 1 & Sec.~S4.5\\
 Single-frequency lid sweep & LBM-MRT & 6 & Sec.~S4.2\\
+Stokes frequency law (\(n=1,2,4\)) & LBM-MRT & 3 & Main Sec.~6.3, Fig.~16; Table~\ref{tab:s28_stokes_freq}\\
 Branch iso-energetic transfers & LBM-MRT & 4 & Table~\ref{tab:branch_isoenergetic}\\
-Multi-\(Re\) / multi-seed check & LBM-MRT & 60 & Main Sec.~7.3, Table~5, Fig.~9; Table~\ref{tab:s24_multi_re_lbm}\\
+Legacy multi-\(Re\) mean-field check & LBM-MRT & 60 & Main Sec.~7.3; Table~\ref{tab:s24_multi_re_lbm}\\
 Classification sensitivity & reanalysis & 0 & Table~\ref{tab:s3_threshold}\\
-Multi-\(Re\) broad-campaign breakdown & reanalysis & 0 & Main Table~5, Fig.~9; Table~\ref{tab:s22_multi_re}\\
+Multi-\(Re\) broad-campaign breakdown & reanalysis & 0 & Main Table~6, Fig.~9; Table~\ref{tab:s22_multi_re}\\
 Dissipation-ratio GCI & derived & 0 & Table~\ref{tab:s5_ratio_gci}\\
 Second-Stokes scaling & derived & 0 & Table~\ref{tab:stokes_scaling}\\
 Lid spatial decomposition & derived & 0 & Table~\ref{tab:lid_structure}\\
+Integral spatial decomposition & derived & 0 & Main Sec.~5.3, Fig.~14, Table~7; Table~\ref{tab:s26_spatial_decomp}\\
 Steady-streaming forcing & derived & 0 & Table~\ref{tab:streaming_forcing}\\
+Closed mean-vorticity budget & derived & 0 & Main Sec.~6.4, Fig.~15; Table~\ref{tab:s27_vorticity_budget}\\
 \bottomrule
 \end{tabular}
 \end{table}
