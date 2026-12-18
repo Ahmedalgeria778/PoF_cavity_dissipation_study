@@ -1,0 +1,2504 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{seqsplit}
+\geometry{margin=2.2cm}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+
+\title{\textbf{Supplementary Material}\\[6pt]
+Spatio-temporal wall-actuation modes\\
+and cycle-mean viscous dissipation\\
+in a lid-driven cavity}
+
+\author{Ahmed BENIAICHE\(^{1}\), Abderrahim LARABI\(^{1}\), Mebarek BELKADI\(^{2}\) \\[4pt]
+\(^{1}\)Laboratory of Fluid Mechanics, Ecole Militaire Polytechnique, Algiers, Algeria \\
+\(^{2}\)Laboratory of Turbomachinery, Ecole Militaire Polytechnique, Algiers, Algeria}
+\date{}
+
+
+% ---------------------------------------------------------------------
+% Alternative text for figures and tables.
+% \AltTextFor{<label>}{<text>} registers the text; it is printed in a
+% small italic paragraph directly below the caption of the float whose
+% \label is <label> (every float here places \label right after \caption).
+% The auto-generated files in data_appendix/ are left untouched.
+% ---------------------------------------------------------------------
+\makeatletter
+\newcommand{\AltTextFor}[2]{\expandafter\gdef\csname alt@#1\endcsname{#2}}
+\newcommand{\alt@print}[1]{%
+  \par\nopagebreak\vspace{2pt}%
+  {\raggedright\noindent\footnotesize\itshape\textbf{Alt text:} #1\par}%
+  \vspace{4pt}}
+\def\alt@newlabel#1{%
+  \alt@origlabel{#1}%
+  \@ifundefined{alt@#1}{}{\alt@print{\csname alt@#1\endcsname}}}
+\AtBeginDocument{\let\alt@origlabel\label\let\label\alt@newlabel}
+\makeatother
+\AltTextFor{tab:s1_network}{Two-row table specifying the two neural networks. Flow network: 6 hidden layers plus input and output layers, 64 neurons per layer, tanh activation, 4 inputs, 3 outputs (u, v, p). Control network: 4 hidden layers plus input and output layers, 32 neurons per layer, tanh activation, 1 input, 30 outputs (the Fourier coefficients a\_mn).}
+\AltTextFor{tab:s3_threshold}{Sensitivity of the pooled branch frequencies (185 realizations) to the dominance factor k and the floor phi of the classification rule, one parameter varied at a time. Columns: parameter, value, B1, B2 and B3 percentages, number of realizations reclassified. The reference rule (k = 2, phi = 0.5) gives B1 42.2\%, B2 43.8\%, B3 14.1\% and zero reclassified. Across the eight rows B1 stays between 39.5\% and 43.2\% and B2 between 40.0\% and 47.6\%, while the residual class B3 varies more, from 9.2\% to 20.5\%. At most 12 realizations change label.}
+\AltTextFor{tab:lid_structure}{Spatial sine decomposition of the imposed lid series of the three branch controls. Columns: control, stationary energy share E0, stationary second-mode coefficient a20, first temporal harmonic share E1/Etot, coefficient a11, share of the m = 1 spatial mode in the first harmonic, and reversing span (fraction of lid nodes that change sign during the period). B1 is almost entirely stationary (E0 = 0.987, a20 = +0.679) and only 0.4\% of its lid reverses. B2 is almost entirely first-harmonic oscillation (E1/Etot = 0.977, a11 = 0.981) and 100\% of its lid reverses. B3 mixes both (E0 = 0.552, E1/Etot = 0.433) and 36.2\% of its lid reverses.}
+\AltTextFor{tab:s2_ten_seeds}{Seed-level results of the ten-seed experiment at Re = 500 and E* = 0.25. Ten rows, seeds 0 to 9; columns: realized energy Er, second-mode fraction f2 in percent, temporal fraction ft in percent, total loss, and classification. Seeds 1, 2, 6 and 7 are second-mode (B1) with f2 from 86.3\% to 91.3\%; seeds 3, 5, 8 and 9 are temporal (B2) with ft from 97.8\% to 99.6\%; seeds 0 and 4 are intermediate (B3) with f2 near 52\% to 53\% and ft near 44\% to 45\%. Total loss lies in a narrow range, 1.371 to 1.394, for all classes.}
+\AltTextFor{tab:s3_ablation}{Loss-term ablation at Re = 500 and E* = 0.25, eight configurations. Columns: configuration, realized energy Er, f2 and ft in percent, and interpretation. The baseline is second-mode dominated (f2 = 92.2\%, ft = 1.3\%). Removing the variance term, alone or together with another term, drops f2 to 0.2\% or 0.3\% and shifts the control to the first-harmonic class B\_first. Removing only the Reynolds-separation term or only the dissipation term leaves the result essentially unchanged. Halving or doubling the variance weight changes f2 only slightly (89.3\% and 92.8\%).}
+\AltTextFor{tab:bfirst_ablation}{First-harmonic content of the controls trained without the variance term, at three operating points with five seeds each. Columns: operating point, target energy, f1, f2 and ft in percent, and number of seeds classified B\_first. Re = 1000 with E* = 1: f1 from 86.8\% to 97.2\%. Re = 500 with E* = 0.25: f1 from 89.9\% to 93.6\%. Re = 700 with E* = 2: f1 from 93.1\% to 98.6\%. In every case f2 is at most 2.41\%, and all five seeds at each point (5/5) are B\_first.}
+\AltTextFor{tab:s6_capacity}{Network capacity sensitivity at Re = 500 and E* = 0.25 for three network sizes. Columns: configuration, layers, neurons, flow-network parameters, total parameters, realized energy, f2 and ft in percent. Small: 4 layers of 32 neurons, 7,649 total parameters. Reference: 6 layers of 64 neurons, 25,537 total. Large: 8 layers of 128 neurons, 120,833 total. f2 stays between 89.5\% and 92.2\% and ft between 1.2\% and 2.1\% across the three sizes.}
+\AltTextFor{tab:s6_truncation}{Control-truncation sensitivity at Re = 500 and E* = 0.25, six rows. Columns: number of spatial and temporal modes (Nx, Nt), total modes, amplitude A2, realized energy, f2 and ft in percent, and class. Truncations (4,3), (6,1), (6,3), (6,5) (the reference), (8,5) and (8,9) all give class B1, with f2 from 87.3\% to 92.3\% and ft from 0.0\% to 2.4\%. Realized energy ranges from 0.2475 to 0.2778.}
+\AltTextFor{tab:s7_aspect_ratio}{Aspect-ratio sensitivity at Re = 500 and E* = 0.25, three rows for AR = 0.5, 1.0 and 2.0. Columns: aspect ratio, streamwise length Lx, amplitude A2, realized energy, f2 and ft in percent. At AR = 1.0 and 2.0 the second harmonic dominates (f2 = 92.2\% and 91.2\%, ft = 1.3\% and 1.6\%). At AR = 0.5 the concentration weakens: f2 = 69.9\% and ft = 26.7\%.}
+\AltTextFor{tab:s5_isoenergetic}{Grid convergence of the integrated viscous dissipation for four stationary controls at Re = 500 and matched actuation energy E* = 0.25, on grids N = 128, 256 and 512. Columns: control, energy Er, dissipation at the three grids, fine-grid convergence index GCI512 in percent, and dissipation at N = 512 relative to the uniform lid. Rows: uniform lid (dissipation 0.00774, 0.00948, 0.01102; GCI 130.71\%, flagged as not converged; ratio 1.000), k = 1 (GCI 3.85\%; ratio 0.647), k = 2 (GCI 5.62\%; ratio 1.076) and the B1 PINN mean profile (Er = 0.2503; GCI 6.01\%; ratio 1.134). Ordering at N = 512: k = 1 lowest, then uniform lid, k = 2, B1 mean.}
+\AltTextFor{tab:s5_corner}{Effect of the upper-corner velocity discontinuity on grid convergence at Re = 500 and E* = 0.25, grids N = 128, 256 and 512. Columns: control, dissipation at the three grids, observed order of convergence, GCI512 in percent, and dissipation at N = 512 relative to the discontinuous uniform lid. The discontinuous uniform lid has observed order 0.18 and GCI 130.71\%, so it does not converge. The same lid with a raised-cosine corner taper of width 0.05 converges, with observed order 0.96, GCI 7.79\% and a dissipation ratio of 0.786.}
+\AltTextFor{tab:s5_ratio_gci}{Grid convergence of dissipation ratios to a reference lid at Re = 500 and E* = 0.25. Columns: reference (sharp lid or corner-regularized lid), control (k = 1, k = 2, B1 PINN mean), ratio at N = 128, 256 and 512, observed order, GCI of the ratio in percent, and extrapolated ratio. With the sharp lid as reference the ratios drift by 18\% to 21\%; only k = 1 yields an estimate (order 0.28, GCI 72.37\%) and k = 2 and B1 mean have dashes because the estimator does not apply. With the regularized lid as reference all three converge: k = 1 goes 0.886, 0.843, 0.823 (GCI 3.06\%); k = 2 goes 1.413, 1.384, 1.368 (GCI 1.91\%); B1 mean goes 1.488, 1.458, 1.443 (GCI 1.39\%).}
+\AltTextFor{tab:s5_temporal}{Cycle-averaged response of the three branch controls at Re = 500, N = 256 and E* = 0.25. Columns: control, temporal fraction ft, actuation energy, cycle-mean dissipation, half-spread of the dissipation over the cycle, dissipation of the time-mean field, ratio of cycle mean to mean-field dissipation, fluctuating share of the cycle mean in percent, and kinetic-energy fluctuation ratio RK in percent. B1: ratio 1.02, fluctuating share 1.8\%, RK 0.16\%. B3: ratio 2.16, share 53.7\%, RK 12.47\%. B2: ratio 14.18, share 92.9\%, RK 74.88\%. Cycle means are 1.19e-2 (B1), 1.44e-2 (B2) and 1.17e-2 (B3).}
+\AltTextFor{tab:branch_isoenergetic}{Iso-energetic comparison of seven controls at Re = 500, N = 256 and cycle-mean actuation energy about 0.25. Columns: control, temporal fraction ft, actuation energy, dissipation of the mean field, cycle-mean dissipation, their ratio, half-spread of the dissipation, and cycle-mean kinetic energy (branch captures only). Four stationary rows (uniform lid, k = 1, k = 2, B1 mean profile) have ratio 1.00 and zero spread. Three branch rows: B1 full series ratio 1.02, B2 seed 5 ratio 14.18, B3 seed 0 ratio 2.16. The ordering of cycle-mean totals differs from the ordering of mean-field dissipation: B2 has the smallest mean-field value (1.02e-3) but the largest cycle mean (1.44e-2).}
+\AltTextFor{tab:res_sensitivity}{Grid-refinement sensitivity of the three temporal captures between N = 256 and N = 512 at Re = 500 and E* = 0.25. For each branch (B1, B2, B3) two rows give the values at N = 256 and N = 512 and a third row gives the change. Columns: N, cycle-mean dissipation, mean-field dissipation, fluctuating dissipation, fluctuating share in percent, kinetic energy, lid power, balance residual in percent, and largest near-wall nodal velocity offset in percent. Cycle-mean dissipation rises by 5.4\% (B1), 7.3\% (B2) and 7.1\% (B3). The balance residual roughly halves: -2.79\% to -1.36\% (B1), -0.60\% to -0.32\% (B2), -0.44\% to -0.18\% (B3). The offset falls by 47\%, 38\% and 41\%.}
+\AltTextFor{tab:stokes_scaling}{Harmonic budget of the imposed lid signals and the second-Stokes estimate of the fluctuating dissipation for the three branches. Columns: branch, actuation energy in temporal harmonics E0 to E3, Stokes estimate, measured fluctuating dissipation, measured value as a percentage of the estimate, and Stokes-layer thickness of the fundamental and fourth harmonic in grid cells. B1: energy almost all in E0 (0.2469); estimate 1.81e-4 against measured 2.15e-4 (118.5\%). B2: energy mainly in E1 (0.2443); estimate 1.41e-2 against 1.34e-2 (94.9\%). B3: energy split between E0 (0.1380) and E1 (0.1081); estimate 6.38e-3 against 6.28e-3 (98.3\%). Layer thickness is 9.1 cells for the fundamental and 4.6 cells for the fourth harmonic in all rows.}
+\AltTextFor{tab:streaming_forcing}{Reynolds-stress forcing of the mean flow for the three branch captures at Re = 500, E* = 0.25 and N = 256. Columns: control, streamwise normal stress at the lid, norm of the forcing, norm of the viscous term, ratio of the two norms, ratio of their maxima, and the vorticity source with its location. B1: forcing-to-viscous ratio 0.0027, vorticity source 1.1 at (0.08, 0.99). B2: ratio 0.2593, source +23.7 at (0.36, 0.99). B3: ratio 0.0672, source -22.1 at (0.64, 0.99). The two unsteady branches have forcing ratios one to two orders of magnitude larger than B1, with vorticity sources of opposite sign just under the lid.}
+\AltTextFor{tab:s10_software}{Two-column table of software versions in two blocks. Identification (PINN): Python 3.10.12, PyTorch 2.0.1+cu118, NumPy 1.24.3, SciPy 1.11.1. Verification (MRT-LBM): Python 3.14.5, NumPy 2.5.3, SciPy 1.18.1, Numba 0.68.1 (LLVM JIT, parallel, float64), Matplotlib 3.11.2 (Agg backend), and a custom D2Q9 MRT solver with half-way bounce-back and lid momentum injection.}
+\AltTextFor{tab:s22_inventory}{Inventory of the numerical experiments reported in the article. Columns: campaign, method, number of runs, and where reported. PINN campaigns: broad (Re, E*) campaign 185 runs, variance-regularization sweep 90, ten-seed multiplicity 10, extended fifty-seed multiplicity 50, fine lambda\_var sweep 49, network capacity 3, control truncation 6, aspect ratio 3, Fourier versus modified Chebyshev 6. LBM-MRT campaigns: stationary iso-energetic 12, corner-taper control 3, stationary harmonic hierarchy k = 3 to 6 4, branch captures at N = 256 3, branch captures at N = 512 3, multi-Re D2 branch captures at Re = 100 and Re = 1000 (N = 128) 6, exact-in-time command control 1, single-frequency lid sweep 6, Stokes frequency law n = 1, 2, 4 3, branch iso-energetic transfers 4, legacy multi-Re mean-field check 60. Eight final rows are re-analyses of existing runs with zero new runs.}
+\AltTextFor{fig:branch_topology_phases}{Grid of 27 stream-function panels at Re = 500, E* = 0.25 and N = 256: three rows (branches B1, B2, B3) by nine columns. Column (a) is the time-mean stream function; columns (b) to (i) are phase averages at t/T = 0, 1/8, up to 7/8. All panels share one diverging colour scale from -2.10 to +2.10 (units of 1e-2 psi/Uref) and one set of contour levels, so weak fields appear dark. B1 panels are nearly identical across phases, with a single mean cell marked at mid-depth. B2 and B3 panels change strongly with phase, with the mean circulation sitting near the lid. The distance of each phase-averaged field from the time mean spans 3.2\% to 10.3\% for B1, 23\% to 68\% for B3 and 115\% to 329\% for B2, so B1 is quasi-stationary while the instantaneous structure of B2 is not a small perturbation of its mean. The B2 mean circulation is the weakest: max \textbar{}psi\textbar{} = 0.0116, against 0.0363 for B1 and 0.0349 for B3.}
+\AltTextFor{fig:branch_topology_panelscale}{Stream-function panels for the three branch controls at Re = 500, E* = 0.25 and N = 256, each panel annotated with its own maximum \textbar{}psi\textbar{}. Rows: B1, B2, B3. Column (a) is the time-mean stream function, with maximum \textbar{}psi\textbar{} of 0.036 (B1), 0.012 (B2) and 0.035 (B3). Columns (b) to (e) are instantaneous fields at t/T = 0, 1/4, 1/2, 3/4 for B2 (maxima 0.023, 0.018, 0.027, 0.016) and B3 (maxima 0.039, 0.038, 0.031, 0.032). For B1 the four instantaneous panels are replaced by a text note: the four phases match the time mean to within 5.5\%, with rms velocity fluctuation at most 9.5\% of the reference speed and kinetic-energy fluctuation ratio 0.16. On these independent scales the B2 mean flow is a counter-rotating pair hugging the lid, with extrema near (0.23, 0.85) and (0.78, 0.86); the B3 mean extrema are near (0.20, 0.86) and (0.77, 0.80); the B1 mean extrema lie at mid-depth, y = 0.57 and 0.53. Half of the mean kinetic energy lies above y = 0.89 for both unsteady branches, against y = 0.67 for B1.}
+\AltTextFor{tab:s20_fifty_seeds}{Extended 50-seed multiplicity campaign at Re = 500 and E* = 0.25. Three rows for branches B1 (31 seeds, 62\%), B2 (16 seeds, 32\%) and B3 (3 seeds, 6\%), listing count, share in percent, and mean, minimum and maximum of realized energy Er, second-mode fraction f2, temporal fraction ft, and spectral concentration C3.}
+\AltTextFor{tab:s21_lambda_sweep}{Fine sweep of the variance-regularization weight lambda\_var from 0 to 10 at Re = 500 and E* = 0.25 with 7 seeds per level (49 runs total). Columns: lambda\_var, dominant branch class, counts of B\_first, B1, B2 and B3, and mean Er, f1, f2 and ft. For lambda\_var <= 0.01 all 7 seeds fall into B\_first with mean f1 between 0.65 and 0.68; at lambda\_var = 0.1 all 7 seeds shift to B1; for lambda\_var >= 1 the multi-branch landscape (B1, B2, B3) is recovered.}
+\AltTextFor{tab:s22_multi_re}{Branch counts and mean modal fractions across the 185-run broad campaign for six Reynolds numbers: Re = 100, 300, 500, 700, 900 and 1000. All three branches B1, B2 and B3 appear at every Reynolds number, with B1 and B2 together accounting for 77\% to 92\% of realizations at each Re.}
+\AltTextFor{tab:s23_harmonic_hierarchy}{Stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, compared with the uniform lid. Columns: control, harmonic index k, dissipation epsilon, ratio to uniform lid, kinetic energy K, and enstrophy Z. Dissipation ratio grows monotonically from 0.726 (k = 1) and 1.188 (k = 2) to 1.345 (k = 3), 1.603 (k = 4), 1.818 (k = 5) and 1.990 (k = 6), while K drops from 1.22e-2 to 3.42e-3 and Z rises from 3.46 to 9.84.}
+\AltTextFor{fig:s3_harmonic_hierarchy}{Plot of the stationary spatial-harmonic hierarchy for k = 1 to 6 at Re = 500, E* = 0.25 and N = 256, showing the monotonic increase of viscous dissipation and enstrophy and the monotonic decrease of kinetic energy with spatial wavenumber k.}
+\AltTextFor{tab:s24_multi_re_lbm}{Independent multi-seed MRT-LBM dissipation check across three operating points: (Re = 500, E* = 0.25), (Re = 700, E* = 2.0) and (Re = 1000, E* = 1.0), with 5 seeds per point for natural and steered realizations. Columns: operating point, branch class, number of natural and steered seeds, and mean/min/max of J\_diss. At every Reynolds number B2 exhibits the highest mean dissipation (0.0446 at Re = 500, 0.0160 to 0.0385 at Re = 700, 0.0463 to 0.0515 at Re = 1000) compared with B1 and B3.}
+\AltTextFor{tab:s25_multi_re_d2}{Cycle-mean energy budget of the three branch controls under the D2 protocol across Re = 100 (N = 128), Re = 500 (N = 256) and Re = 1000 (N = 128) at E* = 0.25. Columns: Re and N, branch, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), ratio Dbar/D(u\_bar), fluctuating share in percent, half-spread A\_eps, cycle-mean kinetic energy Kbar, fluctuating kinetic-energy ratio RK in percent, power-balance residual in percent, and ratio of fluctuating dissipation to second-Stokes estimate. The Jensen gap for B2 is 31.2 at Re = 100, 14.2 at Re = 500 and 13.2 at Re = 1000, while RK decreases monotonically with Re from 93.2\% to 62.9\%.}
+\AltTextFor{tab:s26_spatial_decomp}{Integral spatial decomposition of viscous dissipation across five disjoint regions (top corners, lid layer, side walls, bottom wall, interior core) at Re = 500 for stationary controls (N = 512) and the three branches at both N = 256 and N = 512, including absolute total dissipation D\_tot and lid-layer thickness sensitivity for delta\_w in {0.03, 0.05, 0.08}. At N = 512, B1 puts 66.2\% in the lid and 26.3\% in the core, B2 puts 92.2\% in the lid (94.4\% of fluctuating dissipation) and 5.3\% in the core, and B3 puts 77.0\% in the lid (95.6\% of fluctuating dissipation) and 9.7\% in the core.}
+\AltTextFor{tab:s27_vorticity_budget}{Complete steady mean-vorticity balance and signed projections for B1, B2 and B3 at Re = 500, E* = 0.25 at N = 256 (second-order and fourth-order operators) and N = 512 (fourth-order operator) over the interior and upper layer (y >= 0.8). Columns: branch, grid and operator, region, RMS norms of viscous diffusion, mean advection, Reynolds-stress vorticity source S\_omega, residual, max-normalized residual R\_omega, additive-normalized residual epsilon\_omega, cosine similarity cos(S\_omega, -visc), and signed compensation fraction. Under fourth-order evaluation at N = 512, epsilon\_omega drops to 0.13\% (B1), 2.42\% (B2) and 0.72\% (B3), while B2 compensation stays at +0.875 (cos = +0.987) and B3 stays at -0.043.}
+\AltTextFor{tab:s28_stokes_freq}{Direct single-harmonic Stokes frequency test for sin(2*pi*x)*cos(n*pi*t) with n = 1, 2, 4 at Re = 500 and E* = 0.25, comparing fixed N = 192 against Stokes-resolved grids (N = 192 for n = 1, N = 384 for n = 2, N = 512 for n = 4). Columns: harmonic n, grid N, frequency omega\_n, Stokes-layer thickness in grid cells, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), fluctuating dissipation D\_fluct, second-Stokes estimate D\_St, and ratio D\_fluct/D\_St. On resolved grids (delta\_n >= 6.9 cells), D\_fluct/D\_St collapses onto 0.996, 1.009 and 0.976.}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%=============================================================
+\section*{Overview}
+%=============================================================
+
+This Supplementary Material accompanies the manuscript \textit{``Spatio-temporal
+wall-actuation modes and cycle-mean viscous dissipation in a lid-driven cavity''}.
+It
+contains detailed numerical formulations, complete network architecture
+specifications, cell- and seed-level campaign datasets for all sensitivity campaigns,
+grid-convergence calculations, the wall-shear estimator analysis, and reproducibility
+guidelines. The material is organized so that the main text can be read as a
+fluid-mechanics paper: every result that concerns the identification procedure, the
+variational landscape, the sensitivity campaigns or the numerical verification is
+documented here, while the main text retains only the physical formulation, the
+actuation modes, the dissipation comparison and its interpretation. All section
+numbers in this document are prefixed with ``S'' to distinguish them from main-text
+sections, and all figures are numbered S1, S2, \ldots{} independently of the main
+text. The tables are numbered in the same way, so that Table~S1 of this document is
+distinct from Table~1 of the main text. Cross-references to the main manuscript are
+written out explicitly as ``Main Sec.~X'', ``Main Fig.~X'' or ``Main Table~X''.
+
+%=============================================================
+\section*{Nomenclature and Abbreviations}
+%=============================================================
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textit{Roman symbols}}\\
+\midrule
+\(a_{mn}\) & spatio-temporal Fourier control coefficients (\(m=1,\dots,N_x\); \(n=0,\dots,N_t-1\))\\
+\(A_\varepsilon\) & half-spread of \(D(t)\) over the cycle, \((D_{\max}-D_{\min})/2\)\\
+\(AR\) & cavity aspect ratio, \(L_x/L_y\)\\
+\(C_3\) & spectral rank concentration, sum of the three largest control-energy fractions\\
+\(D, \overline{D}\) & instantaneous viscous dissipation rate and its cycle mean\\
+\(E_{\mathrm{act}}, E_r, E^\ast\) & instantaneous actuation norm, realized cycle-mean energy, and target energy\\
+\(f_1, f_2, f_t\) & first-harmonic, second-harmonic, and temporal control-energy fractions\\
+\(h\) & post-processing node spacing, \(1/(N-1)\)\\
+\(J_{\mathrm{diss}}\) & independent MRT-LBM viscous dissipation metric in multi-\(Re\)/multi-seed checks\\
+\(k\) & spatial harmonic index (and dominance factor in Sec.~S2.3)\\
+\(K, \overline{K}\) & instantaneous and cycle-mean kinetic energy\\
+\(L_x, L_y\) & streamwise and wall-normal cavity dimensions\\
+\(N\) & number of lattice nodes per cavity side\\
+\(N_x, N_t\) & spatial and temporal Fourier truncation orders\\
+\(p_{\mathrm{obs}}\) & observed order of grid convergence from Richardson extrapolation\\
+\(P_{\mathrm{lid}}, \overline{P}_{\mathrm{lid}}^{\mathrm{rec}}\) & mechanical lid power and recovered outermost-row power estimator\\
+\(R_K\) & fluctuating kinetic-energy ratio, \(\overline{K}_{\mathrm{fluct}}/\overline{K}\)\\
+\(Re, \widetilde{Re}\) & Reynolds number and normalized Reynolds input to the networks\\
+\(\mathbf{S}\) & strain-rate tensor, \((\nabla\mathbf{u}+\nabla\mathbf{u}^{\mathsf T})/2\)\\
+\(S_\omega\) & steady-streaming vorticity source, \(\nabla\times\mathbf{F}\)\\
+\(t_{\mathrm{phys}}, T\) & physical nondimensional time and forcing period (\(T=2\))\\
+\(\mathbf{u}=(u,v)\) & velocity vector and components\\
+\(U_{\mathrm{lid}}\) & prescribed lid velocity profile\\
+\(U_{\mathrm{ref}}\) & lattice reference velocity (\(0.05\) in lattice units)\\
+\(x, y\) & streamwise and wall-normal coordinates\\
+\(Z\) & enstrophy, \(\tfrac12\int_\Omega |\omega|^2\,d\Omega\)\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Greek and branch symbols}}\\
+\midrule
+\(B_1, B_2, B_3\) & empirical branch classes: quasi-steady two-lobe, lid-oscillatory, mixed\\
+\(B_{\mathrm{first}}\) & first-harmonic branch class (\(f_1>0.5\))\\
+\(\delta, \delta_n\) & corner taper width and \(n\)-th harmonic Stokes-layer thickness\\
+\(\Delta x, \Delta t\) & hydrodynamic lattice spacing (\(1/N\)) and time step (\(U_{\mathrm{ref}}/N\))\\
+\(\varepsilon_N, \overline{\varepsilon}\) & integrated viscous dissipation at resolution \(N\) and its cycle average\\
+\(\theta\) & normalized phase, \(t_{\mathrm{phys}}/T\in[0,1]\)\\
+\(\lambda_{\mathrm{var}}\) & weight of the spatial-variance regularization loss\\
+\(\nu, \nu_{\mathrm{latt}}\) & physical and lattice kinematic viscosities\\
+\(\tau\) & training-window time coordinate (\(\tau\in[0,1]\))\\
+\(\phi\) & dominance-rule energy floor (\(\phi=0.5\))\\
+\(\psi, \omega\) & stream function and vorticity\\
+\(\omega_n\) & angular frequency of temporal harmonic \(n\) (\(\omega_n=n\pi\))\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Abbreviations}}\\
+\midrule
+BC & boundary condition\\
+D2Q9 & two-dimensional nine-velocity lattice model\\
+FD & finite difference\\
+GCI & grid-convergence index\\
+JIT & just-in-time compilation\\
+LBM & lattice-Boltzmann method\\
+LLVM & Low-Level Virtual Machine compiler backend\\
+MRT & multiple-relaxation-time\\
+PDE & partial differential equation\\
+PINN & physics-informed neural network\\
+RMSE & root-mean-square error\\
+rms & root-mean-square\\
+SHA-256 & Secure Hash Algorithm 256-bit\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================
+\section{Detailed PINN Implementation}
+%=============================================================
+
+\subsection{Network Architecture Specifications}
+
+The physics-informed optimization employs two separate fully connected neural
+networks operating in double-precision (float64) arithmetic throughout: a
+\emph{flow network} that represents the velocity and pressure fields
+\((u,v,p)(x,y,t;\widetilde{Re})\), and a \emph{control network} that represents
+the spatio-temporal Fourier coefficients \(a_{mn}(\widetilde{Re})\). The two
+networks share the same input normalization but have different widths and depths,
+reflecting the different complexity of the flow field and the low-dimensional
+control space.
+
+\textbf{Input normalization.} The spatial coordinates \((x,y)\in[0,L_x]\times[0,1]\)
+are fed directly to the networks, and so is the training-time variable
+\(\tau\in[0,T_{\max}]=[0,1]\). This variable is \emph{not} a second time scale: it
+is the same nondimensional time as the one appearing in the Navier--Stokes
+equations of Main Sec.~2.1, and the training merely restricts it to the interval
+\([0,1]\). The exported signal is the same Fourier series re-evaluated on that
+clock over the complete forcing period, \(t_{\mathrm{phys}}\in[0,T]=[0,2]\)
+(Sec.~S2.1); \(\tau\) and \(t_{\mathrm{phys}}\) are the same variable observed over
+different windows, and their relation is stated below. The Reynolds number is
+normalized to
+\begin{equation}
+\widetilde{Re}=\frac{Re-550}{450}\in[-1,1],
+\end{equation}
+so that the training range \(Re\in[100,1000]\) maps to \([-1,1]\), improving
+numerical conditioning of the gradient computations.
+
+\textbf{Flow network.} Six hidden layers, each with 64 neurons, using hyperbolic
+tangent (\(\tanh\)) activation functions. Inputs: \((x,y,\tau,\widetilde{Re})\),
+where \(\tau\in[0,1]\) is the nondimensional time of the governing equations sampled
+over the training window,
+dimension 4. Outputs: \((u,v,p)\), dimension 3. Total trainable parameters:
+\(4\times64 + 64 + 5\times(64\times64 + 64) + 64\times3 + 3 = 21\,315\).
+
+\textbf{Control network.} Four hidden layers, each with 32 neurons, using \(\tanh\)
+activation. Inputs: \((\widetilde{Re})\), dimension 1. Outputs:
+\(\{a_{mn}\}_{m=1,\ldots,N_x;\,n=0,\ldots,N_t-1}\), dimension \(N_x\times N_t=30\)
+(baseline). Total trainable parameters: \(1\times32 + 32 + 3\times(32\times32 + 32) + 32\times30 + 30 = 4\,222\).
+
+\textbf{Initialization.} All network weights are initialized using the
+Xavier/Glorot normal distribution with zero-mean and variance
+\(\sigma^2=2/(n_{\mathrm{in}}+n_{\mathrm{out}})\) where \(n_{\mathrm{in}}\) and
+\(n_{\mathrm{out}}\) are the fan-in and fan-out of each layer. All biases are
+initialized to zero.
+
+\textbf{Precision.} All weight tensors, input tensors, automatic differentiation
+operations, and loss evaluations use 64-bit (double) precision. This choice avoids
+numerical cancellation in the evaluation of the PDE residuals, which involve
+second-order derivatives of the network outputs.
+
+Table~\ref{tab:s1_network} summarizes the architecture specifications.
+
+\begin{table}[h]
+\centering
+\caption{Neural network architecture specifications for flow and control networks.}
+\label{tab:s1_network}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Network & Layers & Neurons & Activation & Inputs & Outputs\\
+\midrule
+Flow    & 6 hidden + I/O & 64 & \(\tanh\) & 4 & 3 (u,v,p)\\
+Control & 4 hidden + I/O & 32 & \(\tanh\) & 1 & 30 (\(a_{mn}\))\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Collocation Sampling and Initialization}
+
+All collocation points are resampled from scratch at the beginning of each
+training epoch, preventing overfitting to any fixed quadrature set.
+
+\textbf{Interior PDE collocation:} \(N_{\mathrm{phys}}=4\,000\) points sampled
+uniformly at random over the computational domain
+\(\Omega\times[0,T_{\max}]=[0,L_x]\times[0,1]\times[0,1]\). The time coordinate fed
+to the network is the nondimensional time variable \(\tau\in[0,T_{\max}]=[0,1]\) of
+the governing equations, restricted to the training window and drawn
+uniformly, and the temporal basis of the control is \(\cos(n\pi\tau)\) over that
+interval; the full forcing period \(T=2\) is reached only on export (Sec.~S2.1),
+so the training window covers one half-period of the fundamental harmonic. At each epoch, three
+Reynolds-number values are selected from the set \(\{100,300,500,700,900,1000\}\);
+each interior point is evaluated at all three selected \(Re\) values, giving an
+effective PDE sample size of \(3N_{\mathrm{phys}}=12\,000\) residual evaluations
+per epoch.
+
+\textbf{Boundary collocation:} \(N_{\mathrm{BC}}=600\) points distributed across
+the boundary \(\partial\Omega\), split as \(200\) on \(\Gamma_{\mathrm{top}}\)
+(upper lid) and \(400\) on \(\Gamma_{\mathrm{stat}}\) (bottom and lateral walls),
+resampled uniformly at each epoch.
+
+\textbf{Reynolds parameter:} During each epoch, 6 discrete Reynolds values
+($100$, $300$, $500$, $700$, $900$, $1000$) are used for boundary-condition
+enforcement and the Reynolds-separation regularization.
+
+\subsection{Optimization Schedule and Hyperparameters}
+
+Training proceeds in two stages:
+
+\textbf{Stage 1 --- Pre-training (300 epochs):} Only the flow network weights
+are updated. The control coefficients \(a_{mn}\) are frozen at zero, preventing
+the optimizer from immediately collapsing to degenerate control solutions before
+a physically consistent flow representation has been established. During this
+stage, only the PDE residual, boundary-condition, and Reynolds-separation losses
+are active (the dissipation and energy objectives depend on flow accuracy to be
+meaningful).
+
+\textbf{Stage 2 --- Joint optimization (3\,000 epochs):} All flow and control
+network weights are updated simultaneously. The full multi-objective loss
+described in Sec.~S1.4 is active with the reference weights listed after Eq.~\eqref{eq:loss}.
+
+\textbf{Optimizer:} Adam with \(\beta_1=0.9\), \(\beta_2=0.999\),
+\(\epsilon_{\mathrm{Adam}}=10^{-8}\).
+
+\textbf{Learning rate schedule:} Initial rate \(\eta_0=8\times10^{-4}\) with
+exponential decay by factor \(0.995\) every 100 epochs, giving
+\(\eta(e)=\eta_0\times0.995^{\lfloor e/100\rfloor}\). After 3\,000 epochs, the
+effective learning rate is approximately \(8\times10^{-4}\times0.995^{30}
+\approx 6.9\times10^{-4}\), so the learning rate has decayed by only \(\sim14\%\)
+over the full training. No gradient clipping is applied.
+
+\textbf{Convergence behavior:} Typical behavior over the 3\,000-epoch joint phase
+shows \(\mathcal{L}_{\mathrm{PDE}}\) reaching approximately \(10^{-3}\) by epoch
+3\,000, \(\mathcal{L}_{\mathrm{BC}}\) below \(5\times10^{-4}\), and
+\(\mathcal{L}_{\mathrm{ctrl}}\) below \(10^{-4}\) (corresponding to
+\(|E_r-E^*|<10^{-2}\)). The total loss value at convergence lies in the range
+\([1.37,1.40]\) for the \((Re,E^*)=(500,0.25)\) condition used in the seed study.
+
+\textbf{Seed sensitivity:} The early training stochasticity during Stage 1
+determines which outcome cluster is entered during Stage 2. Once Stage 2 begins,
+the optimizer rarely switches clusters, explaining the reproducible classification
+of each realization. No early stopping is applied; all realizations run for the full
+3\,000 epochs regardless of convergence.
+
+\subsection{Multi-Objective Loss Formulation}
+
+The complete loss is
+\begin{equation}
+\label{eq:loss}
+\mathcal{L}=\lambda_{\mathrm{PDE}}\mathcal{L}_{\mathrm{PDE}}
++\lambda_{\mathrm{BC}}\mathcal{L}_{\mathrm{BC}}
++\lambda_{\mathrm{diss}}\mathcal{L}_{\mathrm{diss}}
++\lambda_{\mathrm{ctrl}}\mathcal{L}_{\mathrm{ctrl}}
++\lambda_{\mathrm{var}}\mathcal{L}_{\mathrm{var}}
++\lambda_{Re}\mathcal{L}_{Re},
+\end{equation}
+with baseline weights \(\lambda_{\mathrm{PDE}}=1\), \(\lambda_{\mathrm{BC}}=15\),
+\(\lambda_{\mathrm{diss}}=0.05\), \(\lambda_{\mathrm{ctrl}}=200\),
+\(\lambda_{\mathrm{var}}=1\), \(\lambda_{Re}=2\). The individual components are:
+\begin{align}
+\mathcal{L}_{\mathrm{PDE}}&=\left\langle R_u^2+R_v^2+R_c^2\right\rangle_{\mathcal{X}_{\mathrm{int}}},\\
+\mathcal{L}_{\mathrm{BC}}&=\left\langle u^2+v^2\right\rangle_{\Gamma_{\mathrm{stat}}}
++\left\langle(u-U_{\mathrm{lid}})^2+v^2\right\rangle_{\Gamma_{\mathrm{top}}},\\
+\mathcal{L}_{\mathrm{diss}}&=\int_\Omega\frac{1}{Re}
+\!\left[u_x^2+v_y^2+\tfrac{1}{2}(u_y+v_x)^2\right]d\Omega
+=\int_\Omega\nu\,S{:}S\,d\Omega,\\
+\mathcal{L}_{\mathrm{ctrl}}&=(E_r-E^*)^2,\\
+\mathcal{L}_{\mathrm{var}}&=-\log\!\left[\operatorname{Var}(U_{\mathrm{lid}})+10^{-5}\right],\\
+\mathcal{L}_{Re}&=\max\!\left[0,\;\delta-
+\frac{1}{N_{\mathrm{probe}}}\sum_{i=1}^{N_{\mathrm{probe}}}
+\!\left(U_{\mathrm{lid}}(x_i,t_0,Re_{\min})
+-U_{\mathrm{lid}}(x_i,t_0,Re_{\max})\right)^2\right],
+\end{align}
+with \(N_{\mathrm{probe}}=20\) probe locations distributed uniformly in \(x\in[0,L_x]\),
+\(t_0=0.5\), \(\delta=0.01\), \(Re_{\min}=100\), \(Re_{\max}=1000\).
+
+The dissipation objective \(\mathcal{L}_{\mathrm{diss}}\) is one half of the physical
+viscous-dissipation rate defined in Main Eq.~(6):
+\begin{equation}
+\mathcal{L}_{\mathrm{diss}}=\frac{1}{2}D.
+\end{equation}
+The constant factor \(1/2\) is retained in the training weights; it does not affect
+the location of the minimum.
+This constant normalization is retained in the reported training weights; the
+relative weighting of the loss terms is based on \(\mathcal{L}_{\mathrm{diss}}\),
+not on \(D\) directly.
+
+No initial-condition or temporal periodicity condition is imposed on the flow
+network. The identification solves a space--time PDE-constrained
+optimization problem on the training slab
+\((x,y,\tau)\in[0,L_x]\times[0,1]\times[0,1]\), with the control expanded on the
+basis \(\cos(n\pi\tau)\), and the resulting space--time field
+\((u,v,p)(x,y,\tau)\) acts as an \emph{auxiliary field} in the joint minimisation of
+the PDE, boundary and control losses over the training interval
+\(0\le\tau\le1\). It is not interpreted as a unique transient solution of the
+instationary problem, nor as the periodic hydrodynamic response to the exported
+actuation: with neither an initial field nor a periodicity constraint on \(\tau\),
+the trajectory that the flow network converges to is not selected by the loss
+functions alone. Only the identified control coefficients \(a_{mn}\) are
+transferred to the MRT-LBM solver, where the periodic flow response used for every
+dissipation calculation is computed independently and verified a posteriori
+(Secs.~S4.2 and S4.6). Time derivatives in the Navier--Stokes residual are taken directly with
+respect to \(\tau\), with no chain-rule factor: the residual is written in the
+training clock, and \(T_{\max}=1\) is its time unit.
+
+Three distinct properties must not be conflated:
+\begin{enumerate}
+\item \emph{The coefficient network.} The control network outputs the amplitudes
+\(a_{mn}(Re)\), which are independent of any time variable; they are the object
+identified by the training.
+
+\item \emph{The exported wall actuation} \(U_{\mathrm{lid}}(x,t_{\mathrm{phys}})\):
+the same Fourier series is evaluated on the physical clock over the complete
+period \(0\le t_{\mathrm{phys}}\le T=2\), i.e.\ on the basis
+\(\cos(n\pi t_{\mathrm{phys}})=\cos(2n\pi\theta)\) with
+\(\theta=t_{\mathrm{phys}}/T\) (Sec.~S2.1). Because \(T\) is an integer multiple of
+the period \(2/n\) of every harmonic, this signal is exactly periodic over
+\([0,T]\); the training window \([0,1]\) covers one half-period of the
+fundamental, which is a restriction on the training clock only, not on the
+exported signal.
+
+\item \emph{The PINN flow field} \((u,v,p)\): the flow network
+receives \((x,y,\tau,\widetilde{Re})\) as inputs and uses \(\tanh\) activations,
+which do not enforce periodicity in \(\tau\), and no periodic endpoint condition is
+imposed on it. It is used only during training to satisfy the Navier--Stokes
+equations; it is not
+transferred to the LBM solver. The actual flow field used for dissipation
+calculations is computed by the MRT-LBM solver driven by the periodic
+\(U_{\mathrm{lid}}(x,t_{\mathrm{phys}})\) exported from the PINN control network. The
+periodicity of this LBM-computed flow field is verified a posteriori by comparing
+the phase averages of the first and second halves of the sampling window, in
+relative \(L_2\) norm of the streamwise velocity field:
+\(1.9\times10^{-3}\) for \(B_1\), \(2.6\times10^{-4}\) for \(B_3\) and
+\(1.5\times10^{-5}\) for \(B_2\) at \(N=256\) (Secs.~S4.2 and S4.6), and
+\(1.79\times10^{-3}\) or less for all three at \(N=512\) (Sec.~S4.5). The largest
+of these is below \(2\times10^{-3}\), so the response is reproduced to better than
+\(0.2\%\) in the two halves of every sampled window.
+\end{enumerate}
+
+\textbf{Weight rationale.} The weight \(\lambda_{\mathrm{BC}}=15\) strongly
+enforces boundary conditions relative to the interior residual, preventing poorly
+conditioned flow states where boundary violations dominate the solution.
+\(\lambda_{\mathrm{ctrl}}=200\) is large to enforce the energy constraint tightly
+(\(|E_r-E^*|/E^*<5\%\) at convergence for the reference configurations; deviations
+up to \(11\%\) occur in some sensitivity tests with modified capacity or truncation,
+as documented in Tables~S7--S8), ensuring that
+all realizations are compared at effectively the same actuation energy. The small
+value \(\lambda_{\mathrm{diss}}=0.05\) prevents the dissipation objective from
+overwhelming the PDE constraints during early training, which can cause the
+optimizer to ignore physical accuracy in favor of reducing dissipation. The
+regularizer \(10^{-5}\) in \(\mathcal{L}_{\mathrm{var}}\) prevents numerical
+issues when \(\operatorname{Var}(U_{\mathrm{lid}})=0\) at the beginning of training
+before the control network has been activated.
+
+%=============================================================
+\section{Control-Space and Modal-Analysis Details}
+%=============================================================
+
+\subsection{Spatio-Temporal Fourier Basis}
+
+The boundary actuation is expanded as in Main Sec.~3.2, on the export clock
+\(t_{\mathrm{phys}}\) (equivalently on the normalized phase
+\(\theta=t_{\mathrm{phys}}/T\in[0,1]\)):
+\begin{equation}
+U_{\mathrm{lid}}(x,t_{\mathrm{phys}},Re)=\sum_{m=1}^{N_x}\sum_{n=0}^{N_t-1}
+a_{mn}(Re)\sin\!\left(\frac{m\pi x}{L_x}\right)
+\cos\!\left(\frac{2n\pi t_{\mathrm{phys}}}{T}\right),
+\qquad T=2 .
+\end{equation}
+The coefficients \(a_{mn}\) are those identified in the training clock
+\(\tau\in[0,1]\) of Sec.~S1.2, where the same series is written
+\(\cos(n\pi\tau)\); export re-evaluates that series over the complete period
+\(0\le t_{\mathrm{phys}}\le T=2\), so that
+\(\cos(2n\pi t_{\mathrm{phys}}/T)=\cos(n\pi t_{\mathrm{phys}})\). The baseline
+truncation is \(N_x=6\), \(N_t=5\), giving 30 nominal coefficients.
+The sine basis \(\sin(m\pi x/L_x)\) is chosen because it vanishes at
+\(x=0\) and \(x=L_x\) for all \(m\ge1\), automatically enforcing corner
+compatibility without any additional constraint. The cosine basis
+\(\cos(2n\pi t_{\mathrm{phys}}/T)\) has the property that \(\cos(0)=1\), so the \(n=0\) terms
+represent purely stationary (time-independent) actuation, and every term is
+periodic with period \(T\) in \(t_{\mathrm{phys}}\): the fundamental oscillates at
+\(\omega_1=2\pi/T=\pi\). The lattice is driven by this exported series, not by the
+PINN flow field, and the training residual differentiates with respect to
+\(\tau\) alone, so no chain-rule factor \(1/T\) enters the identification
+(Sec.~S1.4). All mode
+indices in this manuscript use the physical (one-based) convention: the second
+spatial harmonic corresponds to \(m=2\), not \(m=1\).
+
+\subsection{Modal Energy Normalization and Quadrature}
+
+The phase average of the squared temporal basis functions satisfies
+\(\langle\cos^2(0)\rangle_\theta=1\) and \(\langle\cos^2(2\pi n\theta)\rangle_\theta=\frac{1}{2}\)
+for \(n\ge1\). The same values hold for \(\cos(n\pi\tau)\) averaged over the
+training window \(\tau\in[0,1]\), because \(\int_0^1\cos^2(n\pi\tau)\,d\tau=
+\int_0^1\cos^2(2n\pi\theta)\,d\theta=\tfrac12\) and the cross terms vanish on both
+windows: the energy constraint applied during identification is therefore the cycle
+mean of the exported signal, even though the flow field itself is trained on the
+shorter window (Sec.~S1.4). The space-average of the squared sine basis functions satisfies
+\(\langle\sin^2(m\pi s)\rangle_s=\frac{1}{2}\) for all \(m\ge1\),
+where \(s=x/L_x\in[0,1]\). The contribution of coefficient \(a_{mn}\)
+to the realized energy \(E_r=\langle U_{\mathrm{lid}}^2\rangle_{s,\theta}\) is:
+\begin{equation}
+E_{mn}=\langle a_{mn}^2\sin^2(m\pi s)\cos^2(2\pi n\theta)\rangle_{s,\theta}
+=\begin{cases}
+\tfrac{1}{2}a_{m0}^2 & n=0,\\
+\tfrac{1}{4}a_{mn}^2 & n\ge1.
+\end{cases}
+\end{equation}
+These are the modal energies \(\mathcal{E}_{mn}\) used in Main Sec.~3.2.
+The realized actuation energy is
+\begin{equation}
+E_r=\sum_{m=1}^{N_x}\left(\tfrac{1}{2}a_{m0}^2
++\sum_{n=1}^{N_t-1}\tfrac{1}{4}a_{mn}^2\right).
+\end{equation}
+
+\subsection{Branch Classification Thresholds}
+
+The branch clusters are defined by the following explicit rule applied in order
+to the normalized modal fractions \(f_1\equiv f_{10}\) (stationary first spatial
+harmonic), \(f_2\equiv f_{20}\) and
+\(f_t=\sum_{m=1}^{N_x}\sum_{n=1}^{N_t-1}f_{mn}\):
+\begin{itemize}
+\item \(B_{\mathrm{first}}\): \(f_1>0.5\) (stationary first harmonic carries an
+absolute majority of the actuation energy).
+\item \(B_1\): \(f_2>2f_t\) and \(f_2>0.5\) (stationary second mode carries at
+least twice the energy of all temporal modes, and more than half of the total).
+\item \(B_2\): \(f_t>2f_2\) and \(f_t>0.5\) (temporal family dominant).
+\item \(B_3\): none of the above (residual class).
+\end{itemize}
+This is a dominance rule rather than an absolute cut-off on \(f_2\) or \(f_t\):
+a realization is assigned to the class that carries the control energy, and the
+rule reproduces the three well-separated groups visible in the
+\((f_2,f_t)\) observable space of the identification campaign. The parameters \(k=2\) (dominance
+factor) and \(\phi=0.5\) (floor) were fixed a priori and not tuned to the data.
+
+The \(B_{\mathrm{first}}\) test (\(f_1>0.5\)) identifies controls where the first
+spatial harmonic carries an absolute majority of the actuation energy. This class
+is empty in the broad campaign: \(f_1\le0.122\) over all 185 runs
+(\(f_1\le0.096\) within \(B_3\)), so all 185 labels, frequencies and confidence
+intervals are unchanged. The class does appear in the ablation campaign when
+\(\mathcal{L}_{\mathrm{var}}\) is removed, producing \(f_1=0.87\)–\(0.99\)
+(Table~\ref{tab:bfirst_ablation}). The \(B_3\) class contains 15 members dominated
+by the temporal family, 8 by the stationary second harmonic and 3 by stationary
+harmonics of order \(m\ge3\); none by the first harmonic.
+
+Table~\ref{tab:s3_threshold} reports the sensitivity of the pooled frequencies
+to both \(k\) and \(\phi\): varying \(k\) between \(1.5\) and \(3\), or \(\phi\)
+between \(0.4\) and \(0.6\), moves \(\widehat P(B_1)\) and \(\widehat P(B_2)\) by
+less than three percentage points and changes at most \(12\) of the \(185\)
+realizations. The frequency of the residual class \(B_3\) is more sensitive
+(\(9.2\%\)--\(20.5\%\)) because it is defined as the complement of the other
+conditions and is the smallest class; its share should be read as
+approximate, whereas the \(B_1/B_2\) balance used in this study is robust.
+Lowering the \(B_{\mathrm{first}}\) threshold from \(0.5\) to \(0.2\) or even
+\(0.13\) would still leave the class empty in this campaign, so the pooled
+frequencies are insensitive to that choice. Only \(6\)
+realizations lie within \(0.05\) of a dominance boundary, and the smallest
+distance to a boundary over the whole campaign is \(0.008\).
+
+\input{data_appendix/p3_table_threshold.tex}
+
+\subsubsection*{Spatial structure of the three branch controls}
+
+The dominance rule above counts energy in families, not in wall motions, so the
+physical content of each class is stated here explicitly. Table
+\ref{tab:lid_structure} decomposes each imposed lid series first in time and then,
+harmonic by harmonic, in the spatial sine basis. The stationary part of \(B_1\)
+carries \(98.7\%\) of its actuation energy and \(93.4\%\) of that part sits in the
+second spatial mode (\(a_{20}=0.68\)), the antisymmetric two-lobe lid with a node at
+the midline. Its wall velocity keeps its sign over the whole span except at that
+node, where the stationary profile vanishes and the residual \(1.3\%\) oscillation
+sets the sign: \(0.4\%\) of the lid reverses during the period. \(B_2\) is the
+opposite case: \(97.7\%\) of the energy is in the first temporal harmonic and
+\(98.5\%\) of that harmonic is the single-lobe first spatial mode
+(\(a_{11}=0.98\)), so the whole wall reverses direction twice per period and its time
+mean is nearly zero. \(B_3\) superposes the two structures, with \(55\%\) of the
+energy in a stationary second-harmonic lid (\(94\%\) of that part in \(m=2\)) and
+\(43\%\) in an oscillating single-lobe lid (\(91\%\) in \(m=1\)); the two cancel over
+the central band \(0.28<x<0.64\), which is the \(36\%\) of the span that reverses.
+The three classes are therefore, physically, a
+quasi-steady two-lobe lid, a lid-oscillatory single-lobe lid and a mixed lid, which
+is how the main text refers to them.
+
+\input{data_appendix/p2_table_lid_structure.tex}
+
+%=============================================================
+\section{Identification Campaigns: Scope and Reuse}
+%=============================================================
+
+Two of the campaigns summarised here were already published: the broad
+\((Re,E^*)\) campaign (185 realizations) and the variance-regularization sweep
+(90 realizations) are reported in Ref.~\cite{beniaiche2026}. In the present work
+they are \emph{re-analysed}, not re-run: no new training is involved, and the
+numbers quoted below are relabelings or re-combinations of the published
+quantities, restricted to the classification question raised in the main text.
+The ten-seed multiplicity study, the loss-term ablation, the network capacity and
+control-truncation studies, the aspect-ratio dependence, and the Fourier versus
+modified-Chebyshev basis comparison are documented in Ref.~\cite{beniaiche2026} and
+reproduced here for completeness so that the branch selection is auditable without
+leaving this document. The new contributions of the present work are: (i) the
+classification of the three branch representatives $B_1$, $B_2$, $B_3$ used in the
+main text; (ii) the independent MRT-LBM verification of their dissipation budgets;
+(iii) the physical interpretation of the cycle-mean dissipation in terms of Stokes
+boundary layers and steady-streaming mechanisms; and (iv) the systematic comparison
+of $\overline{D}$ against $D(\overline{\mathbf{u}})$. This section collects
+the results needed to identify the three branch representatives quoted in the main
+text.
+
+\subsection{Branch classification and the \(B_{\mathrm{first}}\) class}
+
+The branch clusters are defined by the dominance rule of Sec.~S2.3 applied to the
+normalized modal fractions \(f_1\), \(f_2\) and \(f_t\). The \(B_{\mathrm{first}}\)
+test (\(f_1>0.5\)) is empty in the broad campaign
+(\(f_1\le0.122\) everywhere) but appears in the ablation campaign when
+\(\mathcal{L}_{\mathrm{var}}\) is removed (Table~\ref{tab:bfirst_ablation}). The
+pooled frequencies \(\widehat P(B_1)=42.2\%\) and \(\widehat P(B_2)=43.8\%\) are
+stable to within three percentage points under variation of the dominance factor
+\(k\in[1.5,3]\) and floor \(\phi\in[0.4,0.6]\); the residual class \(B_3\) is more
+sensitive because it is defined as the complement.
+
+\subsection{Ten-seed experiment and loss-term ablation at \(Re=500\), \(E^*=0.25\)}
+
+Table~\ref{tab:s2_ten_seeds} reports the seed-level metrics for the ten-seed
+multiplicity study. The tight loss range \([1.371,1.394]\) across qualitatively
+distinct modal structures confirms that the loss landscape does not order the
+branch types. Table~\ref{tab:s3_ablation} summarizes the ablation configurations:
+removing \(\mathcal{L}_{\mathrm{var}}\) shifts the outcome to \(B_{\mathrm{first}}\),
+while removing either of the other two terms leaves the branch unchanged.
+
+\begin{table}[h]
+\centering
+\caption{Seed-level metrics for the ten-seed experiment at \(Re=500\), \(E^*=0.25\).}
+\label{tab:s2_ten_seeds}
+\small
+\begin{tabular}{cccccc}
+\toprule
+Seed & \(E_r\) & \(f_2\) (\%) & \(f_t\) (\%) & Total loss & Classification\\
+\midrule
+0 & 0.240 & 53.2 & 43.8 & 1.377 & Intermediate (\(B_3\))\\
+1 & 0.267 & 91.1 & 1.3  & 1.377 & Second-mode (\(B_1\))\\
+2 & 0.257 & 89.2 & 5.0  & 1.374 & Second-mode (\(B_1\))\\
+3 & 0.268 & 2.1  & 97.8 & 1.372 & Temporal (\(B_2\))\\
+4 & 0.250 & 52.2 & 45.0 & 1.394 & Intermediate (\(B_3\))\\
+5 & 0.245 & 0.4  & 99.5 & 1.373 & Temporal (\(B_2\))\\
+6 & 0.265 & 86.3 & 1.0  & 1.376 & Second-mode (\(B_1\))\\
+7 & 0.250 & 91.3 & 1.6  & 1.374 & Second-mode (\(B_1\))\\
+8 & 0.250 & 1.3  & 98.4 & 1.372 & Temporal (\(B_2\))\\
+9 & 0.267 & 0.1  & 99.6 & 1.371 & Temporal (\(B_2\))\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Complete loss-term ablation at \(Re=500\), \(E^*=0.25\).}
+\label{tab:s3_ablation}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Configuration & \(E_r\) & \(f_2\) (\%) & \(f_t\) (\%) & Interpretation\\
+\midrule
+Baseline & 0.2534 & 92.2 & 1.3 & Second-mode dominated\\
+No \(\mathcal{L}_{\mathrm{var}}\) & 0.2582 & 0.2 & 5.1 & Shift to \(B_{\mathrm{first}}\)\\
+No \(\mathcal{L}_{Re}\) & 0.2534 & 92.2 & 1.3 & Essentially unchanged\\
+No \(\mathcal{L}_{\mathrm{diss}}\) & 0.2533 & 92.3 & 1.2 & Essentially unchanged\\
+No \(\mathcal{L}_{\mathrm{var}},\mathcal{L}_{Re}\) & 0.2582 & 0.2 & 5.1 & Same first-harmonic shift\\
+No \(\mathcal{L}_{\mathrm{var}},\mathcal{L}_{\mathrm{diss}}\) & 0.2578 & 0.3 & 5.0 & Same first-harmonic shift\\
+\(\lambda_{\mathrm{var}}/2\) & 0.2546 & 89.3 & 1.5 & Reduced concentration\\
+\(2\lambda_{\mathrm{var}}\) & 0.2598 & 92.8 & 1.0 & Slightly increased\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{data_appendix/p2_table_bfirst_ablation.tex}
+
+\subsection{Network capacity, truncation, aspect ratio and basis}
+
+The network capacity (Table~\ref{tab:s6_capacity}), control-space truncation
+(Table~\ref{tab:s6_truncation}), aspect-ratio (Table~\ref{tab:s7_aspect_ratio})
+and modified-Chebyshev basis (Ref.~\cite{beniaiche2026}) studies confirm that the
+second-harmonic concentration is robust to variations of network capacity and
+truncation for the square cavity with Fourier parametrization. However, this
+concentration is not universal: it depends on the cavity geometry (at \(AR=0.5\),
+\(f_t=26.7\%\) compared to \(1.3\%\) at \(AR=1\)) and on the control
+parametrization (the Chebyshev basis produces strongly temporal controls). The
+second-harmonic dominance is a property of the square cavity with Fourier
+actuation, not a general physical law independent of geometry and representation;
+a control with \(f_t>93\%\), such as the Chebyshev ones of
+Ref.~\cite{beniaiche2026}, satisfies the \(B_2\) dominance condition of Sec.~S2.2 by
+construction, and no LBM cycle-mean response was computed for such a control in the
+present work.
+
+\begin{table}[h]
+\centering
+\caption{Network capacity sensitivity at \(Re=500\), \(E^*=0.25\). The parameter
+counts include all weights and biases. The flow network parameters are given
+separately from the control network (4,222 parameters in all configurations); the
+total is the sum of both.}
+\label{tab:s6_capacity}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Configuration & Layers & Neurons & Flow parameters & Total parameters & \(E_r\) & \(f_2\) (\%) & \(f_t\) (\%)\\
+\midrule
+Small   & 4 & 32  & 3\,427  & 7\,649  & 0.2541 & 91.8 & 1.2\\
+Reference & 6 & 64 & 21\,315             & 25\,537             & 0.2534 & 92.2 & 1.3\\
+Large   & 8 & 128 & 116\,611 & 120\,833 & 0.2518 & 89.5 & 2.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Complete control-truncation sensitivity results at \(Re=500\), \(E^*=0.25\).}
+\label{tab:s6_truncation}
+\small
+\begin{tabular}{ccccccl}
+\toprule
+\((N_x,N_t)\) & Modes & \(A_2\) & \(E_r\) & \(f_2\) (\%) & \(f_t\) (\%) & Class\\
+\midrule
+(4,3) & 12 & 0.671 & 0.2541 & 87.6 & 2.1 & \(B_1\)\\
+(6,1) &  6 & 0.678 & 0.2533 & 89.2 & 0.0 & \(B_1\)\\
+(6,3) & 18 & 0.678 & 0.2778 & 89.3 & 1.8 & \(B_1\)\\
+(6,5) & 30 & 0.684 & 0.2533 & 92.3 & 1.3 & \(B_1\) (reference)\\
+(8,5) & 40 & 0.669 & 0.2475 & 87.8 & 2.0 & \(B_1\)\\
+(8,9) & 72 & 0.668 & 0.2775 & 87.3 & 2.4 & \(B_1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Aspect-ratio sensitivity at \(Re=500\), \(E^*=0.25\).}
+\label{tab:s7_aspect_ratio}
+\small
+\begin{tabular}{cccccc}
+\toprule
+\(AR\) & \(L_x\) & \(A_2\) & \(E_r\) & \(f_2\) (\%) & \(f_t\) (\%)\\
+\midrule
+0.5 & 0.5 & 0.6034 & 0.2603 & 69.9 & 26.7\\
+1.0 & 1.0 & 0.6835 & 0.2534 & 92.2 & 1.3\\
+2.0 & 2.0 & 0.6770 & 0.2514 & 91.2 & 1.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extended 50-seed campaign, \(\lambda_{\mathrm{var}}\) sweep, and multi-\(Re\) persistence}
+
+To verify that the ten-seed multiplicity study of Table~\ref{tab:s2_ten_seeds} is
+representative, an extended \(50\)-seed campaign was executed at \(Re=500\),
+\(E^\ast=0.25\) under the same baseline protocol (Table~\ref{tab:s20_fifty_seeds}).
+All \(50\) realizations fall into the three classes \(B_1\) (\(31/50\), \(62\%\)),
+\(B_2\) (\(16/50\), \(32\%\)) and \(B_3\) (\(3/50\), \(6\%\)), confirming that
+\(B_1\) and \(B_2\) dominate the variational landscape while \(B_{\mathrm{first}}\)
+remains empty.
+
+A finer \(49\)-run sweep of the variance-regularization weight
+\(\lambda_{\mathrm{var}}\in\{0,10^{-4},10^{-3},10^{-2},0.1,1,10\}\) with \(7\)
+seeds per level (Table~\ref{tab:s21_lambda_sweep}) maps the transition between
+regimes: for \(\lambda_{\mathrm{var}}\le0.01\), all realizations collapse onto
+\(B_{\mathrm{first}}\) (\(\overline{f}_1=0.65\)--\(0.68\)); at
+\(\lambda_{\mathrm{var}}=0.1\), all \(7\) seeds switch to \(B_1\)
+(\(\overline{f}_2=0.84\)); and for \(\lambda_{\mathrm{var}}\ge1\) the
+multi-branch landscape (\(B_1,B_2,B_3\)) is recovered.
+
+Finally, Table~\ref{tab:s22_multi_re} breaks down the \(185\)-run broad campaign
+by Reynolds number across \(Re\in\{100,300,500,700,900,1000\}\), showing that all
+three empirical classes \(B_1\), \(B_2\) and \(B_3\) persist at every Reynolds
+number in the training range.
+
+\begin{table}[htbp]
+\centering
+\caption{Extended \(50\)-seed multiplicity campaign at \(Re=500\), \(E^\ast=0.25\).}
+\label{tab:s20_fifty_seeds}
+\begin{tabular}{cccccccc}
+\toprule
+Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, max]) & \(f_t\) (mean [min, max]) & \(C_3\) (mean)\\
+\midrule
+\(B_1\) & 31 & 62.0 & 0.255 [0.238, 0.273] & 0.867 [0.655, 0.924] & 0.057 [0.009, 0.300] & 0.972\\
+\(B_2\) & 16 & 32.0 & 0.258 [0.241, 0.293] & 0.040 [0.000, 0.180] & 0.955 [0.819, 0.999] & 0.979\\
+\(B_3\) & 3 & 6.0 & 0.254 [0.239, 0.274] & 0.525 [0.494, 0.579] & 0.448 [0.400, 0.472] & 0.954\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Fine \(\lambda_{\mathrm{var}}\) sweep at \(Re=500\), \(E^\ast=0.25\) (\(7\) seeds per level, \(49\) runs total).}
+\label{tab:s21_lambda_sweep}
+\begin{tabular}{cccccccccc}
+\toprule
+\(\lambda_{\mathrm{var}}\) & Dominant class & \(B_{\mathrm{first}}\) & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r\) & \(\overline{f}_1\) & \(\overline{f}_2\) & \(\overline{f}_t\)\\
+\midrule
+0.0000 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.677 & 0.002 & 0.043\\
+0.0001 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.677 & 0.002 & 0.043\\
+0.0010 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.251 & 0.675 & 0.002 & 0.046\\
+0.0100 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.250 & 0.647 & 0.005 & 0.078\\
+0.1000 & \(B_1\) & 0 & 7 & 0 & 0 & 0.253 & 0.030 & 0.842 & 0.035\\
+1.0000 & \(B_1/B_2/B_3\) & 0 & 3 & 2 & 2 & 0.256 & 0.002 & 0.517 & 0.423\\
+10.0000 & \(B_2/B_1\) & 0 & 3 & 4 & 0 & 0.321 & \(-0.001\) & 0.430 & 0.540\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reynolds-number breakdown of the \(185\)-run broad campaign across \(Re\in[100,1000]\).}
+\label{tab:s22_multi_re}
+\begin{tabular}{ccccccccc}
+\toprule
+\(Re\) & Runs & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r(B_1)\) & \(\overline{E}_r(B_2)\) & \(\overline{f}_2(B_1)\) & \(\overline{f}_t(B_2)\)\\
+\midrule
+100 & 25 & 7 & 16 & 2 & 1.251 & 0.591 & 0.830 & 0.927\\
+300 & 25 & 9 & 14 & 2 & 0.815 & 0.718 & 0.820 & 0.819\\
+500 & 35 & 18 & 15 & 2 & 0.565 & 0.720 & 0.850 & 0.875\\
+700 & 35 & 13 & 14 & 8 & 0.824 & 1.103 & 0.867 & 0.830\\
+900 & 25 & 11 & 10 & 4 & 0.733 & 0.760 & 0.869 & 0.925\\
+1000 & 40 & 20 & 12 & 8 & 0.846 & 0.793 & 0.859 & 0.923\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================
+\section{Independent MRT-LBM Verification and Grid Uncertainty}
+%=============================================================
+
+\subsection{MRT-LBM Formulation}
+
+The independent lattice-Boltzmann solver uses the D2Q9 model with 9 velocity
+directions \(\mathbf{c}_i\) (\(i=0,\ldots,8\)) defined as
+\(\mathbf{c}_0=(0,0)\), \(\mathbf{c}_{1-4}=(\pm1,0),(0,\pm1)\),
+and \(\mathbf{c}_{5-8}=(\pm1,\pm1)\) (lattice units). The lattice speed of sound
+is \(c_s=1/\sqrt{3}\approx0.5774\) in lattice units. Velocities are stored in the
+lattice frame and divided by the lattice reference velocity
+\(U_{\mathrm{ref}}=0.05\) (lattice units) before being compared with the
+cavity-unit fields of the main text, so that a lid speed of unity in cavity units
+is \(0.05\) in lattice units. The corresponding reference Mach number is
+\(\mathrm{Ma}_{\mathrm{ref}}=U_{\mathrm{ref}}/c_s=0.0866\) per unit cavity speed.
+The uniform lid at \(E^*=0.25\) has cavity amplitude \(0.5\), giving
+\(\mathrm{Ma}_{\mathrm{uniform}}=0.043\). The largest lid speed imposed anywhere in
+the campaign is the instantaneous \(B_2\) value \(1.23\), giving
+\(\mathrm{Ma}_{B_2,\max}=1.23\times0.0866\approx0.106\),
+within the incompressible limit (\(\mathrm{Ma}<0.3\)). The MRT collision step \cite{lallemand2000theory} is
+\begin{equation}
+\mathbf{m}^*=\mathbf{m}-\mathbf{S}(\mathbf{m}-\mathbf{m}^{\mathrm{eq}}),
+\end{equation}
+where the moment vector \(\mathbf{m}=\mathbf{M}\mathbf{f}\), \(\mathbf{M}\) is
+the \(9\times9\) transformation matrix from population to moment space, and
+\(\mathbf{S}=\mathrm{diag}(s_0,s_1,\ldots,s_8)\). Only the two shear modes are
+tied to the Reynolds number, through
+\(s_7=s_8=s_\nu=2/(1+6\nu_{\mathrm{latt}})\),
+where \(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) is the lattice viscosity
+(with \(N\) the grid size per cavity side and \(U_{\mathrm{ref}}\) the reference
+lattice velocity). The conserved moments (density \(\rho\) and momentum \(j_x, j_y\))
+are exactly preserved during collision, so their relaxation rates are irrelevant
+(\(s_0=s_3=s_5=0\) in the standard MRT formulation, or equivalently these moments
+are not relaxed). The remaining non-viscous, non-conserved modes keep the
+conventional fixed values of the D2Q9 multiple-relaxation-time model
+\cite{lallemand2000theory}: the energy mode \(s_1=1.64\), the energy-square mode
+\(s_2=1.54\), and the two energy-flux (ghost) modes \(s_4=s_6=1.9\). The first two
+fix the bulk viscosity, which stays constant across the parameter sweep.
+These four rates are constants,
+independent of \(Re\) and of the lattice size, so the equation of state and the
+compressible corrections are unaffected by the Reynolds number; they provide
+numerical stability while maintaining second-order accuracy. The post-collision populations are streamed:
+\(f_i(\mathbf{x}+\mathbf{c}_i,t+1)=f_i^*(\mathbf{x},t)\).
+
+Lid boundary conditions are imposed on the node row \(i=N-1\). The streaming step
+of that row leaves two populations unknown, the two wall-facing diagonals
+\(q=7\) (\(\mathbf{c}_7=(-1,-1)\)) and \(q=8\) (\(\mathbf{c}_8=(+1,-1)\)), whose
+streaming sources lie one node outside the domain. They are reconstructed by a
+half-way moving-wall rebounce whose momentum injection is linear in the wall speed
+\cite{ladd1994},
+\begin{equation}
+f_q(\mathbf{x}_b,t+1)
+=f_{\bar q}^{*}(\mathbf{x}_b,t)+2\,w_q\,\rho_w\,
+\frac{\mathbf{c}_q\!\cdot\!\mathbf{u}_w}{c_s^{2}},
+\qquad q\in\{7,8\},
+\label{eq:lidbc}
+\end{equation}
+where \(\bar q\) is the opposite direction (\(\bar 7=5\), \(\bar 8=6\)),
+\(f^{*}_{\bar q}\) is the post-collision population of the \emph{same} node,
+\(w_7=w_8=1/36\), \(c_s^{2}=1/3\) and
+\(\mathbf{u}_w=(U_{\mathrm{lid}},0)\) with
+\(U_{\mathrm{lid}}=U_{\mathrm{ref}}\,\widehat{U}_{\mathrm{lid}}(x,t_{\mathrm{phys}})\)
+the commanded lid velocity in lattice units (\(\widehat{U}_{\mathrm{lid}}\) being
+the exported profile in cavity units, so that \(U_{\mathrm{lid}}\le
+1.23\times0.05\)). Because the four diagonal weights are equal,
+Eq.~\eqref{eq:lidbc} is exactly the pair of updates applied by the solver,
+\begin{equation}
+f_7(\mathbf{x}_b,t+1)=f_5^{*}(\mathbf{x}_b,t)-\frac{\rho_w U_{\mathrm{lid}}}{6},
+\qquad
+f_8(\mathbf{x}_b,t+1)=f_6^{*}(\mathbf{x}_b,t)+\frac{\rho_w U_{\mathrm{lid}}}{6},
+\label{eq:lidbc2}
+\end{equation}
+i.e.\ the bounce-back part reverses the post-collision opposite populations at the
+lid row, and the injection part lowers the west-going diagonal and raises the
+east-going one by the same amount. The density \(\rho_w\) is the macroscopic
+density of that boundary node at time \(t\); since the MRT collision conserves the
+zeroth moment it is simultaneously the pre- and post-collision density, and it is
+read from the field produced by the collision step, before any streaming.
+Equation~\eqref{eq:lidbc} is applied inside the streaming step itself, after the
+collision of the whole domain and before the populations are stored, so each
+boundary population is reconstructed once per time step from freshly collided
+values; the correction contributes \(\rho_w U_{\mathrm{lid}}/3\) to the streamwise
+momentum of the lid row. Bottom and lateral walls use standard half-way
+bounce-back boundary conditions (\(f_q=f_{\bar q}^{*}\) with no injection).
+
+The scheme is a rebounce with momentum injection, not the non-equilibrium
+bounce-back velocity condition of Zou and He \cite{zou1997pressure}: the Zou--He
+reconstruction determines the unknown populations from the equilibrium part plus
+the \emph{unbalanced} non-equilibrium part of the known opposites, whereas
+Eq.~\eqref{eq:lidbc} reverses the known post-collision populations and adds a
+prescribed momentum source, which is the moving-wall form introduced by Ladd
+\cite{ladd1994} (the second-order boundary treatment of Bouzidi \emph{et al.}
+\cite{bouzidi2001}, which interpolates moving walls placed at
+arbitrary distance or arbitrary orientation, was not used). The momentum correction is
+constructed from the prescribed moving-wall velocity
+\(U_{\mathrm{lid}}(x,t_{\mathrm{phys}})\) associated with the outermost fluid-node
+row, with the local density taken from the post-collision field. The algorithm
+applies that correction to the wall-facing populations of row \(N-1\), but the
+velocity it imposes belongs to the hydrodynamic wall, the half-way plane located a
+half lattice spacing outside that row, rather than to the macroscopic velocity
+reconstructed at the fluid node. The moving-wall correction is linear in the
+prescribed wall velocity. Since the recovered velocity is evaluated at the adjacent
+outermost fluid node, located half a lattice spacing inside the hydrodynamic wall, it
+differs from the commanded profile by a finite near-wall nodal velocity offset: the
+streamwise velocity of row \(N-1\) differs from the commanded value by the offsets
+measured in Sec.~S4.8 (\(3.2\%\) to \(11.8\%\) of the cavity speed,
+resolution-dependent). This difference is a consequence of sampling the velocity at
+the fluid-node location and should not be interpreted as a physical slip at the
+half-way wall. The correction being linear in \(U_{\mathrm{lid}}\) is a statement
+about the momentum source, not about the spatial order of accuracy of the boundary
+condition. That order is a separate property: on a flat wall aligned with the lattice
+links, the link-wise (half-way) bounce-back places the hydrodynamic boundary exactly at
+mid-link and is second-order accurate there
+\cite{ginzburg2003multireflection,krueger2017book}, which is the geometry used here;
+the interpolation of Bouzidi \emph{et al.} \cite{bouzidi2001} extends that accuracy to
+walls off the mid-link or inclined with respect to it, and was not needed. The
+offset decreases under grid
+refinement as the sampling location approaches the hydrodynamic wall, and that
+dependence is tested at \(N=512\) in Sec.~S4.5. The power estimator of
+Sec.~S4.8 is evaluated on that row rather than exactly at \(y=1\). The same half-way placement
+fixes the hydrodynamic spacing: the lattice holds \(N\) fluid nodes per side, each
+wall stands one half spacing beyond the row it faces, and the unit cavity therefore
+spans \(N\Delta x\) with \(\Delta x=1/N\). The consequences of this convention
+for the post-processing, which labels the same nodes with the spacing
+\(h=1/(N-1)\), are quantified in Sec.~S4.5.
+
+\subsection{Ghia et al.\ Benchmark Validation}
+
+The MRT-LBM solver was validated against the reference benchmark data of Ghia et al.\
+\cite{ghia1982high} for the uncontrolled square cavity at \(Re=100\) and \(Re=1000\) using a
+\(256\times256\) lattice. Main Sec.~4.2 reports the \(L_2\) and \(L_\infty\) errors
+in the centerline velocity profiles. The errors are within the expected accuracy
+of the LBM at this resolution, confirming that the solver correctly reproduces
+the known benchmark solutions before being applied to the controlled-flow study.
+
+The benchmark above constrains the steady-state accuracy of the solver. Two
+further checks constrain its unsteady behaviour, because the branch controls are
+time-dependent.
+
+\emph{Periodic steady state.} The phase averages of the first and second halves of
+the sampling window differ, in relative \(L_2\) norm of the streamwise velocity
+field, by at most
+\(1.9\times10^{-3}\) for \(B_1\), \(2.6\times10^{-4}\) for \(B_3\) and
+\(1.5\times10^{-5}\) for \(B_2\) (Sec.~S4.6), so each run is advanced far enough
+that the transient has left the sampled window, and the periodic response is
+reproduced independently in the two halves of that window.
+
+\emph{Single-frequency oscillating lid.} The temporal mapping itself was checked
+with dedicated runs in which the lid is a pure harmonic,
+\(U_{\mathrm{lid}}(x,t)=A\sin(2\pi x)\cos(\omega_1 t)\), at the same
+\(E^\ast=0.25\), \(Re=500\), \(\omega_1=\pi\) and probe column as the branch
+captures, with \(N\) and \(A\) as switches
+(\texttt{scripts/validate\_stokes\_analytic.py}). Six runs are archived, at
+\(N=256\) with \(A=1\), \(0.33\), \(0.2\) and \(0.05\) and at \(N=512\) with
+\(A=1\) and \(0.05\), and \texttt{scripts/summarize\_stokes\_sweep.py} recomputes
+every number quoted below from the archived amplitude profiles with one formula,
+on one cell spacing, \(h=1/(N-1)\), and one fitting window, the eleven cells
+below the lid row (\texttt{results/08\_stokes\_analytic/stokes\_sweep.md}). The
+reference archive self-reports a ratio of \(0.588\) only because it converts the
+measured thickness with \(1/(N-1)\) and the theoretical one with \(1/N\); on a
+single convention it is \(0.590\), the \(0.4\%\) being the spacing artefact of
+Sec.~S4.5. Oscillating-lid cavity flows have been simulated with the lattice
+Boltzmann method before \cite{mendu2013oscillating}; here the aim is not a flow
+regime but a frequency-response check of the solver and of the mapping, and, the
+fitted layer having come out thinner than the semi-infinite-slab value, an
+account of why.
+
+The frequency response itself is clean. The recorded line falls on \(\omega_1\),
+and the lid amplitude of one capture period reproduces that of the next to
+\(1.8\times10^{-4}\) at worst and to \(5\times10^{-6}\) at the smallest
+amplitude. The amplitude at the lid node is \(0.927A\) at \(N=256\) and \(0.963A\)
+at \(N=512\): the near-wall nodal velocity offset of Sec.~S4.8 is \(7.27\%\) and
+\(3.69\%\), so it halves with the cell spacing (factor \(1.97\)), which is the
+first-order-in-distance behaviour expected of a probe that samples an exponential
+layer half a cell below the wall. Measured and predicted offsets do not quite
+coincide, the first being \(1.36\) times the half-cell stand-off factor
+\(e^{-h/2\delta}\) at \(A=1\) and \(1.23\) times it at \(A=0.05\), on both grids.
+
+That residual is a property of the layer, not of the amplitude bookkeeping,
+because the two are independent by construction: the fit uses the slope of
+\(\log A\) against distance from the lid, so a multiplicative error in the lid
+amplitude moves the intercept and cancels in the decay length. The sweep shows
+the same decoupling in the data, the \(A=1\) and \(A=0.05\) nodal offsets at
+\(N=256\) differing by a factor \(1.11\) while their fitted decay lengths differ
+by \(30\%\).
+
+Resolution is excluded by the grid pair rather than by argument. At \(A=1\) the
+fitted thickness is \(0.02105\) at \(N=256\) and \(0.02166\) at \(N=512\), against
+the half-space Stokes value \(\delta=\sqrt{2\nu/\omega_1}=0.035682\), that is,
+\(9.1\) and \(18.2\) cells: the ratio rises from \(0.590\) to \(0.607\), so
+doubling the grid closes \(4\%\) of the \(41\%\) deficit. At \(A=0.05\) the same
+pair gives \(0.766\) and \(0.759\), a change of \(-0.9\%\). Neither the cell size
+nor the normalisation of the lid amplitude accounts for a layer \(41\%\) thinner
+than the half-space value at \(A=1\) and \(23\%\) thinner at \(A=0.05\). The
+amplitude does, and it is the one parameter the second-problem idealisation
+assumes small: the four runs at \(N=256\) give \(0.590\), \(0.734\), \(0.754\) and
+\(0.766\) at \(A=1\), \(0.33\), \(0.2\) and \(0.05\), so the deficit falls by a
+third already at \(A=0.33\) and then saturates, the three values at \(A\le0.33\)
+spanning \(0.03\). The cycle-mean shear just below the lid, namely the steady
+component that the oscillating-lid idealisation assumes absent, measures
+\(6.4\times10^{-4}\), \(1.10\times10^{-2}\) and \(2.82\times10^{-2}\) at
+\(A=0.05\), \(0.2\) and \(0.33\), which is to say like \(A^2\), and it is the
+quantity the deficit tracks. What the smallest amplitude leaves, about a quarter,
+these runs do not separate: the lid varies in \(x\), the depth is some \(28\delta\),
+and the return flow is not the quiescent half-space.
+
+Two checks bound the reading of the fitted length. Every profile is exponential
+over the protocol window to \(R^2\ge0.9987\). The window is where that statement
+means something: dropping the first cell moves the ratio by less than \(0.5\%\),
+while a window reaching past twice the theoretical thickness returns a larger
+decay length with a visibly degraded fit (\(R^2\approx0.82\)), because the profile
+flattens there. The flattening is not under-resolution: at matched physical depth
+the grids agree, \(0.590\) (\(N=256\), cells 1--11) against \(0.591\) (\(N=512\),
+cells 1--23), and \(1.179\) with \(R^2=0.823\) against \(1.153\) with
+\(R^2=0.828\) for the widest window each grid allows. The departure from a single
+exponential is a property of the configuration that both grids resolve, and the
+near-wall value of the protocol window is the one used above.
+
+The run is used as evidence that the solver responds at the imposed frequency with
+a wall-attached layer of the expected order of magnitude, not as a quantitative
+benchmark of the layer thickness; the quantitative claims of this study rest on
+cycle means, which are checked as well by the drift, quadrature and closure tests
+of Secs.~S4.6 and S4.8.
+
+\subsection{Control Transfer Protocol}
+
+The PINN-identified controls are transferred to the LBM solver by evaluating the
+control network output at the desired \(Re\) and discretizing the resulting
+\(U_{\mathrm{lid}}(x,t_{\mathrm{phys}},Re)\) profile onto the lattice lid nodes. For the
+stationary \(A_2\sin(2\pi x)\) and \(\sin(\pi x)\) configurations, the lid
+velocity is constant in time and is applied identically at every LBM timestep.
+
+For the \(B_1\) branch control, two distinct profiles must be differentiated:
+\begin{enumerate}
+\item The full \(B_1\) control \(U_{\mathrm{lid}}(x,t_{\mathrm{phys}};500)\) used for the
+dedicated branch capture is rescaled to the target cycle-mean actuation energy
+\(E^\ast=0.25\). Its native, unscaled Fourier export has
+\(\overline{E}_r=0.25339\) (recorded as \texttt{E\_raw} in the capture metadata and
+as \texttt{E\_period} in the archive itself). It contains both stationary and time-dependent Fourier
+coefficients, with temporal energy fraction \(f_t=0.0125\).
+
+\item The \emph{\(B_1\) mean profile} \(\overline{U}_{\mathrm{lid}}(x;500)\) is
+obtained by temporal averaging over the normalized phase \(\theta\in[0,1]\), which
+removes all coefficients \(a_{mn}\) with \(n\ge1\). Specifically,
+\begin{equation}
+\overline{U}_{\mathrm{lid}}(x;500)
+=
+\int_0^1
+U_{\mathrm{lid}}(x,\theta;500)\,d\theta
+=
+\sum_{m=1}^{N_x}
+a_{m0}(500)\sin(m\pi x),
+\end{equation}
+equivalently \(\overline{U}_{\mathrm{lid}}=T^{-1}\int_0^T U_{\mathrm{lid}}(x,t_{\mathrm{phys}};500)\,dt_{\mathrm{phys}}\)
+in physical time. By construction, this stationary profile has \(f_t=0\). Two transfers must be
+distinguished. The \emph{native} full Fourier series has actuation energy
+\(\bar E_r=0.25339\); its time-mean profile, extracted from the Fourier coefficients
+\(a_{m0}\), has energy \(E_{\mathrm{mean,native}}=(1-f_t)\bar E_r=(1-0.0125)\times0.25339=0.2502\),
+which is within \(0.1\%\) of the realised energy \(0.2503\) of the stationary run of
+that profile (Table~\ref{tab:branch_isoenergetic}). When the full series is rescaled to the target
+\(E^\ast=0.25\) for the dedicated branch capture, its mean profile energy becomes
+\(E_{\mathrm{mean}}=(1-f_t)E^\ast=(1-0.013)\times0.25=0.2468\). This small
+deviation arises because the PINN optimization constrains the total energy of the
+full control to \(E^\ast=0.25\), not the energy of the mean profile alone. The mean
+profile used independently as a stationary lid condition has energy determined
+solely by the \(a_{m0}\) coefficients and is \(0.2503\) for the native series.
+\end{enumerate}
+
+The \(B_1\) mean profile is transferred to the MRT-LBM solver and applied as a
+steady lid condition. No retraining or adaptation of the PINN is performed; the
+transfer is a one-time evaluation of the neural network. No renormalization is
+applied: the profile is used as computed from the Fourier coefficients.
+
+The stationary approximation implicit in this protocol is quantified by the
+dedicated capture of the full control (Sec.~S4.6). The \(B_1\) branch carries a
+temporal energy fraction of \(1.25\%\) (\(f_t=0.013\)), so the time-mean profile is
+not exactly the control that the PINN produces. When the full time-dependent
+Fourier series is transferred instead, at the same nominal target energy
+\(E^\ast=0.25\) of the whole series,
+\(Re=500\) and \(N=256\), its cycle-mean dissipation is
+\(1.1934\times10^{-2}\), i.e.\ \(0.34\%\) above the \(1.1894\times10^{-2}\) of the
+stationary run of its own time-mean profile, and the temporal fluctuations carry
+\(R_K=0.16\%\) of the cycle-mean kinetic energy. The two values are not the same pair of
+quantities, and the comparison is deliberately made between the two
+\emph{cycle means}: the stationary control and the time-dependent one are then
+within \(0.4\%\) of each other, while the dissipation of the time-mean \emph{field}
+of the unsteady run, \(D(\overline{\mathbf u})=1.1719\times10^{-2}\), is \(1.8\%\)
+below its own cycle mean (Jensen gap; Sec.~S4.5). The proximity of the two cycle
+means is a comparison at \emph{nearby but not identical} mean forcing norms rather
+than a strictly iso-energetic one: the mean profile of the rescaled full series
+carries \(0.2468\), because the \(E^\ast=0.25\) constraint applies to the whole
+series, whereas the stationary profile of the dedicated steady run is normalised on
+its own stationary part and carries \(0.2503\), i.e.\ \(1.4\%\) more actuation
+energy. The run with the smaller mean norm shows the slightly larger cycle-mean
+dissipation, which is the direction a small residual fluctuating contribution would
+give, but with a \(1.4\%\) mismatch of the mean forcing the \(0.34\%\) difference is
+quoted as a consistency check of the stationary approximation and not as a
+measurement of the fluctuation cost at exactly matched actuation. The Jensen
+decomposition, which is evaluated on the single \(B_1\) response, is unaffected by
+this distinction. The eight-bin phase quadrature of
+the same record reproduces the cycle mean to \(0.0017\%\), so the agreement with the
+stationary profile is not a quadrature artifact. The temporal content of \(B_1\) is
+dynamically small: it costs well under one per cent of dissipation and
+does not change the ranking of Sec.~S4.4.
+
+\emph{Norm versus peak velocity.} The transfer fixes the quadratic actuation norm
+\(E_{\mathrm{act}}=\int_0^1U_{\mathrm{lid}}^2\,dx\), not the peak wall velocity or the
+Reynolds number based on it. At \(E^\ast=0.25\) the rms wall velocity is \(0.5\) for
+every case, but the peak is \(U_{\max}=0.50\) for the sharp uniform lid, \(0.52\) for
+the tapered lid, \(0.71\) for the two harmonics and \(0.78\) for the \(B_1\) mean
+profile, i.e.\ \(Re_{\max}=U_{\max}Re=250\), \(258\), \(354\) and \(390\) at
+\(Re=500\). For the time-dependent branches the tabulated \(U_{\max}\) is that of the
+time-mean profile, with the maximum over the period in parentheses; it is \(0.04\)
+\((1.23)\) for \(B_2\) and \(0.62\) \((1.16)\) for \(B_3\). The comparisons of the main
+text are at equal quadratic norm and fixed viscosity, not at equal
+\(Re_{\max}\), and the two conventions must not be mixed when the values are compared
+with lid-speed-based literature data. The same distinction applies to the
+fixed-lid-velocity comparison of Ref.~\cite{beniaiche2026}, in which all profiles were
+normalized to a common peak wall speed rather than to a common actuation energy: its
+rankings do not transfer to the iso-energetic comparison of
+Table~\ref{tab:branch_isoenergetic} or to the stationary study of Sec.~S4.4.
+
+
+\subsection{Grid convergence of the controlled-flow dissipation}
+
+The grid study of Main Sec.~4.3 was repeated for all four stationary controls
+(uniform lid, \(k=1\), \(k=2\) and the \(B_1\) PINN mean profile) on the same three
+grids \(N\in\{128,256,512\}\) at \(Re=500\), with the lid amplitude of each profile
+rescaled so that the actuation energy is the common value
+\(E^*=\int_0^1U_{\mathrm{lid}}^2\,dx=0.25\). The uniform lid uses
+\(U_{\mathrm{lid}}=0.5\), and the two harmonic controls use the amplitude
+\(\sqrt{2E^*}=0.7071\). All runs use the same MRT collision model, the same
+convergence criterion and up to \(2\times10^{5}\) iterations. These matched-energy
+results are directly comparable with the uniform lid at \(U_{\mathrm{lid}}=0.5\)
+used as the reference in the present study, but not with the earlier
+fixed-lid-velocity comparisons of Ref.~\cite{beniaiche2026}, in which all profiles
+were normalized to the same peak wall speed. The dissipation values reported here
+are the ones that define the iso-energetic comparison.
+
+For each control the observed order of convergence is obtained from the
+Richardson extrapolation
+\begin{equation}
+p_{\mathrm{obs}}=\frac{\ln\!\left[|\varepsilon_{128}-\varepsilon_{256}|/
+|\varepsilon_{256}-\varepsilon_{512}|\right]}{\ln r},\qquad r=2,
+\end{equation}
+the extrapolated value from
+\begin{equation}
+\varepsilon_\infty=\varepsilon_{512}
++\frac{\varepsilon_{512}-\varepsilon_{256}}{r^{\,p_{\mathrm{obs}}}-1},
+\end{equation}
+and the fine-grid grid-convergence index from
+\begin{equation}
+\mathrm{GCI}_{512}=F_s\,\frac{\left|(\varepsilon_{512}-\varepsilon_{256})/
+\varepsilon_{512}\right|}{r^{\,p_{\mathrm{obs}}}-1},\qquad F_s=1.25 .
+\end{equation}
+When the three values are not monotone, when the estimated \(p_{\mathrm{obs}}\)
+falls outside \([0.1,4]\), or when the GCI exceeds \(100\%\), the triple is flagged
+and its extrapolated value is not used: in that case the smooth-error assumption
+underlying the estimator is not credible.
+
+\input{data_appendix/p1_table_isoenergetic_supp.tex}
+
+The energy-matched values, the observed order of convergence, the extrapolated
+values and the fine-grid GCIs of the four stationary controls are collected in
+Table~\ref{tab:s5_isoenergetic}.
+
+The uniform lid is the weak point of this analysis, and the corner study reported
+in Table~\ref{tab:s5_corner} identifies the cause. Its increments between
+successive grids are \(1.745\times10^{-3}\) and \(1.540\times10^{-3}\), so they
+decay by only \(12\%\) per refinement, giving \(p_{\mathrm{obs}}=0.18\) and
+\(\mathrm{GCI}_{512}=131\%\). The formal Richardson limit is
+\(2.25\times10^{-2}\), more than twice the finest-grid value; we quote it only to
+show that it is implausible, and do not use it. The cause is the
+tangential-velocity discontinuity at the two upper corners, which violates the
+smooth-error assumption and is absent from the sine controls. Replacing that lid by
+a cosine taper of width \(\delta=0.05\) at each corner, at the same energy,
+restores convergence: \(p_{\mathrm{obs}}=0.96\), \(\mathrm{GCI}_{512}=7.8\%\),
+\(\varepsilon_\infty=9.20\times10^{-3}\). The tapered lid is a different profile
+from the classical uniform lid and is not substituted for it in the
+ranking; it serves to isolate the singularity and to provide a converged reference.
+
+\input{data_appendix/p1_table_corner_supp.tex}
+
+The corresponding convergence of the \emph{ratios}
+\(\varepsilon_{\mathrm{control}}/\varepsilon_{\mathrm{uniform}}\), which are the
+quantities used in Main Sec.~5.1, is reported separately because ratio errors need
+not cancel. The uniform lid has a discontinuous tangential velocity at the two
+upper corners, so its discretization error is dominated by a local singularity that
+is absent from the sine controls, whose lid velocity vanishes at both corners.
+The errors of numerator and denominator have different origins and
+different signs of approach, and no error cancellation can be assumed a priori.
+Two normalizations are therefore reported in Table~\ref{tab:s5_ratio_gci}, one by
+the classical sharp uniform lid and one by the corner-regularized lid.
+
+\input{data_appendix/p1_table_ratio_gci_supp.tex}
+
+With the sharp lid as reference the three ratio triples drift by \(18\)--\(21\%\)
+over the triple: \(k=1\) gives \(0.821\to0.725\to0.647\) with
+\(p_{\mathrm{obs}}=0.28\) and a formal GCI of \(72\%\), while the \(k=2\) and
+\(B_1\) triples are monotone but converge too slowly for the estimator
+(\(p_{\mathrm{obs}}=0.038\) and \(0.055\), outside \([0.1,4]\)) and are flagged
+without a GCI. With the regularized lid as reference all three converge:
+\(0.886\to0.843\to0.823\) (\(p=1.03\), GCI \(3.1\%\)) for \(k=1\),
+\(1.413\to1.384\to1.368\) (\(p=0.82\), GCI \(1.9\%\)) for \(k=2\) and
+\(1.488\to1.458\to1.443\) (\(p=0.97\), GCI \(1.4\%\)) for the \(B_1\) mean
+profile, with extrapolated values \(0.802\), \(1.347\) and \(1.427\). The sign of
+the ordering is the same under both references and at every grid; the magnitude is
+not. A single-campaign GCI built on the sharp lid would misrepresent the
+uncertainty of the iso-energetic comparison, and two independent checks are
+reported in its place.
+
+The first is an inter-run cross-check. The same matched-energy problem had
+already been solved in a prior MRT-LBM run with a different iteration budget: the
+prior run reduced the optimization residual to order \(10^{-10}\) (\(4.8\times10^{5}\)
+iterations for the uniform case) where the present runs stop at the \(2\times10^{5}\)
+cap with residuals of \(3\times10^{-6}\) to \(3\times10^{-5}\). Its three
+stationary controls at matched energy \(E^*=0.25\) used lid amplitudes
+\(U_{\mathrm{uniform}}=0.5\) for the uniform profile and
+\(A_1=A_2=\sqrt{2E^*}=0.7071\) for the \(\sin(\pi x)\) and \(\sin(2\pi x)\)
+profiles, corresponding to the uniform, \(k=1\) and \(k=2\) cases of
+the present study at the same \(E^*=0.25\). The two data sets are directly
+comparable: the six stationary values agree to \(0.70\%\) or better (uniform \(-0.18\%\) at \(N=256\) and
+\(-0.70\%\) at \(N=512\); \(k=1\) \(-0.18\%\), \(-0.64\%\); \(k=2\) \(+0.03\%\),
+\(-0.38\%\)), and the two transferred branch mean fields agree to \(0.01\%\)
+(\(B_2\) seed 5: \(3.0977\times10^{-5}\) against \(3.0979\times10^{-5}\);
+\(B_3\) seed 0: \(5.0510\times10^{-3}\) against \(5.0514\times10^{-3}\)). The
+\(N=512\) ratios agree to \(0.05\%\) (\(k=1\)) and \(0.3\%\) (\(k=2\)). That the
+dissipation is insensitive to four orders of magnitude of optimization residual
+shows that the reported values are set by the discretization and by the physical
+configuration, not by the convergence history of the solver, and the inter-campaign
+spread is the reproducibility error quoted in Main Sec.~5.1.
+
+The second check is the resolution trend itself. Under the regularized reference
+the two penalty ratios move towards unity as the grid is refined
+(\(k=2\): \(1.413\to1.384\to1.368\); \(B_1\) mean: \(1.488\to1.458\to1.443\)), so
+the iso-energetic penalty carried by the second harmonic decreases with resolution
+instead of being an artifact of one grid, whereas the benefit ratio of the first
+harmonic moves away from unity (\(0.886\to0.843\to0.823\)), i.e.\ its advantage
+grows. The remaining drift between \(N=256\) and \(N=512\) is \(2.4\%\), \(1.2\%\)
+and \(1.1\%\) for the three ratios, consistent with the quoted GCIs. Neither the
+penalty nor the benefit is grid-independent, and the coarse-grid magnitudes must
+not be read as the asymptotic ones.
+
+\subsection{Cycle-averaged response of the temporal controls}
+
+The three branch controls transferred to the lattice are periodic with the physical
+forcing period \(T=2\). The exported control is written on the normalized phase
+\(\theta=t_{\mathrm{phys}}/T\in[0,1]\); the temporal basis
+\(\cos(2n\pi\theta)\) is periodic with unit period in \(\theta\) by
+construction, so the periodicity of the actuation is enforced analytically.
+The identification itself runs on the same nondimensional clock restricted to
+\(\tau\in[0,1]\)
+(Sec.~S1.2), where the basis reads \(\cos(n\pi\tau)\) and the Navier--Stokes
+residual differentiates with respect to \(\tau\) with no chain-rule factor; export
+evaluates that series at \(\tau\to t_{\mathrm{phys}}\) over the complete period, so
+the fundamental of the exported control oscillates at
+\(\omega_1=2\pi/T=\pi\).
+
+The lattice is driven so that this physical period is the one the solver sees. The
+hydrodynamic lattice spacing is \(\Delta x=1/N\), and the timestep follows from the
+lattice reference velocity as \(\Delta t=U_{\mathrm{ref}}\Delta x=U_{\mathrm{ref}}/N\) with
+\(U_{\mathrm{ref}}=0.05\), so one physical period spans
+\(N_T=T/\Delta t=TN/U_{\mathrm{ref}}=40N\) lattice steps, i.e.\ \(N_T=10\,240\) at
+\(N=256\) and \(N_T=20\,480\) at \(N=512\). These are the mappings the solver itself
+applies: with the same spacing and timestep, the lattice viscosity
+\(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) converts to
+\(\nu_{\mathrm{phys}}=\nu_{\mathrm{latt}}\Delta x^{2}/\Delta t=1/Re\) exactly, which
+is the value the physical problem is posed with (Sec.~S4.1). Because
+\(\Delta t\propto1/N\), the number of steps per period grows like \(N\) while the
+imposed frequency stays fixed: the mapping is frequency-preserving rather than
+step-count-preserving, and the same \(\omega_1=\pi\) holds on every grid.
+The exported lid series is sampled at \(256\) points over one period
+(\texttt{endpoint=False}) and each sample is held for
+\(N_T/256=40\) consecutive lattice steps, which is the temporal resolution of the
+imposed signal. The run is advanced until the response is periodic, the transient
+being terminated by the drift test of Main Sec.~4.2 (three-period windows compared
+until their means change by less than \(2\times10^{-3}\); \(24\) forced periods for
+all three branches), and \(32\) consecutive periods are then sampled, every eighth
+lattice step, into the dissipation, kinetic-energy and lid-power series and into
+eight equally spaced phase bins of the velocity field.
+
+\subsubsection*{Which spacing enters where (\(\Delta x=1/N\) and \(h=1/(N-1)\))}
+
+Two spacings appear in the implementation and they are not interchangeable, so it is
+worth stating exactly which one each number carries. The solver works on \(N\) fluid
+node rows per side and its walls are the half-way boundary planes of Sec.~S4.1, half
+a lattice spacing outside the outermost rows. Since two adjacent rows are one
+spacing apart and each wall stands a half spacing beyond the row it faces, the cavity
+length is \(N\Delta x\), which for a unit cavity gives \(\Delta x=1/N\); the
+outermost nodes sit \(\Delta x/2\) inside the walls. This is the spacing
+that fixes \(\Delta t=U_{\mathrm{ref}}/N\), \(N_T=40N\), the lattice
+viscosity \(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) and the cell count of
+\(\delta_1\). The post-processing works on the archived fields, whose coordinate
+arrays are \(x_j=y_j=j/(N-1)\), \(j=0,\dots,N-1\): there the first and last node are
+placed on the walls, so the interval \([0,1]\) is covered by \(N-1\) intervals of
+width \(h=1/(N-1)\). The two spacings differ by
+\(N/(N-1)-1=0.39\%\) at \(N=256\) and \(0.20\%\) at \(N=512\), and the diagnostic
+layout also absorbs the half-cell wall offset into that same
+\(O(1/N)\) convention.
+
+That difference cancels in every quantity the main text reports as a budget number.
+A discrete dissipation pairs two finite-difference derivatives, which scale as
+\(h^{-2}\), with one area element, which scales as \(h^{2}\); a discrete lid power
+pairs one derivative with one line element. Recomputing the three branch captures
+with \(h\) replaced by \(1/N\) changes
+\(D(\langle\mathbf u\rangle)\), the fluctuating-field dissipation, the eight-bin
+phase reconstruction of \(\overline D\) and the recovered lid power by less than
+\(5\times10^{-16}\) in relative terms at both resolutions
+(\texttt{scripts/spacing\_convention\_check.py},
+\texttt{results/d2\_derived/spacing\_convention\_check.json}). The convention does
+survive in the quantities that carry a measure without a paired derivative: the
+kinetic energies scale as \(h^{2}\), so \(K\) is \(0.78\%\) smaller at \(N=256\) and
+\(0.39\%\) smaller at \(N=512\) under \(\Delta x=1/N\), and a pointwise derivative
+such as the steady-streaming forcing of Sec.~S4.7 scales as \(h^{-1}\), i.e.\
+\(0.39\%\) and \(0.20\%\) larger under the same replacement. A quotient of two
+quantities of \emph{different} differential order is sensitive in the same way: the
+forcing-to-viscous-term ratio of Sec.~S4.7 pairs one derivative with two, so it
+scales as \(h\) and shrinks by \(0.39\%\) and \(0.20\%\) under the replacement,
+which the check measures directly. All of these are pure common-mode factors: they
+multiply the three
+branches alike, so no branch-to-branch ratio, ranking or cycle-mean comparison in
+the paper depends on the choice, and the largest of them, \(0.78\%\), is nearly an
+order of magnitude
+below the smallest grid effect the paper discusses (\(5.4\)--\(7.3\%\)). Secs.~S4.7 and
+S4.8 keep \(h=1/(N-1)\), which is the spacing of the arrays they actually
+process, and all frequency, viscosity and layer-thickness statements keep
+\(\Delta x=1/N\).
+
+The dissipation of such a flow is not a
+single number: what a
+periodic actuation is charged for is the cycle average
+\(\bar\varepsilon=T^{-1}\!\int_0^T\varepsilon(t_{\mathrm{phys}})\,dt_{\mathrm{phys}}\), whereas the diagnostics of
+Sec.~S4.4 report \(\varepsilon(\langle u\rangle)\), the dissipation of the
+\emph{time-mean} field. The two are not interchangeable. Because \(\varepsilon\) is
+a convex quadratic functional of the velocity gradient, Jensen's inequality gives
+\(\bar\varepsilon\ge\varepsilon(\langle u\rangle)\), with a strict inequality
+whenever the fluctuating strain-rate field is nonzero; the gap is the dissipation
+carried by the fluctuations.
+
+\input{data_appendix/p4_table_cycle_mean_supp.tex}
+
+The cycle mean quoted in Table~\ref{tab:s5_temporal} is the direct accumulation of
+\(\varepsilon(t)\) over the \(32\) sampled periods, i.e.\ over \(327\,680\) lattice
+steps recorded at every eighth step (\(40\,960\) samples). The eight phase bins
+stored by the same run provide an independent estimate, and the two are compared
+directly: the eight-bin mean is \(1.19344\times10^{-2}\) against
+\(1.19342\times10^{-2}\) for \(B_1\), \(1.440818\times10^{-2}\) against
+\(1.440819\times10^{-2}\) for \(B_2\) and \(1.16906\times10^{-2}\) against
+\(1.16901\times10^{-2}\) for \(B_3\), i.e.\ differences of \(+0.0017\%\),
+\(-8\times10^{-6}\%\) and \(+0.0039\%\). The phase quadrature is adequate
+for the dissipation of all three controls, which is what the harmonic budget of the
+next subsubsection requires: no more than \(4\times10^{-5}\) of the actuation energy
+of any branch sits above the fourth temporal harmonic. What that budget guarantees
+is exactness for the \emph{imposed signal}, not for every diagnostic built from the
+response. Eight equally spaced phase bins integrate the harmonics one to four of a
+linear temporal signal exactly; a quadratic field quantity such as the dissipation
+contains products of harmonics, and those products reach higher frequencies, up to
+the self-product of the fourth harmonic at \(8\omega_1\), which with eight phases
+folds back onto the mean. The reported cycle-mean dissipation is therefore the
+direct accumulation over the time steps, and the eight-bin reconstruction is kept
+only as the cross-check quoted above, whose three discrepancies stay below
+\(0.004\%\). The lid power behaves differently,
+because it is a product of two quantities that both vary within a phase bin: the
+same eight-bin reconstruction is \(0.14\%\), \(5.5\%\) and \(3.9\%\) below the
+step-by-step accumulator for \(B_1\), \(B_2\) and \(B_3\). Main Table~4
+quotes the accumulator for \(\overline P_{\mathrm{lid}}\) and the eight-bin value is
+used only as a cross-check (Sec.~S4.8). The half-spread
+\(A_\varepsilon\) quoted in the table is the amplitude of \(\varepsilon(t)\) over
+the cycle, computed as half the peak-to-peak excursion of the eight phase-resolved
+values, and is the variability that a single cycle-mean number conceals.
+
+Three readings of the table matter. First, \(B_1\) is quasi-stationary: its cycle
+mean exceeds the dissipation of its own time-mean field by \(1.8\%\) (ratio
+\(1.02\)), the temporal fluctuations carry \(R_K=0.16\%\) of the cycle-mean kinetic
+energy, and
+\(\varepsilon(t)\) spans a factor \(1.43\) across the cycle. The stationary transfer
+of Sec.~S4.4 is therefore an adequate representation of that branch. Second, \(B_2\)
+is the opposite case: \(92.9\%\) of its cycle mean is carried by the fluctuations,
+the ratio \(\bar\varepsilon/\varepsilon(\langle u\rangle)\) is \(14.2\), the mean
+field retains only a quarter of the cycle-mean kinetic energy, and the instantaneous
+dissipation spans a factor \(7.4\) within one period in the step-by-step record (a
+factor \(4.4\) across the eight phase bins, each of which averages over one eighth
+of the period), with a half-spread
+\(A_\varepsilon=1.02\times10^{-2}\) that is ten times the dissipation of the mean
+field itself. Reporting such a branch by a single number is only meaningful
+together with that number of \(7.4\). Third, \(B_3\) sits between the two:
+\(53.7\%\) fluctuating share, ratio \(2.16\), \(R_K=12.5\%\) and an in-cycle factor
+of \(2.42\). The three branches have cycle means within \(2\%\) of one another for
+\(B_1\) and \(B_3\) (\(1.1934\times10^{-2}\) and \(1.1690\times10^{-2}\)) against
+\(1.4408\times10^{-2}\) for \(B_2\), i.e.\ the most temporally complex control is the
+most expensive, and the two controls that keep a mean flow pay for it in the mean.
+
+The iso-energetic ranking of Main Sec.~5.1 is restricted to the
+stationary controls, for which a single time-independent dissipation value is well
+defined and for which the grid-convergence analysis of Sec.~S4.4 applies. The
+temporal controls are reported here, separately, with their cycle mean and the
+amplitude of the oscillation around it. Table~\ref{tab:branch_isoenergetic}
+juxtaposes the two sets at the same nominal target energy, so that they can be read
+against one another; it is not a strictly iso-energetic pairing, since the
+\(B_1\) mean-profile row is normalised on its own stationary part and carries
+\(0.2503\) while the branch rows are norm-matched as series (Sec.~S4.3), and it is
+not a pairing of equal grid uncertainties either: the stationary rows
+carry the GCIs of Sec.~S4.4, the branch rows do not.
+
+The branch rows follow the transfer convention of Main Sec.~2.2: the exported lid
+series is multiplied by a single factor that brings its cycle-mean actuation energy
+to \(E^*=0.25\). That factor is \(0.9933\) for \(B_1\), whose native Fourier export
+has \(\bar E_r=0.25339\) (the archive value being \(0.2533938\)), and unity for \(B_2\) and \(B_3\), whose natives are already
+at \(0.2500\). Because the factor is uniform in space and time, \(f_2\), \(f_t\) and
+\(C_3\), and hence the branch label, are unchanged. The alternative convention of
+normalising a lid series by the peak of its \emph{time-mean} profile fixes only the
+amplitude of the stationary part and is unusable for the oscillatory branches: for
+\(B_2\), whose mean profile peaks at \(0.038\) while its instantaneous lid peaks at
+\(1.23\), it would multiply the signal by \(26\), the actuation energy by \(690\)
+and the lid speed to about \(32\) cavity units, far outside the incompressible range
+of the solver; the same convention gives \(0.42\) and \(0.65\) for \(B_1\) and
+\(B_3\). All the transfers reported here are norm-matched, not
+peak-matched.
+
+Each branch is represented by a single realization: the full \(B_1\) Fourier
+series, \(B_2\) seed 5 (\(f_t=0.998\)) and \(B_3\) seed 0 (\(f_t=0.448\)). The
+identification campaign recovers several members per class (Secs.~S2.3 and S3.1),
+and the within-class spreads reported there are the reason the rows are labelled
+with their seeds. They are not averaged here, and the table rows are to be read as
+typical members, not as class means.
+
+\input{data_appendix/p4_table_branch_iso_supp.tex}
+
+On the cycle average the three branches cost \(1.441\times10^{-2}\) (\(B_2\)),
+\(1.193\times10^{-2}\) (\(B_1\)) and \(1.169\times10^{-2}\) (\(B_3\)), i.e.\
+\(52\%\), \(26\%\) and \(23\%\) above the uniform lid at the same
+\(E^*=0.25\) and \(N=256\) (\(9.48\times10^{-3}\), Table~\ref{tab:s5_isoenergetic}),
+and the \(B_1\) series lands within \(0.4\%\) of its own stationary mean profile
+(\(1.189\times10^{-2}\)), a proximity at nearby but not identical mean forcing norms
+(\(0.2468\) against \(0.2503\); Sec.~S4.3) rather than a strictly iso-energetic one.
+On the mean field the ordering is not merely different but
+almost inverted: \(D(\overline{\mathbf u})=1.02\times10^{-3}\) for \(B_2\), against
+\(1.17\times10^{-2}\) for \(B_1\) and \(5.41\times10^{-3}\) for \(B_3\), and the
+cycle-mean kinetic energy of the \(B_2\) response is \(2.42\times10^{-3}\) for a mean
+field of \(6.1\times10^{-4}\). The small mean-field numbers of the oscillatory
+branches are a consequence of time-averaging a strongly unsteady flow, not
+evidence of a low-cost state: the branch the optimization reaches most readily at
+high temporal content is the most expensive one on the cycle average, and the
+accessibility order of the branches is not a performance order.
+
+Two caveats stay open. The transfers keep the shape of a recovered control and
+rescale its amplitude, so they do not show what the optimizer would find under an
+explicit cycle-mean energy constraint in the loss; retraining under that constraint
+remains future work. And they are run at \(Re=500\), on the \(N=256\) lattice and
+on a \(N=512\) replication of the same protocol, so the three-grid stationary study
+of Sec.~S4.4 still does not apply to them: two grids bound a variation, they do not
+deliver a convergence order. That replication is reported in the next
+subsubsection. Each capture is advanced through
+the drift test of Main Sec.~4.2 (\(24\) forced periods at a \(2\times10^{-3}\)
+tolerance) and averaged over \(32\) further periods; the relative drift of the
+sampled dissipation over that window is \(7.5\times10^{-6}\) (\(B_1\)),
+\(3.3\times10^{-7}\) (\(B_2\)) and \(2.6\times10^{-5}\) (\(B_3\)), which bounds the
+systematic error left by the termination of the transient at the parts-per-million
+level.
+
+\subsubsection*{Grid-refinement sensitivity of the temporal captures (\(N=256\to512\))}
+
+The three branch controls were captured a second time on a \(512\times512\) lattice
+with the protocol of Sec.~S4.5 unchanged in every respect except the resolution.
+Because the number of lattice steps per forced period is \(N_T=40N\), the mapping
+stays frequency-preserving: \(\omega_1=\pi\) on both grids, with \(N_T=20\,480\) at
+\(N=512\), and each of the \(256\) exported waveform samples is held for
+\(N_T/256=80\) consecutive steps instead of \(40\). The physical duration of a
+sample is \(T/256=7.8125\times10^{-3}\) on both grids, so the staircase
+of the imposed signal is resolution common-mode and cannot be the source of a
+\(256\to512\) change. That staircase was also measured directly: an otherwise
+identical \(B_2\) capture at \(N=256\), driven by the same exported waveform
+evaluated exactly in time instead of held for \(40\) steps, returns
+\(\overline D=1.4425\times10^{-2}\) against \(1.4408\times10^{-2}\) for the held
+command, i.e.\ \(+0.114\%\), with the fluctuating part moved by \(+0.12\%\) and the
+kinetic energy by \(+0.005\%\). The settling window (\(24\)
+periods), the sampling window (\(32\) periods), the recording stride (every eighth
+step), the eight phase bins and the target norm \(E^\ast=0.25\) are identical; the
+realized cycle-mean actuation energy differs from \(0.25\) by less than
+\(1\times10^{-16}\) at both resolutions, and the viscous conversion
+\(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) takes care of the frequency itself,
+so \(\nu_{\mathrm{phys}}=1/Re=2\times10^{-3}\) on both grids.
+
+The periodic response of the finer runs is verified rather than assumed. A probe of
+the streamwise velocity at the cavity centre, recorded over the whole sampling
+window, has its spectral peak at \(3.141593\) for all three branches, with
+\(97.5\)--\(99.5\%\) of its fluctuation energy in the five spectral bins around
+that peak, and the
+dissipation signal peaks at \(\omega_1\) for the quasi-stationary \(B_1\) and at
+\(2\omega_1\) for \(B_2\) and \(B_3\), which is the quadratic response of a
+dissipation functional to a velocity that oscillates at \(\omega_1\). The
+half-window phase reproduction of the finer captures is \(1.79\times10^{-3}\),
+\(1.48\times10^{-5}\) and \(2.69\times10^{-4}\) in relative \(L_2\) norm for
+\(B_1\), \(B_2\) and \(B_3\), against \(1.87\times10^{-3}\), \(1.46\times10^{-5}\)
+and \(2.61\times10^{-4}\) at \(N=256\): refining the grid does not degrade the
+periodicity of the state that is averaged. Each finer run cost \(\approx13.1\)~h of
+single-threaded wall time, against \(\approx0.7\)~h for the corresponding
+\(N=256\) capture.
+
+\input{data_appendix/p4_table_resolution_n512_supp.tex}
+
+Table~\ref{tab:res_sensitivity} is the sensitivity statement the main text uses.
+Every quantity is a cycle mean over the same \(32\) periods, and its sampling
+precision is far better than the changes reported: the relative standard error is
+below \(7\times10^{-6}\) for \(\overline D\), \(\overline K\) and
+\(\overline P_{\mathrm{lid}}\) at both grids, and below \(2\times10^{-5}\) for
+\(D(\overline{\mathbf u})\); it rises to \(4\times10^{-4}\) for the fluctuating
+part of \(B_1\), which is a difference of two nearly equal large numbers there, and
+even that leaves the \(+11\%\) change of that quantity resolved. The changes are
+read as resolution effects, not
+as sampling noise. The cycle mean of the dissipation rises by
+\(+5.40\%\) (\(B_1\)), \(+7.33\%\) (\(B_2\)) and \(+7.08\%\) (\(B_3\)); the
+mean-field part by \(+5.29\%\), \(+9.70\%\) and \(+4.45\%\); the fluctuating part by
+\(+11.02\%\), \(+7.15\%\) and \(+9.36\%\). The three fluctuating shares move by
+\(+0.10\), \(-0.20\) and \(+1.06\) percentage points, which is the sense in which
+the Jensen decomposition of Main Sec.~6.2 is grid-robust: refining the lattice
+changes the total cost of a branch by several per cent and its \emph{composition}
+by about one. The cycle-mean kinetic energy rises by \(+2.1\%\), \(+4.6\%\) and
+\(+2.8\%\), and the lid power by \(+6.9\%\), \(+7.6\%\) and \(+7.4\%\), that is, in
+every case slightly faster than the dissipation, so the budget closes better on the
+finer grid.
+
+Two readings of the table carry weight for the main text. First, the ranking. The
+ordering \(B_2>B_1>B_3\) is preserved, and the \(B_1\)--\(B_3\) separation, which is
+\(+2.09\%\) at \(N=256\), shrinks to \(+0.48\%\) at \(N=512\) --- both changes far
+outside the standard error, and the second one consistent with the claim of Main
+Sec.~6.2 that the two branches are nearly equal in total cost even though
+their temporal fractions are \(0.013\) and \(0.448\). The \(B_2\) premium, on the
+other hand, is \(+20.7\%\) and \(+23.2\%\) over \(B_1\) and \(B_3\) at \(N=256\) and
+\(+22.9\%\) and \(+23.5\%\) at \(N=512\): the effect the paper is about does not
+move. Second, the closure. The balance residuals of
+Main Sec.~6.5, \(-2.79\%\), \(-0.60\%\) and \(-0.44\%\) at \(N=256\), become
+\(-1.36\%\), \(-0.32\%\) and \(-0.18\%\) at \(N=512\): each is divided by \(2.1\),
+\(1.9\) and \(2.4\), and the largest near-wall nodal velocity offset falls from
+\(6.0\%\), \(11.5\%\) and \(11.8\%\) of the cavity speed to
+\(3.2\%\), \(7.2\%\) and \(6.9\%\). The two quantities have different origins but the
+same dependence on the spacing. The residual is the truncation error of the
+one-sided first-order wall-shear stencil, so halving \(\Delta x\) is expected to
+halve it. The offset is not a property of the boundary condition: it is the product
+of the half-spacing that separates the sampling node from the hydrodynamic wall and
+the near-wall wall-normal gradient, whose scale is set by the Stokes layer, so
+halving \(\Delta x\) halves it too, which is what is observed. This is direct
+evidence that the residual reported in Main Table~4 is an estimator error and not a
+physical imbalance; the estimator order is discussed in Sec.~S4.8.
+
+What the replication does \emph{not} do is as important as what it does. Two grids
+do not give an observed order of convergence, so no Richardson extrapolation, no
+safety factor and no convergence index is computed from them, and the
+\(N=512\) values are not substituted for the headline numbers: Main Tables~3
+and~4 and Main Figs.~6--8 remain the \(N=256\) captures, and the finer runs enter
+only as the quoted sensitivity band. The one place where the refinement changes the
+discussion is the Stokes-layer resolution argument of Sec.~S4.5 and Main Sec.~6.3:
+at \(N=256\) the fundamental and the fourth harmonic of the imposed control fill
+about \(9\) and \(4.6\) cells, so the higher harmonics of \(B_2\) and \(B_3\) were
+marginally resolved; at \(N=512\) they fill \(18\) and \(9.2\), and the two
+branches nevertheless move by only \(1.7\) and \(1.9\) percentage points more than
+the quasi-stationary \(B_1\), which has no harmonic-resolution issue at all. The
+\(5.4\%\) shift of \(B_1\) is therefore the resolution floor of this solver
+configuration at \(Re=500\), and the extra shift attributable to the unsteady
+near-wall structure is at most two percentage points. The conclusion of Main
+Sec.~7.3 --- that resolving the higher harmonics is not what sets the cost of the
+oscillatory branches --- survives the refinement with a measured bound instead of
+an expected one.
+
+\subsubsection*{Harmonic budget and second-Stokes estimate}
+
+Main Sec.~6.3 estimates the fluctuating part of the cycle-mean dissipation of the
+unsteady branches from the second problem of Stokes. The estimate uses the harmonic
+decomposition of the lid signal that is actually imposed, which is stored with each
+capture, so it can be reproduced here without re-running the solver.
+Table~\ref{tab:stokes_scaling} gives the decomposition and its result; the
+decomposition and the estimate are produced by
+\texttt{scripts/stokes\_scaling\_estimate\_d2.py} from the records of
+\texttt{results/09\_d2\_capture/}, with output
+\texttt{results/stokes\_scaling\_estimate\_d2.json}. Three checks are worth stating.
+First, the decomposition closes: \(\sum_{n\ge0}E_n=0.25000\) for all three branches,
+by construction of the transfer, and the temporal share
+\(\sum_{n\ge1}E_n/\sum_{n\ge0}E_n=0.0125\), \(0.9977\) and \(0.4482\) reproduces the
+classification fractions \(f_t\) of the same three controls to the last digit. The
+modal fractions quoted in the main text are not an artifact of the PINN
+representation; they are recovered directly from the boundary signal that drives the
+lattice. The spectra are also short: beyond the fourth temporal harmonic the
+actuation energy is below \(10^{-5}\) in every case (\(9\times10^{-6}\) for \(B_1\),
+\(4\times10^{-34}\) for \(B_2\) and \(B_3\)), so the eight-bin quadrature
+of Sec.~S4.5 reproduces the dissipation to below \(0.004\%\) even though it is exact
+for the imposed harmonics rather than for the quadratic diagnostics.
+Second, the estimate
+\(\overline D_{\mathrm{St}}=\sum_{n\ge1}E_n\sqrt{\nu\omega_n/2}\) with
+\(\nu=2\times10^{-3}\) and \(\omega_n=n\pi\) gives \(1.814\times10^{-4}\),
+\(1.411\times10^{-2}\) and \(6.383\times10^{-3}\), against measured fluctuating
+parts \(\overline D-D(\overline{\mathbf u})\) of \(2.149\times10^{-4}\),
+\(1.339\times10^{-2}\) and \(6.278\times10^{-3}\): the measured increment is
+\(118\%\), \(95\%\) and \(98\%\) of the estimate, the ratio column of
+Table~\ref{tab:stokes_scaling}. For the two branches whose cost is dominated by the
+fluctuations the agreement is within \(5\%\) and \(2\%\), so essentially the whole of
+their excess dissipation over their mean fields is predictable from the lid signal
+and the viscosity alone, without solving for the interior. For \(B_1\) the estimate,
+\(1.814\times10^{-4}\), is \(15.6\%\) below the measured fluctuating dissipation,
+\(2.149\times10^{-4}\); equivalently, and this is the convention of the ratio column
+of Table~\ref{tab:stokes_scaling}, the measured value is \(18.5\%\) above the
+estimate, there reported as \(118\%\) of it. The main text quotes the same gap as a
+\(16\%\) shortfall. The discrepancy lands on an increment that is itself only
+\(1.8\%\) of the \(B_1\) cycle mean, where the locally parallel
+assumption is least defensible because the response is not a layer but a modified
+steady recirculation. The residual mismatch between estimate and measurement
+reflects the streamwise gradients of the lid profile, the return flow against the
+side and bottom walls and the inertial transfer to the interior, none of which enters
+the second-problem idealisation. The estimate is a scaling bound, not a prediction,
+and it is quoted as such. Third, because the first harmonic of the lid dominates the
+temporal energy of both unsteady branches
+(\(E_1/E^\ast=0.98\) for \(B_2\), \(0.43\) for \(B_3\)), the estimate reduces to
+\(\overline D_{\mathrm{fluct}}\simeq f_tE^\ast\sqrt{\nu\omega_1/2}=0.01401\,f_t\),
+which is the collapse reported in Main Sec.~6.3; the numerical factor is
+\(\sqrt{2\times10^{-3}\times\pi/2}\times0.25\), and the corresponding Stokes-layer
+thickness is \(\delta_1=\sqrt{2\nu/\omega_1}=0.0357\), i.e.\ \(9.1\) cells at
+\(N=256\), against \(4.6\) cells for the fourth harmonic. The layer is thus thin
+compared with the cavity depth, which is what makes the locally parallel assumption
+quantitatively useful here.
+
+\input{data_appendix/p4_table_stokes_scaling.tex}
+%=============================================================
+\subsection{Field captures behind the main-text branch figures}
+%=============================================================
+
+The three field figures of the main text (Main Figs.~6--8) and
+Main Table~4 are built from a dedicated capture of one
+representative per branch, which is also the source of the three branch rows of
+Table~\ref{tab:branch_isoenergetic}. The three runs use the same solver, the same
+\(N=256\) lattice, the same \(Re=500\), the same period \(N_T=10\,240\) lattice
+steps (Sec.~S4.5) and the same realised actuation energy \(E^\ast=0.25\). The lid
+series are the exported PINN Fourier coefficients
+with a single multiplicative factor, \(0.99328\) for \(B_1\)
+(native \(\bar E_r=0.25339\)), \(1.0000\) for \(B_2\) seed 5 (native \(0.25000\))
+and \(1.0000\) for \(B_3\) seed 0 (native \(0.25000\)). Only the \(B_1\) factor
+differs from unity, by \(0.7\%\), and it rescales the effective Reynolds number of
+that run by the same \(0.7\%\); no other run is rescaled, and the realised rather
+than the prescribed actuation energy is what the figures compare.
+The three archives, with their SHA-256 digests, are hosted in
+\texttt{data/lid\_series/} (\texttt{fourier\_Re500.npz} for \(B_1\),
+\texttt{B2\_seed5\_E025\_re500\_e0.25.npz} and
+\texttt{B3\_seed0\_E025\_re500\_e0.25.npz}); the capture metadata of each run
+repeats the file name, the factor and the native energy, and the \(B_1\) run
+consumed exactly the file listed above. The modal fractions of the three exports,
+recomputed from the archives themselves by
+\texttt{scripts/lid\_modal\_fractions.py}, whose record is
+\texttt{results/d2\_derived/lid\_modal\_fractions.json}, are
+\((f_2,f_t)=(0.922,0.0125)\),
+\((0.000,0.998)\) and \((0.520,0.448)\); the \(B_1\) value of \(f_2\) is the
+stationary second-harmonic share of the \emph{total} control energy, which is the
+denominator used by the classification rule of Sec.~S2.3 and by the campaign tables
+of Secs.~S3.2 and S3.3. The \(0.93\) quoted for the \(B_1\) mean profile in Main
+Table~1 is the same coefficient divided by the stationary energy alone, since that
+profile carries no temporal content.
+
+Each run starts from rest and is advanced through the drift test of
+Main Sec.~4.2: the sampled dissipation is averaged over successive three-period
+windows and the transient is terminated when successive window means change by less
+than \(2\times10^{-3}\) in relative terms. All three branches pass at \(24\) forced
+periods (\(245\,760\) lattice steps), and \(32\) further periods (\(327\,680\)
+steps) are then sampled. The dissipation, kinetic-energy and lid-power series are
+recorded every eighth step (\(40\,960\) samples each) and the velocity field every
+eighth step into eight equally spaced phase bins (\(40\,960\) samples per bin). The
+relative drift of the sampled dissipation between the two halves of that window is
+\(+1.1\times10^{-3}\%\) (\(B_1\)), \(-2.8\times10^{-6}\%\) (\(B_2\)) and
+\(+1.4\times10^{-3}\%\) (\(B_3\)); the corresponding drift of the sampled kinetic
+energy is \(1.1\times10^{-3}\%\), \(1.8\times10^{-6}\%\) and
+\(5.6\times10^{-3}\%\). The largest near-wall nodal velocity offset between the
+lid velocity imposed at the hydrodynamic wall and the velocity recovered at the
+outermost fluid-node row, over the whole record, is \(0.060\), \(0.115\) and
+\(0.118\) cavity units for \(B_1\), \(B_2\) and \(B_3\); it is the offset of
+Sec.~S4.1, quantified in Sec.~S4.8. Sampling covers thirty-two periods, i.e.\ four
+blocks of eight cycles, which are the blocks behind the uncertainties of Main
+Table~4: the cycle-to-cycle relative standard deviation of the dissipation is
+\(7.0\times10^{-6}\), \(2.4\times10^{-8}\) and \(1.2\times10^{-5}\), the standard
+deviation of the four block means is \(1.2\times10^{-5}\), \(3.7\times10^{-8}\) and
+\(1.9\times10^{-5}\), and with \(t_{3,0.975}=3.182\) the resulting \(95\%\) block
+interval on the cycle mean is \(1.9\times10^{-5}\), \(5.9\times10^{-8}\) and
+\(3.1\times10^{-5}\) in relative terms. The three runs cost \(2512\), \(2505\) and
+\(2537\) s of wall-clock time on the hardware of Sec.~S5.2.
+
+The captured cycle means are \(\overline D=1.19342\times10^{-2}\),
+\(1.44082\times10^{-2}\) and \(1.16901\times10^{-2}\), \(\overline K=1.16082\times
+10^{-2}\), \(2.42269\times10^{-3}\) and \(5.52597\times10^{-3}\), and
+\(\overline P_{\mathrm{lid}}=1.16012\times10^{-2}\), \(1.43222\times10^{-2}\) and
+\(1.16383\times10^{-2}\) for \(B_1\), \(B_2\) and \(B_3\). These are the
+step-by-step accumulations, and they are the values quoted in the main text: the
+eight-bin phase reconstruction reproduces \(\overline D\) to within
+\(0.004\%\) but returns a lid power \(0.14\%\), \(5.5\%\) and \(3.9\%\) lower, so it
+is used only as a cross-check (Secs.~S4.5 and S4.8).
+
+Two figures are drawn directly from these records:
+Figure~\ref{fig:branch_topology_phases} shows the eight phase-resolved streamline
+fields of each capture, and Figure~\ref{fig:branch_topology_panelscale} repeats the
+layout of Main Fig.~6 with an independent stream-function scale in every panel.
+
+Two caveats apply to every figure built on these captures. First, they are
+single realizations: the full \(B_1\) Fourier series, \(B_2\) seed 5 and \(B_3\)
+seed 0. \(B_2\) seed 5 lies \(0.021\) from the centroid of its
+class in \((f_2,f_t)\), against a median distance of \(0.014\) and a class
+radius of at most \(0.028\), so it is a typical member of a compact class. \(B_3\)
+seed 0 is a member of the residual class, which the classification rule defines by
+complement and whose members are heterogeneous in composition (Sec.~S2.3: of the
+\(185\) campaign realizations labelled \(B_3\), \(15\) are dominated by the temporal
+family, \(8\) by the stationary second harmonic and \(3\) by higher stationary
+harmonics). The figures show a typical member of \(B_2\) and one member of
+a loosely defined \(B_3\), never a class average, and the captions label them as
+single realizations.
+Second, the fields shown here are captured at one grid (\(N=256\)) and one Reynolds number
+(\(Re=500\)); the cycle-mean scalars of the same three runs were replicated at
+\(N=512\) (Sec.~S4.5), which moves \(\overline D\) by \(5.4\)--\(7.3\%\) and
+preserves the ordering of the branches, but the phase-resolved fields themselves
+were not re-captured on the finer grid, so every figure below shows the
+\(N=256\) realization of each branch. The three-grid study of Sec.~S4.4 covers the
+stationary controls, not these temporal ones. The drift, the periodicity check below and the
+block uncertainties bound the numerical error of a cycle mean at fixed
+realization; they say nothing about the spread of a class, which is what the
+classification statistics of Secs.~S2.3 and S3.1 report.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figS5_branch_topology_phases.pdf}
+\caption{All eight phase bins of the three captures of Main Figs.~6--8, on the
+same common stream-function scale and contour levels as the main figure. Column (a) is the
+time mean, columns (b)--(i) the phase averages at
+\(t/T=0,\ 1/8,\dots,7/8\). The phase averages of the first and second halves of
+the sampling window differ, in relative \(L_2\) norm of the streamwise velocity
+field, by at most \(1.9\times10^{-3}\) for \(B_1\), \(2.6\times10^{-4}\) for
+\(B_3\) and \(1.5\times10^{-5}\) for \(B_2\), so the state is periodic and the
+four phases selected for the main figure are representative rather than chosen
+for appearance. The distance between each phase-averaged field and the time-mean
+field, normalized by the norm of the mean field and measured over both velocity
+components, spans \(3.2\%\)--\(10.3\%\) for \(B_1\), \(23\%\)--\(68\%\) for
+\(B_3\) and \(115\%\)--\(329\%\) for \(B_2\): \(B_1\) is quasi-stationary
+throughout the cycle, whereas the instantaneous structure of \(B_2\) is not a
+small perturbation of its mean. Its mean circulation is also the weakest of the
+three, \(\max|\psi|=0.0116\) against \(0.0363\) for \(B_1\) and \(0.0349\) for
+\(B_3\). Streamlines are tangent to the instantaneous velocity and are not
+particle paths.}
+\label{fig:branch_topology_phases}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figS6_branch_topology_panelscale.pdf}
+\caption{The layout of Main Fig.~6 with a separate
+stream-function scale in every panel, annotated with \(\max|\psi|\) (mean
+panels; the instantaneous panels are annotated with their own
+\(|\psi|_{\max}\)). The common scale of the main figure is what makes the
+\(B_2\) mean cell nearly invisible; this version shows its shape---a
+counter-rotating pair hugging the lid, with extrema at
+\((x,y)=(0.23,0.85)\) and \((0.78,0.86)\)---and shows that the \(B_3\) mean
+circulation sits just as high, at \((0.20,0.86)\) and \((0.77,0.80)\), whereas
+the extrema of the \(B_1\) mean field lie at mid-depth, \(y=0.57\) and
+\(y=0.53\). The height at which half of the mean kinetic energy accumulates is
+\(y=0.89\) for both unsteady branches against \(y=0.67\) for \(B_1\), so the two
+unsteady mean fields are wall-attached while the quasi-stationary one fills the
+cavity. The weak \(B_2\) mean circulation (\(\max|\psi|=0.0116\), against
+\(0.0363\) and \(0.0349\)) is the mean field the streaming diagnostic of
+Sec.~\ref{sec:streaming_supp} sets out to explain. The two versions are
+complementary and must be read together: only the common scale supports a
+quantitative comparison between branches.}
+\label{fig:branch_topology_panelscale}
+\end{figure}
+
+\subsection{Reynolds-stress forcing of the mean flow}
+\label{sec:streaming_supp}
+
+The main text reads the weak mean field of the oscillatory branch as consistent with
+a Reynolds-stress-driven steady-streaming mechanism \cite{riley2001streaming}. That
+diagnostic rests on the forcing term alone, so the comparison is recorded here in
+full. The fluctuations exert
+\(\mathbf{F}=-\nabla\cdot\langle\mathbf{u}'\otimes\mathbf{u}'\rangle\) on the mean
+flow, with \(\mathbf{u}'=\mathbf{u}(\cdot,t)-\langle\mathbf{u}\rangle\) evaluated
+from the eight phase bins of the capture and the phase average weighted by the bin
+counts. The vorticity diagnostic of Table~\ref{tab:streaming_forcing} is the curl of
+that forcing,
+\(S_\omega\equiv\nabla\times\mathbf{F}=\partial_xF_y-\partial_yF_x\), which is the
+term entering the evolutionary mean-vorticity equation as
+\(\partial_t\langle\omega\rangle=\nu\nabla^2\langle\omega\rangle+S_\omega
+-\nabla\times[(\langle\mathbf{u}\rangle\cdot\nabla)\langle\mathbf{u}\rangle]\).
+Its sign is that of the source, and the opposite of the curl of the
+right-hand side of the Stokes-order reduction
+\(\nu\nabla^2\langle\mathbf{u}\rangle=\nabla\langle p\rangle-\mathbf{F}\), whose curl
+is \(\nu\nabla^2\langle\omega\rangle=-\nabla\times\mathbf{F}\). The extrema quoted
+below are values of \(S_\omega\).
+The stresses and the divergence are computed with central differences on the
+node coordinates of the archived fields, whose step is \(h=1/(N-1)\): the arrays
+place their first and last node on the walls, so the domain of length \(1\) is
+covered by \(N-1\) intervals. This is the diagnostic spacing of Sec.~S4.5 rather than
+the hydrodynamic spacing \(\Delta x=1/N\) of the solver, and unlike the integral
+quantities a pointwise derivative does feel the difference: the reported forcing
+magnitudes scale as \(h^{-1}\), so they are \(0.39\%\) smaller at \(N=256\) and
+\(0.20\%\) smaller at \(N=512\) than the same expressions evaluated with
+\(\Delta x=1/N\). The two terms of the comparison do not, however, carry the same
+factor: the pointwise Reynolds-stress forcing scales as \(h^{-1}\), whereas the mean
+viscous term \(\nu\nabla^{2}\langle\mathbf{u}\rangle\) that it is compared with
+scales as \(h^{-2}\), so the absolute forcing-to-viscous-term ratio scales as \(h\).
+Replacing \(h=1/(N-1)\) by the hydrodynamic spacing \(\Delta x=1/N\)
+multiplies that ratio by \((N-1)/N\), a reduction of \(0.39\%\) at \(N=256\) and
+\(0.20\%\) at \(N=512\); the same stencils evaluated under both spacings give
+exactly the spacing gap, to the last digit
+(\texttt{scripts/spacing\_convention\_check.py}, keys
+\texttt{forcing\_over\_viscous\_ratio\_\*}). The factor is still common to the three
+branches, so it affects neither their ordering nor the ratios quoted between them,
+and the ratios of Table~\ref{tab:streaming_forcing} are the \(h=1/(N-1)\) values.
+The three differential operators themselves are audited against analytic fields
+whose exact values are known, by \texttt{scripts/test\_gradient\_identities.py},
+whose record \texttt{results/d2\_derived/gradient\_identity\_audit.json} is
+regenerated with the paper. The strain-rate contraction
+\(\phi=\nu(2u_x^2+2v_y^2+(u_y+v_x)^2)\) returns \(\nu G^2\) on the linear shear
+\(u=GY\) to \(2.2\times10^{-16}\) relative and \(\nu k^2\) on the Taylor-Green cell
+to \(2.0\times10^{-4}\), which is the truncation error of the central difference;
+the kinetic-energy density returns \(K=1/4\) on that cell to
+\(1.1\times10^{-16}\); the discrete identity \(\int2\phi/\nu=\int\omega^2\) holds
+to \(2.2\times10^{-16}\); and the axis convention of the archived arrays (axis
+\(0=y\), axis \(1=x\), as the solver advances the population arrays) is fixed by
+the transposition test, which doubles \(\phi\) on the shear and multiplies the
+continuity residual of the captured mean field by \(809\). The wall stencil is the
+one choice the audit cannot settle, because it has no analytic reference on a real
+field: switching \texttt{np.gradient} from its first-order to its second-order
+boundary formula moves the mean-field dissipation of \(B_2\), whose production
+value is the \(1.016\times10^{-3}\) of Main Table~3, by \(+2.17\%\)
+to \(1.038\times10^{-3}\) -- the same order as the \(5.4\%\) grid effect of
+Sec.~S4.5. The
+three boundary cells on
+each side are excluded from
+every norm and maximum because the discrete derivative there reaches into the
+bounce-back walls. Table~\ref{tab:streaming_forcing} reports the magnitudes.
+
+Three numbers matter and one does not. In the lid row,
+\(\tau_{uu}=2.2\times10^{-3}\) for \(B_1\), \(2.0\times10^{-1}\) for \(B_2\) and
+\(7.0\times10^{-2}\) for \(B_3\): the normal stress of \(B_2\) is \(92\) times that
+of \(B_1\) and that of \(B_3\) is \(32\) times that of \(B_1\). The
+forcing-to-viscous-term ratio, taken as the ratio of grid norms, is \(0.259\) for
+\(B_2\), \(0.067\) for \(B_3\) and \(2.7\times10^{-3}\) for \(B_1\); the same ratio
+formed with the maxima instead of the norms gives \(0.242\), \(0.102\) and
+\(4.3\times10^{-3}\). The vorticity source of the two unsteady
+branches peaks just under the lid, at \(x=0.36\) for \(B_2\) (\(+23.7\)) and
+\(x=0.64\) for \(B_3\) (\(-22.1\)), both at \(y=0.99\), with opposite sign, while
+that of \(B_1\) peaks at \(1.1\). What the diagnostic does \emph{not} give is a
+closed mean-flow balance: the mean pressure gradient and the advection of the mean
+by itself were not recovered, so \(\mathbf{F}\) and \(\nu\nabla^2\langle\mathbf{u}
+\rangle\) are compared as magnitudes, not as the two sides of an equality. The
+eight-bin phase average also aliases the self-product of the fourth temporal
+harmonic onto the mean, because that product oscillates at \(8\omega_1\); the fourth
+harmonic holds \(1.2\times10^{-4}\) of the actuation energy of \(B_2\) and
+\(3.6\times10^{-5}\) of that of \(B_1\), so the bias is far below the factor of
+\(47\) in forcing magnitude and the factor of \(97\) in the forcing-to-viscous ratio
+that separate the branches. Computation:
+\texttt{scripts/d2\_topology\_numbers.py}; output:
+\texttt{results/streaming\_forcing\_d2.json}.
+
+\input{data_appendix/p4_table_streaming_forcing.tex}
+
+\subsection{Wall-shear estimator and closure uncertainty}
+\label{sec:s8_closure}
+
+The identity \(\overline P_{\mathrm{lid}}=\overline D\) of the main text is exact for
+the continuous equations, so any residual measured between the two cycle means is a
+property of the discrete estimators, not of the physics. Three choices enter the
+estimate of \(P_{\mathrm{lid}}\): the velocity used at the lid node row, the order of the
+one-sided wall-normal derivative, and the number of phases used to average the
+product \(U_{\mathrm{lid}}\tau_w\).
+
+\emph{Wall velocity.} The transfer imposes \(U_{\mathrm{lid}}\) through the
+velocity boundary condition of Sec.~S4.1, Eq.~\eqref{eq:lidbc}: at the outermost node row, the two populations that
+would stream in from outside the domain are replaced by the bounce-back of their
+post-collision opposites, corrected by a momentum injection of magnitude
+\(\rho_wU_{\mathrm{lid}}/6\) on each of them, with opposite signs
+(Eq.~\eqref{eq:lidbc2}). This imposes the commanded moving-wall velocity at the
+hydrodynamic boundary, the half-way plane located a half spacing outside the lid node
+row, not at any lattice node: the macroscopic streamwise velocity reconstructed at the
+adjacent outermost fluid-node row \(i=N-1\) is a computed quantity, and it differs
+from the imposed profile by a near-wall nodal velocity offset: because the two
+planes are half a spacing apart across a wall-normal gradient, the offset is a
+consequence of the sampling location and is not a physical slip at the half-way
+wall.
+The largest offset over the whole record is \(0.060\), \(0.115\) and \(0.118\) cavity
+units for \(B_1\), \(B_2\) and \(B_3\) (Sec.~S4.6). Throughout this section the fields
+are stored as \(u_x(i,j)\), where the first index is wall-normal and the second
+streamwise, so there are \(N\) nodes per side, the lid node row is \(i=N-1\), the interior
+is \(i\in\{1,\dots,N-2\}\), and the node spacing of those arrays is
+\(h=\Delta y=1/(N-1)\); this matches the \(N\times N\) array layout used by
+the code (e.g.\ \(N=256\) with the lid row at index 255). This \(h\) is the
+diagnostic spacing of Sec.~S4.5, not the hydrodynamic spacing \(\Delta x=1/N\) of the
+solver: the two differ by \(0.39\%\) at \(N=256\), and because the estimator pairs one
+wall-normal derivative with one line element the difference cancels identically in
+\(\overline P_{\mathrm{lid}}^{\mathrm{rec}}\) (it changes by \(<10^{-15}\) when the
+estimator is rebuilt with \(\Delta x=1/N\)). The wall shear is the
+first-order backward difference between the lid node row and the fluid row below it,
+and the velocity in the product is the recovered outermost-row velocity: the two
+factors are assigned to that same discrete row, so their product defines a consistent
+\emph{outermost-fluid-row} estimator rather than an evaluation of both quantities
+exactly at the hydrodynamic wall, which lies a half spacing outside it.
+
+Two estimators of that velocity exist, the recovered one and the prescribed profile,
+and they bracket the balance. At fixed eight-phase quadrature and fixed first-order
+derivative, the cycle-mean residual \(\overline P_{\mathrm{lid}}/\overline D-1\) is
+\(-2.92\%\), \(-6.03\%\) and \(-4.29\%\) with the recovered velocity against
+\(+3.36\%\), \(+4.57\%\) and \(+4.70\%\) with the prescribed profile, for \(B_1\),
+\(B_2\) and \(B_3\). The two differ by \(6\%\)--\(11\%\), a gap of the size of the
+near-wall nodal velocity offset that contributes to it, and the difference has the
+sign expected from that offset: the
+prescribed profile over-states the velocity actually sampled at the outermost fluid
+node, where the offset is largest. The
+recovered-velocity estimator is the one accumulated by the solver and is used
+throughout the main text, including Main Table~4; the spread between the two is
+carried as the estimator uncertainty. With the direct accumulation over the sampled
+record the recovered-velocity residuals become \(-2.79\%\), \(-0.60\%\) and
+\(-0.44\%\). Those three numbers carry an \(O(\Delta x)\) claim, and the
+\(N=512\) replication of Sec.~S4.5 tests that claim directly. With the identical
+estimator, the identical forcing and the identical sampling window, the residuals
+become \(-1.36\%\), \(-0.32\%\) and \(-0.18\%\), i.e.\ divided by \(2.1\), \(1.9\)
+and \(2.4\), while the largest near-wall nodal velocity offset falls from
+\(6.0\%\), \(11.5\%\) and \(11.8\%\) of the cavity speed to \(3.2\%\), \(7.2\%\) and
+\(6.9\%\). Each drops at the rate expected of it --- the residual at the truncation
+rate of the estimator, the offset because the sampling node approaches the
+hydrodynamic wall as \(\Delta x/2\) --- which is
+the evidence that the residual annotated in Main Table~4 is estimator error and not
+a physical imbalance. These values, together with the residual of the two recorded signals
+annotated in Main Fig.~8, are reproduced from the archived phase fields, mean fields
+and lid records of \texttt{results/09\_d2\_capture/capture\_*\_D2\_N256.npz} by
+\texttt{scripts/d2\_derived\_quantities.py}, which writes
+\texttt{results/d2\_derived/d2\_summary.json}; no re-run of the solver is needed.
+
+The discrete power estimator is therefore
+\begin{equation}
+\overline{P}_{\mathrm{lid}}^{\mathrm{rec}} = \frac{1}{T}\int_0^T
+\left[\sum_{j=0}^{N-1} w_j\,u_x(N-1,j)\,\tau_w(j)\,h\right]
+\mathrm{d}t_{\mathrm{phys}},
+\end{equation}
+with
+\(\tau_w(j)=\nu\,[u_x(N-1,j)-u_x(N-2,j)]/h\) and trapezoidal weights
+\(w_0=w_{N-1}=1/2\), \(w_j=1\) otherwise, where \(h=1/(N-1)\) is the node spacing of
+the archived arrays (Sec.~S4.5); the two lid end nodes where the wall and
+the side walls meet enter with half weight. Both factors of the product are read on
+the lid node row \(i=N-1\), and the shear is the one-sided difference between that
+row and the row below it. Because the half-way bounce-back that carries the
+boundary condition places the hydrodynamic wall half a lattice spacing outside
+\(i=N-1\), this is the stress half a cell below the wall rather than a stress
+exactly at \(y=1\); the two coincide as \(h\to0\), and since the line element \(h\)
+and the derivative \(1/h\) appear to the first power each, the value of the estimator
+is independent of whether \(h\) is read as \(1/(N-1)\) or as the solver's
+\(\Delta x=1/N\) (Sec.~S4.5). The discrete
+estimator of Main Sec.~2.2, Main Eq.~(5), uses the same convention. The residuals below
+\(3\%\) for the direct accumulation confirm
+that the velocity boundary condition injects energy consistently with the discrete
+momentum balance, to within the discretization error of the
+boundary condition.
+
+\emph{Derivative order.} Replacing the first-order one-sided derivative by the
+three-point second-order form
+\(\nu(3u_x(N-1,j)-4u_x(N-2,j)+u_x(N-3,j))/(2\Delta y)\) was tested on the time-mean
+field, where the comparison is meaningful because the mean field by itself nearly
+closes the budget of the quasi-stationary branch. For \(B_1\) it moves the mean-field
+residual from \(-3.06\%\) to \(+0.39\%\), i.e.\ it crosses zero, which shows that the
+truncation error of the first-order estimate is of the order of the residual itself.
+The same change applied to the mean fields of \(B_2\) and \(B_3\) moves their
+mean-field residuals from \(-111.2\%\) to \(-112.7\%\) and from \(-26.9\%\) to
+\(-27.5\%\), but those two numbers are not closure errors: the mean field of an
+unsteady branch does not by itself balance the wall power (for \(B_2\) the mean-field
+lid power is even slightly negative), which is precisely the point of the Jensen
+decomposition of Sec.~S4.5 and of the streaming diagnostic of Sec.~S4.7. The
+second-order form was not substituted for the first-order one in the
+cycle-mean table, where the shear is evaluated inside a thin Stokes layer and
+successive wall-normal velocities differ by more than the smooth part of the signal;
+the first-order form is retained for consistency across the table and the residual is
+quoted as measured.
+
+\emph{Phase quadrature.} The eight stored phase fields provide adequate quadrature
+for the dissipation of all three controls: the eight-bin reconstruction of
+\(\overline D\) differs from the direct accumulation over the sampled record by
+\(+0.0017\%\), \(-8\times10^{-6}\%\) and \(+0.0039\%\) for \(B_1\), \(B_2\) and
+\(B_3\) (Sec.~S4.5). The reason is the harmonic content of the actuation rather than
+the density of the record: the eight bins integrate the harmonics one to four of the
+imposed lid signal exactly, and the harmonics above the fourth hold less than
+\(1\times10^{-5}\) of the actuation energy in every branch. They are not an exact
+quadrature for a quadratic diagnostic, whose harmonic products reach higher
+frequencies, the fourth-harmonic self-product at \(8\omega_1\) folding onto the
+phase mean; that is why the direct accumulation, which is unaffected, is the
+reported number and the eight-phase value is kept only as the cross-check above. For the
+power estimate, which is a product of two quantities that both vary within a phase
+bin, the eight-bin average is measurably coarser: it returns a lid power
+\(0.14\%\), \(5.5\%\) and \(3.9\%\) below the direct accumulation for \(B_1\), \(B_2\)
+and \(B_3\). The direct accumulation is therefore used for
+\(\overline P_{\mathrm{lid}}\) in the main text, and the eight-phase value is
+not substituted for it.
+
+The three checks together bound the estimator uncertainty at a few per cent
+for the quasi-stationary branch and at about ten per cent for the strongly unsteady
+ones, which is the spread between the recovered-velocity and prescribed-velocity
+estimators; the grid refinement of Sec.~S4.5 halves the recovered-velocity
+residual itself, which is the part the main text reports. This is why the main text presents \(\overline P_{\mathrm{lid}}=\overline D\) as
+an energetic verification with an explicit estimator uncertainty, and why the
+conclusions rest on the composition of the budget---the cycle mean is \(1.02\),
+\(2.16\) and \(14.18\) times the mean-field dissipation for \(B_1\), \(B_2\) and
+\(B_3\)---rather than on the third significant digit of any single number.
+
+\clearpage
+\subsection{Extended Stationary Harmonic Hierarchy and Multi-\(Re\) / Multi-Seed Checks}
+
+To test whether the stationary second-harmonic dissipation penalty generalizes
+to higher spatial wavenumbers, the iso-energetic comparison at \(Re=500\),
+\(E^\ast=0.25\) and \(N=256\) was extended to \(k=1\)--\(6\)
+(Table~\ref{tab:s23_harmonic_hierarchy} and Fig.~\ref{fig:s3_harmonic_hierarchy}).
+Viscous dissipation and enstrophy \(Z\) rise monotonically with \(k\), while
+kinetic energy \(K\) drops monotonically, reaching \(\varepsilon/\varepsilon_{\mathrm{unif}}=1.990\)
+at \(k=6\).
+
+To verify multi-seed dispersion across operating points, Table~\ref{tab:s24_multi_re_lbm}
+summarizes \(45\) paired evaluations from a legacy MRT-LBM archive at
+\((Re,E^\ast)=(500,0.25)\), \((700,2.0)\) and \((1000,1.0)\) (\(5\) seeds per
+point for natural and steered realizations). Unlike the D2 cycle-mean protocol of
+Tables~\ref{tab:s5_temporal} and~\ref{tab:s25_multi_re_d2}, this legacy archive
+evaluates \(J_{\mathrm{diss}}\) on the time-averaged velocity field
+\(D(\overline{\mathbf{u}})\) at each run's native realized energy \(E_r\),
+which is why \(B_1\) exceeds \(B_2\) on the natural mean-field metric at
+\(Re=700\) (\(0.0172\) vs.\ \(0.0160\)). Under the exact D2 cycle-mean protocol
+at \(Re=100, 500, 1000\) (Table~\ref{tab:s25_multi_re_d2}), \(B_2\) is
+consistently the most dissipative branch on the cycle average. In addition, an
+independent MRT-LBM corner-regularization campaign on the flat cavity at
+\(Re\in\{100,400,1000\}\) and \(N\in\{128,256,384,512\}\) using a
+\texttt{smoothstep} taper (\(\varepsilon=0.02\)) confirmed that the
+\(O(\Delta x)\) power-balance residual scaling (\(-6.20\%\) at \(N=128\),
+\(-3.20\%\) at \(N=256\), \(-1.46\%\) at \(N=512\) at \(Re=400\)) and the
+removal of the corner singularity hold across Reynolds numbers.
+
+\begin{table}[htbp]
+\centering
+\caption{Stationary spatial-harmonic hierarchy for \(k=1\)--\(6\) at \(Re=500\), \(E^\ast=0.25\) and \(N=256\).}
+\label{tab:s23_harmonic_hierarchy}
+\begin{tabular}{cccccc}
+\toprule
+Control & \(k\) & \(\varepsilon\) & \(\varepsilon/\varepsilon_{\mathrm{unif}}\) & \(K\) & \(Z\)\\
+\midrule
+Uniform lid & 0 & \(9.498\times10^{-3}\) & 1.000 & \(9.352\times10^{-3}\) & 4.916\\
+\(\sin(\pi x)\) & 1 & \(6.891\times10^{-3}\) & 0.726 & \(1.222\times10^{-2}\) & 3.458\\
+\(\sin(2\pi x)\) & 2 & \(1.129\times10^{-2}\) & 1.188 & \(1.079\times10^{-2}\) & 5.689\\
+\(\sin(3\pi x)\) & 3 & \(1.277\times10^{-2}\) & 1.345 & \(7.730\times10^{-3}\) & 6.490\\
+\(\sin(4\pi x)\) & 4 & \(1.523\times10^{-2}\) & 1.603 & \(5.898\times10^{-3}\) & 7.792\\
+\(\sin(5\pi x)\) & 5 & \(1.727\times10^{-2}\) & 1.818 & \(4.668\times10^{-3}\) & 8.906\\
+\(\sin(6\pi x)\) & 6 & \(1.891\times10^{-2}\) & 1.990 & \(3.417\times10^{-3}\) & 9.839\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_harmonic_hierarchy.pdf}
+\caption{Stationary spatial-harmonic hierarchy for \(k=1\)--\(6\) at \(Re=500\), \(E^\ast=0.25\) and \(N=256\): monotonic growth of viscous dissipation and enstrophy with \(k\) alongside the monotonic decrease of kinetic energy.}
+\label{fig:s3_harmonic_hierarchy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Legacy multi-Reynolds and multi-seed MRT-LBM mean-field dissipation
+archive at \(N=256\) (evaluated on the time-mean field at native \(E_r\),
+\(5\) seeds per operating point).}
+\label{tab:s24_multi_re_lbm}
+\begin{tabular}{cccccc}
+\toprule
+\((Re, E^\ast)\) & Branch & Natural seeds & \(J_{\mathrm{diss,nat}}\) (mean) & Steered seeds & \(J_{\mathrm{diss,steer}}\) (mean [min, max])\\
+\midrule
+\((500, 0.25)\) & \(B_1\) & 2 & 0.0205 & 6 & 0.0232 [0.0203, 0.0267]\\
+\((500, 0.25)\) & \(B_2\) & 1 & 0.0446 & 4 & 0.2214 [0.0202, 0.7950]\\
+\((500, 0.25)\) & \(B_3\) & 2 & 0.0175 & 5 & 0.0166 [0.0145, 0.0196]\\
+\midrule
+\((700, 2.0)\) & \(B_1\) & 1 & 0.0172 & 5 & 0.0161 [0.0107, 0.0179]\\
+\((700, 2.0)\) & \(B_2\) & 2 & 0.0160 & 5 & 0.0385 [0.0165, 0.0939]\\
+\((700, 2.0)\) & \(B_3\) & 2 & 0.0110 & 5 & 0.0110 [0.0095, 0.0129]\\
+\midrule
+\((1000, 1.0)\) & \(B_1\) & 2 & 0.0157 & 6 & 0.0162 [0.0106, 0.0193]\\
+\((1000, 1.0)\) & \(B_2\) & 2 & 0.0463 & 7 & 0.0515 [0.0107, 0.1138]\\
+\((1000, 1.0)\) & \(B_3\) & 1 & 0.0078 & 2 & 0.0081 [0.0081, 0.0082]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:s25_multi_re_d2} collects the complete D2-protocol cycle-mean
+budgets at \(Re=100\) and \(Re=1000\) (\(N=128\), \(16\) sampled periods)
+alongside the \(Re=500\) (\(N=256\)) baseline, corresponding to Main Table~5 and
+Main Figs.~10--13.
+
+\begin{table}[htbp]
+\centering
+\caption{Cycle-mean energy budget under the D2 protocol across \(Re=100, 500, 1000\) at \(E^\ast=0.25\).}
+\label{tab:s25_multi_re_d2}
+\scriptsize
+\begin{tabular}{ccccccccccc}
+\toprule
+\(Re\) (\(N\)) & Branch & \(\overline{D}\) & \(D(\overline{\mathbf{u}})\) & \(\overline{D}/D(\overline{\mathbf{u}})\) & fluct.\ (\%) & \(A_\varepsilon\) & \(\overline{K}\) & \(R_K\) (\%) & res.\ (\%) & \(\overline{D}_{\mathrm{fluct}}/\overline{D}_{\mathrm{St}}\)\\
+\midrule
+100 (128) & \(B_1\) & \(3.45\times10^{-2}\) & \(3.39\times10^{-2}\) & 1.02 & 1.9 & \(4.9\times10^{-3}\) & \(7.76\times10^{-3}\) & 0.47 & \(-3.17\%\) & 159.7\%\\
+100 (128) & \(B_2\) & \(3.64\times10^{-2}\) & \(1.17\times10^{-3}\) & 31.2 & 96.8 & \(2.6\times10^{-2}\) & \(4.46\times10^{-3}\) & 93.2 & \(-1.35\%\) & 111.7\%\\
+100 (128) & \(B_3\) & \(3.52\times10^{-2}\) & \(1.86\times10^{-2}\) & 1.89 & 47.1 & \(1.0\times10^{-2}\) & \(5.89\times10^{-3}\) & 26.9 & \(-1.65\%\) & 116.1\%\\
+\midrule
+500 (256) & \(B_1\) & \(1.19\times10^{-2}\) & \(1.17\times10^{-2}\) & 1.02 & 1.8 & \(1.8\times10^{-3}\) & \(1.16\times10^{-2}\) & 0.16 & \(-2.79\%\) & 118.5\%\\
+500 (256) & \(B_2\) & \(1.44\times10^{-2}\) & \(1.02\times10^{-3}\) & 14.2 & 92.9 & \(1.0\times10^{-2}\) & \(2.42\times10^{-3}\) & 74.9 & \(-0.60\%\) & 94.9\%\\
+500 (256) & \(B_3\) & \(1.17\times10^{-2}\) & \(5.41\times10^{-3}\) & 2.16 & 53.7 & \(4.5\times10^{-3}\) & \(5.53\times10^{-3}\) & 12.5 & \(-0.44\%\) & 98.3\%\\
+\midrule
+1000 (128) & \(B_1\) & \(6.79\times10^{-3}\) & \(6.70\times10^{-3}\) & 1.01 & 1.5 & \(9.5\times10^{-4}\) & \(1.07\times10^{-2}\) & 0.12 & \(-6.52\%\) & 77.6\%\\
+1000 (128) & \(B_2\) & \(7.57\times10^{-3}\) & \(5.75\times10^{-4}\) & 13.2 & 92.4 & \(5.2\times10^{-3}\) & \(1.71\times10^{-3}\) & 62.9 & \(-0.89\%\) & 70.1\%\\
+1000 (128) & \(B_3\) & \(6.05\times10^{-3}\) & \(2.95\times10^{-3}\) & 2.06 & 51.4 & \(2.1\times10^{-3}\) & \(5.25\times10^{-3}\) & 8.2 & \(-1.03\%\) & 68.9\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:s26_spatial_decomp}--\ref{tab:s28_stokes_freq} document the
+three targeted verification studies reported in Main Secs.~5.3, 6.3 and 6.4:
+the integral spatial decomposition of viscous dissipation across five disjoint
+regions at \(N=256\) and \(N=512\) (Table~\ref{tab:s26_spatial_decomp}), the complete steady mean-vorticity
+budget closing the steady-streaming mechanism including fourth-order independent-operator and \(N=512\) audits (Table~\ref{tab:s27_vorticity_budget}),
+and the direct single-harmonic Stokes frequency test for \(n=1,2,4\) at
+\(Re=500\), \(E^\ast=0.25\) on fixed (\(N=192\)) and Stokes-resolved (\(N=192,384,512\)) lattices (Table~\ref{tab:s28_stokes_freq}).
+
+\begin{table}[htbp]
+\centering
+\caption{Integral spatial decomposition of viscous dissipation across five
+disjoint regions at \(Re=500\) for stationary controls (\(N=512\)) and the three branches (\(N=256\) and \(N=512\)), including absolute \(D_{\mathrm{tot}}\) and
+lid-layer thickness sensitivity \(\delta_w\in\{0.03,0.05,0.08\}\)
+(Main Sec.~5.3, Main Fig.~14 and Main Table~7).}
+\label{tab:s26_spatial_decomp}
+\scriptsize
+\begin{tabular}{lcccccc}
+\toprule
+Control (\(N;\,\delta_w,\delta_c\)) & \(D_{\mathrm{tot}}\) & Top corners & Lid layer & Side walls & Bottom wall & Interior core\\
+\midrule
+Uniform lid (\(512;\,0.05,0.10\)) & \(1.110\times10^{-2}\) & 54.6\% & 22.9\% & 9.5\% & 0.1\% & 12.9\%\\
+\(k=1\) (\(512;\,0.05,0.10\)) & \(7.173\times10^{-3}\) & 7.9\% & 52.4\% & 17.1\% & 0.2\% & 22.4\%\\
+\(k=2\) (\(512;\,0.05,0.10\)) & \(1.190\times10^{-2}\) & 8.5\% & 63.1\% & 4.5\% & 0.6\% & 23.4\%\\
+\midrule
+\(B_1\) total (\(512;\,0.05,0.10\)) & \(1.256\times10^{-2}\) & 2.4\% & 66.2\% & 4.4\% & 0.8\% & 26.3\%\\
+\(B_2\) total (\(512;\,0.05,0.10\)) & \(1.466\times10^{-2}\) & 1.9\% & 92.2\% & 0.7\% & 0.0\% & 5.3\%\\
+\(B_2\) fluct.\ (\(512;\,0.05,0.10\)) & \(1.354\times10^{-2}\) & 1.3\% & 94.4\% & 0.2\% & 0.0\% & 4.0\%\\
+\(B_3\) total (\(512;\,0.05,0.10\)) & \(1.211\times10^{-2}\) & 6.8\% & 77.0\% & 6.5\% & 0.0\% & 9.7\%\\
+\(B_3\) fluct.\ (\(512;\,0.05,0.10\)) & \(6.454\times10^{-3}\) & 1.5\% & 95.6\% & 0.3\% & 0.0\% & 2.6\%\\
+\midrule
+\(B_1\) total (\(256;\,0.05,0.10\)) & \(1.192\times10^{-2}\) & 2.3\% & 65.3\% & 4.4\% & 0.8\% & 27.2\%\\
+\(B_2\) total (\(256;\,0.05,0.10\)) & \(1.366\times10^{-2}\) & 1.9\% & 91.9\% & 0.7\% & 0.0\% & 5.6\%\\
+\(B_2\) fluct.\ (\(256;\,0.05,0.10\)) & \(1.265\times10^{-2}\) & 1.3\% & 94.2\% & 0.2\% & 0.0\% & 4.3\%\\
+\(B_3\) total (\(256;\,0.05,0.10\)) & \(1.132\times10^{-2}\) & 6.9\% & 76.2\% & 6.5\% & 0.0\% & 10.3\%\\
+\(B_3\) fluct.\ (\(256;\,0.05,0.10\)) & \(5.907\times10^{-3}\) & 1.5\% & 95.3\% & 0.3\% & 0.0\% & 2.9\%\\
+\midrule
+\(B_1\) total (\(256;\,0.03/0.08\)) & \(1.192\times10^{-2}\) & --- & 57.9\% / 66.9\% & --- & --- & 37.1\% / 22.8\%\\
+\(B_2\) total (\(256;\,0.03/0.08\)) & \(1.366\times10^{-2}\) & --- & 81.9\% / 94.8\% & --- & --- & 16.4\% / 1.7\%\\
+\(B_2\) fluct.\ (\(256;\,0.03/0.08\)) & \(1.265\times10^{-2}\) & --- & 83.8\% / 96.9\% & --- & --- & ---\\
+\(B_3\) total (\(256;\,0.03/0.08\)) & \(1.132\times10^{-2}\) & --- & 68.9\% / 77.9\% & --- & --- & 21.0\% / 5.9\%\\
+\(B_3\) fluct.\ (\(256;\,0.03/0.08\)) & \(5.907\times10^{-3}\) & --- & 88.6\% / 96.5\% & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete steady mean-vorticity budget and signed projections at
+\(Re=500\) and \(E^\ast=0.25\) (Main Sec.~6.4 and Main Figs.~15 and~17), comparing
+second-order (\(N=256\)) and independent fourth-order finite-difference evaluations
+(\(N=256\) and \(N=512\) over the matched interior \(0.02\le x,y\le0.98\)). Here
+\(\epsilon_\omega=\|r_\omega\|_2/(\|\nu\nabla^2\overline{\omega}\|_2+\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2+\|\mathcal{S}_\omega\|_2)\).}
+\label{tab:s27_vorticity_budget}
+\scriptsize
+\begin{tabular}{ccccccccccc}
+\toprule
+Branch & Grid / Op. & Region & \(\|\nu\nabla^2\overline{\omega}\|_2\) & \(\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2\) & \(\|\mathcal{S}_\omega\|_2\) & \(\|r_\omega\|_2\) & \(R_\omega\) & \(\epsilon_\omega\) & \(\cos(\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega})\) & comp.\(\mathcal{S}_\omega\)\\
+\midrule
+\(B_1\) & 256 / 2nd & Interior & 3.038 & 3.048 & 0.040 & 0.085 & 2.8\% & 1.39\% & \(-0.249\) & \(-0.003\)\\
+\(B_1\) & 256 / 2nd & Upper & 6.176 & 6.205 & 0.077 & 0.155 & 2.5\% & 1.24\% & \(-0.253\) & \(-0.003\)\\
+\(B_2\) & 256 / 2nd & Interior & 1.650 & 0.266 & 1.429 & 0.116 & 7.0\% & 3.47\% & \(+0.988\) & \(+0.855\)\\
+\(B_2\) & 256 / 2nd & Upper & 3.373 & 0.570 & 2.941 & 0.227 & 6.7\% & 3.30\% & \(+0.986\) & \(+0.860\)\\
+\(B_3\) & 256 / 2nd & Interior & 2.010 & 2.189 & 0.594 & 0.111 & 5.1\% & 2.32\% & \(-0.084\) & \(-0.025\)\\
+\(B_3\) & 256 / 2nd & Upper & 4.111 & 4.504 & 1.128 & 0.196 & 4.4\% & 2.01\% & \(-0.147\) & \(-0.040\)\\
+\midrule
+\(B_1\) & 256 / 4th & Interior & 3.026 & 3.046 & 0.041 & 0.029 & 0.95\% & 0.48\% & \(-0.255\) & \(-0.003\)\\
+\(B_2\) & 256 / 4th & Interior & 1.635 & 0.266 & 1.449 & 0.078 & 4.80\% & 2.34\% & \(+0.988\) & \(+0.876\)\\
+\(B_3\) & 256 / 4th & Interior & 2.012 & 2.190 & 0.610 & 0.047 & 2.17\% & 0.99\% & \(-0.111\) & \(-0.034\)\\
+\midrule
+\(B_1\) & 512 / 4th & Interior & 2.909 & 2.925 & 0.038 & 0.007 & 0.25\% & 0.13\% & \(-0.256\) & \(-0.003\)\\
+\(B_2\) & 512 / 4th & Interior & 1.576 & 0.264 & 1.397 & 0.078 & 4.97\% & 2.42\% & \(+0.987\) & \(+0.875\)\\
+\(B_2\) & 512 / 4th & Upper & 3.637 & 0.604 & 3.223 & 0.181 & 4.97\% & 2.42\% & \(+0.987\) & \(+0.875\)\\
+\(B_3\) & 512 / 4th & Interior & 1.929 & 2.106 & 0.563 & 0.033 & 1.58\% & 0.72\% & \(-0.148\) & \(-0.043\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Direct single-harmonic Stokes frequency test for
+\(\sin(2\pi x)\cos(n\pi t)\) at \(Re=500\) and \(E^\ast=0.25\) on fixed (\(N=192\))
+and Stokes-resolved (\(N=192,384,512\)) lattices (Main Sec.~6.3 and Main Fig.~16).}
+\label{tab:s28_stokes_freq}
+\scriptsize
+\begin{tabular}{ccccccccc}
+\toprule
+\(n\) & \(N\) & \(\omega_n\) & \(\delta_n/\Delta x\) (cells) & \(\overline{D}\) & \(D(\overline{\mathbf{u}})\) & \(D_{\mathrm{fluct}}\) & \(D_{\mathrm{St}}\) & \(D_{\mathrm{fluct}}/D_{\mathrm{St}}\)\\
+\midrule
+1 & 192 & \(\pi\) & 6.9 & \(1.521\times10^{-2}\) & \(1.254\times10^{-3}\) & \(1.395\times10^{-2}\) & \(1.401\times10^{-2}\) & 0.996\\
+2 & 192 & \(2\pi\) & 4.8 & \(1.831\times10^{-2}\) & \(8.175\times10^{-4}\) & \(1.749\times10^{-2}\) & \(1.982\times10^{-2}\) & 0.883\\
+4 & 192 & \(4\pi\) & 3.4 & \(2.213\times10^{-2}\) & \(4.175\times10^{-4}\) & \(2.171\times10^{-2}\) & \(2.803\times10^{-2}\) & 0.775\\
+\midrule
+2 & 384 & \(2\pi\) & 9.7 & \(2.096\times10^{-2}\) & \(9.643\times10^{-4}\) & \(2.000\times10^{-2}\) & \(1.982\times10^{-2}\) & 1.009\\
+4 & 512 & \(4\pi\) & 9.1 & \(2.789\times10^{-2}\) & \(5.473\times10^{-4}\) & \(2.734\times10^{-2}\) & \(2.803\times10^{-2}\) & 0.976\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+%=============================================================
+\section{Reproducibility and Computational Pipeline}
+%=============================================================
+
+\subsection{Software Environment}
+
+The identification and the verification run in two separate environments: the PINN
+framework inherited from Ref.~\cite{beniaiche2026}, and the independently written
+lattice solver of this work, which shares no deep-learning dependency with it.
+Table~\ref{tab:s10_software} lists both.
+
+\begin{table}[h]
+\centering
+\caption{Software environments. The upper block was used for the PINN
+identification (re-analysed here, not re-run), the lower block for every MRT-LBM
+computation reported in this article and in the main text, including the three
+branch captures of Sec.~S4.6.}
+\label{tab:s10_software}
+\small
+\begin{tabular}{ll}
+\toprule
+Component & Version\\
+\midrule
+\multicolumn{2}{l}{\emph{Identification (PINN)}}\\
+Python & 3.10.12\\
+PyTorch & 2.0.1+cu118\\
+NumPy & 1.24.3\\
+SciPy & 1.11.1\\
+\midrule
+\multicolumn{2}{l}{\emph{Verification (MRT-LBM)}}\\
+Python & 3.14.5\\
+NumPy & 2.5.3\\
+SciPy & 1.18.1\\
+Numba (MRT-LBM kernels) & 0.68.1, LLVM JIT, \texttt{parallel=True}, float64\\
+Matplotlib (figures) & 3.11.2, \texttt{Agg} backend\\
+Solver & custom D2Q9 MRT, half-way bounce-back with lid momentum injection\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hardware}
+
+PINN training was performed on a single NVIDIA A100 GPU (80\,GB HBM2e) with
+double-precision computation enabled. The MRT-LBM solver is a NumPy/Numba
+implementation whose collision and streaming kernels are just-in-time compiled in
+double precision by the LLVM backend with \texttt{parallel=True}; it is a CPU code,
+no GPU is used for it. The populations of the nine velocities are stored as a single
+\(9\times N\times N\) array and the parallelisation is over lattice sites, which the
+Numba runtime distributes over the available cores; no hand-written threading is
+used. The three branch captures of Sec.~S4.6 ran as single-process jobs on a
+16-thread x64 desktop processor with 16\,GB of RAM, and the wall-clock times quoted
+there are from that backend.
+
+\subsection{Computational Cost}
+
+Typical wall-clock times for the main computational components are:
+\begin{itemize}
+\item One PINN realization (300 pre-training + 3\,000 joint epochs): approximately
+  45 minutes on a single A100 GPU.
+\item Full 185-realization broad campaign: approximately \(185\times45\approx139\)
+  GPU-hours (parallelized across 4 GPUs: approximately 35 hours wall time).
+\item \(\lambda_{\mathrm{var}}\) campaign (90 realizations): approximately 68 GPU-hours.
+\item One stationary MRT-LBM run to steady state at \(N=512\): approximately
+  2 hours on the CPU backend.
+\item One branch capture at \(N=256\) under the temporal protocol
+  (\(245\,760\) warm-up steps plus \(327\,680\) sampled steps, i.e.\
+  \(573\,440\) lattice steps): \(2512\), \(2505\) and \(2537\) s for
+  \(B_1\), \(B_2\) and \(B_3\), of which about \(916\) s are the warm-up. The three
+  runs together cost a little over two CPU-hours, which is the reason the
+  temporal comparison is reported for one realization per branch rather than for a
+  seed ensemble.
+\item One branch capture at \(N=512\) under the same protocol (\(56\) forced
+  periods at \(20\,480\) lattice steps, i.e.\ \(1\,146\,880\) lattice steps):
+  \(47\,125\), \(47\,144\) and \(47\,051\) s for \(B_1\), \(B_2\) and \(B_3\),
+  about \(13.1\) h each and \(39\) CPU-hours for the replication, so the
+  refined campaign covers the three branch representatives and the resolution
+  sensitivity is quoted as a band rather than extrapolated.
+\end{itemize}
+
+\subsection{Random Seed Control}
+
+Each realization is assigned a unique integer seed \(s\in\{0,1,\ldots,N_s-1\}\).
+At the beginning of each realization the seed is passed to the pseudorandom
+generators of the deep-learning framework, of the array library and of the
+standard random module, and, for multi-GPU runs, to the device generators as
+well. Each realization is strictly reproducible from its seed number.
+The three branch representatives are identified the same way, with one
+qualification: \(B_2\) is seed 5 and \(B_3\) is seed 0 of the ten-seed experiment
+of Sec.~S3.2, whereas \(B_1\) is the reference configuration of that campaign, whose
+exported lid series carries no random seed. It is identified by its
+archive and checksum, \texttt{data/lid\_series/fourier\_Re500.npz} with
+SHA-256 \texttt{6eb410709e8ed102}$\ldots$\texttt{f5e3798f5824} (full digests in
+\texttt{data/lid\_series/manifest.csv}), and by the rescaling factor recorded
+with it (Sec.~S4.6).
+
+\subsection{Inventory of Numerical Experiments}
+
+Table~\ref{tab:s22_inventory} lists every numerical campaign reported in the main
+text and in this document, with the method used and the number of runs. The purpose
+is to make the campaign structure auditable: the run counts are stated per study and
+are not summed, because the branch-capture representatives reappear among the
+iso-energetic transfers, and because the capacity, truncation and aspect-ratio
+studies re-run the reference protocol with a single factor changed.
+
+\begin{table}[h]
+\centering
+\caption{Inventory of the numerical experiments reported in this article. Runs are
+counted per campaign. Several studies re-use the same trained control, the same
+seeds or the same lattice fields, so the column is not additive and no deduplicated
+grand total is claimed.}
+\label{tab:s22_inventory}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm} l r >{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Campaign & Method & Runs & Reported in\\
+\midrule
+Broad \((Re,E^*)\) campaign & PINN & 185 & Main Sec.~3.2; GitHub repository\\
+Variance-regularization sweep & PINN & 90 & Ref.~\cite{beniaiche2026}; GitHub repository\\
+Ten-seed multiplicity & PINN & 10 & Table~\ref{tab:s2_ten_seeds}\\
+Extended 50-seed multiplicity & PINN & 50 & Main Sec.~7.3; Table~\ref{tab:s20_fifty_seeds}\\
+Fine \(\lambda_{\mathrm{var}}\) sweep & PINN & 49 & Main Sec.~7.3; Table~\ref{tab:s21_lambda_sweep}\\
+Network capacity & PINN & 3 & Table~\ref{tab:s6_capacity}\\
+Control truncation & PINN & 6 & Table~\ref{tab:s6_truncation}\\
+Cavity aspect ratio & PINN & 3 & Table~\ref{tab:s7_aspect_ratio}\\
+Fourier vs.\ modified Chebyshev & PINN & 6 & Ref.~\cite{beniaiche2026}\\
+Stationary iso-energetic & LBM-MRT & 12 & Main Sec.~5.1; Table~\ref{tab:s5_isoenergetic}\\
+Corner-taper control & LBM-MRT & 3 & Table~\ref{tab:s5_corner}\\
+Stationary harmonic hierarchy (\(k=3\)--\(6\)) & LBM-MRT & 4 & Main Sec.~5.3, Fig.~9; Table~\ref{tab:s23_harmonic_hierarchy}, Fig.~\ref{fig:s3_harmonic_hierarchy}\\
+Branch captures (temporal protocol) & LBM-MRT & 3 & Main Secs.~6.2--6.5; Main Table~4; Tables~\ref{tab:s5_temporal} and~\ref{tab:branch_isoenergetic}\\
+Branch captures at \(N=512\) & LBM-MRT & 3 & Sec.~S4.5; Table~\ref{tab:res_sensitivity}\\
+Multi-\(Re\) D2 branch captures (\(Re=100,1000\)) & LBM-MRT & 6 & Main Sec.~6.6, Table~5, Figs.~10--13; Table~\ref{tab:s25_multi_re_d2}\\
+Exact-in-time command control (\(B_2\), \(N=256\)) & LBM-MRT & 1 & Sec.~S4.5\\
+Single-frequency lid sweep & LBM-MRT & 6 & Sec.~S4.2\\
+Stokes frequency law (\(n=1,2,4\)) & LBM-MRT & 3 & Main Sec.~6.3, Fig.~16; Table~\ref{tab:s28_stokes_freq}\\
+Branch iso-energetic transfers & LBM-MRT & 4 & Table~\ref{tab:branch_isoenergetic}\\
+Legacy multi-\(Re\) mean-field check & LBM-MRT & 60 & Main Sec.~7.3; Table~\ref{tab:s24_multi_re_lbm}\\
+Classification sensitivity & reanalysis & 0 & Table~\ref{tab:s3_threshold}\\
+Multi-\(Re\) broad-campaign breakdown & reanalysis & 0 & Main Table~6, Fig.~9; Table~\ref{tab:s22_multi_re}\\
+Dissipation-ratio GCI & derived & 0 & Table~\ref{tab:s5_ratio_gci}\\
+Second-Stokes scaling & derived & 0 & Table~\ref{tab:stokes_scaling}\\
+Lid spatial decomposition & derived & 0 & Table~\ref{tab:lid_structure}\\
+Integral spatial decomposition & derived & 0 & Main Sec.~5.3, Fig.~14, Table~7; Table~\ref{tab:s26_spatial_decomp}\\
+Steady-streaming forcing & derived & 0 & Table~\ref{tab:streaming_forcing}\\
+Closed mean-vorticity budget & derived & 0 & Main Sec.~6.4, Fig.~15; Table~\ref{tab:s27_vorticity_budget}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The five zero-run rows are re-analyses of runs already listed: the classification
+sensitivity relabels the 185 broad-campaign outcomes, the ratio GCI is formed
+from the dissipation values of the iso-energetic campaign, the second-Stokes
+scaling decomposes the lid series stored with the branch captures, the lid spatial
+decomposition reads the same series in the spatial sine basis, and the
+steady-streaming forcing uses only the eight phase bins of the three captures. The stationary
+iso-energetic row counts four controls on three grids; the corner-taper row adds a
+fifth profile on the same three grids. The cycle-mean table of Sec.~S4.5
+(Table~\ref{tab:s5_temporal}) and the branch rows of Table~\ref{tab:branch_isoenergetic}
+are both read from the three branch captures, so they add no runs of their own; the
+stationary rows of the latter are taken from the iso-energetic campaign at
+\(N=256\). The three \(N=512\) captures re-run the same three controls on the
+finer lattice under an unchanged temporal protocol, and the exact-in-time control
+re-runs \(B_2\) at \(N=256\) with only the sampling of the imposed command
+changed; neither adds a realization, and neither replaces a headline number.
+
+\subsection{Data Availability}
+
+The three exported lid waveforms used by the temporal campaign are archived in this
+repository as \texttt{data/lid\_series/}, with a manifest giving their SHA-256
+checksums, array shapes, the scaling applied before transfer and the realised
+cycle-mean actuation energy (Sec.~S4.6). The three captures themselves---the
+step-by-step dissipation, kinetic-energy and lid-power series, the imposed and
+recovered lid records, the eight phase-resolved fields and the time-mean and
+r.m.s.\ fields---are the archives
+\texttt{results/09\_d2\_capture/capture\_*\_D2\_N256.npz};
+their run logs (\texttt{results/09\_d2\_capture/}\hspace{0pt}%
+\texttt{capture\_d2\_\*.log}), the smoke test
+\texttt{results/07\_d2\_smoke/} and the single-frequency verification
+\texttt{results/08\_stokes\_analytic/} are committed. The seven field archives are
+not: three at \(N=256\) (28.78, 28.60 and 28.72~MB), three at \(N=512\) (111.48,
+111.02 and 111.30~MB) and the exact-in-time control (28.24~MB), \(448.15\)~MB in
+total, the \(419.90\)~MB of the six branch captures among them. The three
+\(N=512\) files exceed the 100~MB per-file limit of a git tree, and committing the
+set would add that volume to the repository. The numerical results are reproducible
+from the committed scripts and derived records together with the companion capture
+bundle, which is supplied alongside the submission and available from the
+corresponding author on reasonable request; the seven archives above ship as the
+single bundle \texttt{PoF\_d2\_captures\_v1.tar}. The committed index
+\texttt{results/09\_d2\_capture/MANIFEST.md} lists each archive by filename, byte size
+and SHA-256 checksum, so that a copy can be verified before the scripts of
+Secs.~S4.5--S4.8 are re-run on it. The three steady \(N=512\) velocity fields that
+\texttt{scripts/}\hspace{0pt}\texttt{make\_fig\_mechanism.py} renders into Main Fig.~4
+---\texttt{fields\_UNem\_0p5\_Re500\_N512.npz},
+\texttt{fields\_S1em\_0p707107\_Re500\_N512.npz} and
+\texttt{fields\_B1em\_0p707107\_Re500\_N512.npz}, \(16.0\), \(16.0\) and
+\(13.0\)~MB---are held outside the git tree on the same terms and ship as the bundle
+\texttt{PoF\_fig4\_fields\_v1.tar}; the committed index
+\texttt{results/10\_fig4\_stationary\_fields/}\hspace{0pt}\texttt{FIELDS\_MANIFEST.md}
+lists them by filename, byte size and SHA-256 checksum and recomputes from them the
+peak and interior-mean strain-rate magnitudes of Main Sec.~5.3. Every derived quantity quoted in the main text and in this supplement is
+written to
+\texttt{results/d2\_derived/} (\texttt{d2\_summary.json},
+\texttt{d2\_extra.json}, \texttt{lid\_modal\_fractions.json},
+\texttt{topology\_numbers}\hspace{0pt}\texttt{.txt},
+\texttt{spacing\_convention}\hspace{0pt}\texttt{\_check.json}),
+\texttt{results/}\hspace{0pt}\texttt{streaming\_forcing\hspace{0pt}\_d2.json} and
+\texttt{results/}\hspace{0pt}\texttt{stokes\_scaling\hspace{0pt}\_estimate\hspace{0pt}\_d2.json} by the scripts named in
+Secs.~S4.5--S4.8, and those records, which are what the tables and figures are
+generated from, are committed. The \(N=512\) replication adds four kinds of artifact
+to the same locations: the three captures
+\texttt{capture\_*\_D2\_N512.npz}, the resampled command of Sec.~S4.5 with its
+build report in \texttt{data/lid\_series\_n512/} (committed), the exact-in-time control
+\texttt{capture\_B2\_D2\_N256\hspace{0pt}\_exact.npz}, and the two sensitivity records
+\texttt{resolution\_sensitivity\hspace{0pt}\_hold.json} and
+\texttt{staircase\_control\_B2\hspace{0pt}\_N256.json} of \texttt{results/d2\_derived/}
+(committed).
+Those are written by \texttt{build\_lid\_series\hspace{0pt}\_n512.py},
+\texttt{run\_branch\_capture\_d2.py}, \texttt{lid\_modal\_fractions.py},
+\texttt{compare\_n256\_n512\hspace{0pt}\_d2.py},
+\texttt{compare\_forcing\hspace{0pt}\_staircase.py},
+\texttt{spacing\_convention\hspace{0pt}\_check.py} and
+\texttt{export\_resolution\hspace{0pt}\_sensitivity\hspace{0pt}\_table.py}, all in \texttt{scripts/}; the
+third of them runs the acceptance gate quoted in Sec.~S4.5 and the last writes
+Table~\ref{tab:res_sensitivity}. The inventory itself is machine-checked:
+\texttt{scripts/}\hspace{0pt}\texttt{certify\_package.py} lists every figure and every
+table source that the two documents read, names the script that writes each of them
+and records the page count and checksum of the four compiled PDFs, in
+\texttt{docs/}\hspace{0pt}\texttt{PACKAGE\_CERTIFICATION.md}.
+The stationary and grid-convergence records are in
+\texttt{results/p1\_gci\_iso/}, the single-frequency lid test of Sec.~S4.2 in
+\texttt{results/08\_stokes\_analytic/}, and the appendix tables regenerated from
+these artifacts in \texttt{supplementary/data\_appendix/}.
+The cell-aggregated record of all 185 identification runs---realization counts, branch frequencies,
+modal statistics and energy calibration per cell---is available in the same GitHub
+repository (\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study});
+the seed-level records retained for the multiplicity and ablation studies are reported in
+Tables~\ref{tab:s2_ten_seeds} and~\ref{tab:s3_ablation}. Further details are
+available from the authors upon reasonable request.
+
+%=============================================================
+\section*{References cited in this supplement}
+%=============================================================
+
+Only the works cited above are listed; the full bibliography of the companion
+manuscript is not repeated here.
+
+\begin{thebibliography}{99}
+
+\bibitem{beniaiche2026}
+A.~Beniaiche,
+``Physics-informed identification and independent numerical verification of
+conditional modal collapse in active control of lid-driven cavity flow,''
+Phys.\ Fluids \textbf{38}, 103612 (2026).
+\href{https://doi.org/10.1063/5.0351347}{doi:10.1063/5.0351347}
+
+\bibitem{ghia1982high}
+U.~Ghia, K.~N.~Ghia, and C.~T.~Shin,
+``High-Re solutions for incompressible flow using the Navier--Stokes equations and
+a multigrid method,'' J.\ Comput.\ Phys.\ \textbf{48}, 387--411 (1982).
+
+\bibitem{zou1997pressure}
+Q.~Zou and X.~He,
+``On pressure and velocity boundary conditions for the lattice Boltzmann BGK
+model,'' Phys.\ Fluids \textbf{9}, 1591--1598 (1997).
+
+\bibitem{ladd1994}
+A.~J.~C.~Ladd,
+``Numerical simulations of particulate suspensions via a discretized Boltzmann
+equation. Part 1. Theoretical foundation and numerical implementation,''
+J.\ Fluid Mech.\ \textbf{271}, 285--309 (1994).
+
+\bibitem{bouzidi2001}
+M.~Bouzidi, M.~Firdaouss, and P.~Lallemand,
+``Momentum transfer of a Boltzmann-lattice fluid with boundaries,''
+Phys.\ Fluids \textbf{13}, 3452--3459 (2001).
+
+\bibitem{ginzburg2003multireflection}
+I.~Ginzburg and D.~d'Humi\`eres,
+``Multireflection boundary conditions for lattice Boltzmann models,''
+Phys.\ Rev.\ E \textbf{68}, 066614 (2003).
+
+\bibitem{krueger2017book}
+T.~Kr\"uger, H.~Kusumaatmaja, A.~Kuzmin, O.~Shardt, G.~Silva, and E.~M.~Viggen,
+\emph{The Lattice Boltzmann Method: Principles and Practice}, Graduate Texts in
+Physics (Springer International Publishing, Cham, 2017).
+
+\bibitem{lallemand2000theory}
+P.~Lallemand and L.-S.~Luo,
+``Theory of the lattice Boltzmann method: Dispersion, dissipation, isotropy,
+Galilean invariance, and stability,'' Phys.\ Rev.\ E \textbf{61}, 6546--6562
+(2000).
+
+\bibitem{mendu2013oscillating}
+S.~S.~Mendu and P.~K.~Das,
+``Fluid flow in a cavity driven by an oscillating lid---A simulation by lattice
+Boltzmann method,'' Eur.\ J.\ Mech.\ B/Fluids \textbf{39}, 59--70 (2013).
+
+\bibitem{riley2001streaming}
+N.~Riley,
+``Steady streaming,'' Annu.\ Rev.\ Fluid\ Mech.\ \textbf{33}, 43--65 (2001).
+
+\end{thebibliography}
+
+\end{document}

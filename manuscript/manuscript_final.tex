@@ -943,30 +943,27 @@ sides, $22.4\%$ core), whereas $k=2$ ($D=1.190\times10^{-2}$) places $63.1\%$
 in the lid layer and $23.4\%$ in the core ($8.5\%$ corners). Applying the same
 decomposition to the time-dependent branches at $N=256$ (where the first and
 second $16$-period halves of the sampling window reproduce $\overline{D}$ to
-within $0.0014\%$) reveals how $B_1$, $B_2$ and $B_3$ achieve comparable
-cycle-mean totals through opposite spatial and temporal partitions: $B_1$
-($\overline{D}=1.192\times10^{-2}$) dissipates $27.2\%$ in the interior core and
-$65.3\%$ in the lid layer, whereas $B_2$ ($\overline{D}=1.366\times10^{-2}$ on
-the eight-bin quadrature) concentrates $91.9\%$ of its total cost in the lid
-layer (and $94.2\%$ of its fluctuating dissipation $D_{\mathrm{fluct}}$ there,
-with only $5.6\%$ in the core), and $B_3$ ($\overline{D}=1.132\times10^{-2}$)
-sits between them ($76.2\%$ lid, $10.3\%$ core, with $95.3\%$ of
-$D_{\mathrm{fluct}}$ in the lid layer). Varying the lid-layer thickness
+within $0.0014\%$) and on the matched $N=512$ lattice (Table~\ref{tab:spatial_decomp})
+reveals how $B_1$, $B_2$ and $B_3$ achieve comparable
+cycle-mean totals through opposite spatial and temporal partitions: at $N=512$, $B_1$
+($D_{\mathrm{tot}}=1.256\times10^{-2}$ on the eight-bin quadrature) dissipates $26.3\%$ in the interior core and
+$66.2\%$ in the lid layer, whereas $B_2$ ($D_{\mathrm{tot}}=1.466\times10^{-2}$) concentrates $92.2\%$ of its total cost in the lid
+layer (and $94.4\%$ of its fluctuating dissipation $D_{\mathrm{fluct}}$ there,
+with only $5.3\%$ in the core), and $B_3$ ($D_{\mathrm{tot}}=1.211\times10^{-2}$)
+sits between them ($77.0\%$ lid, $9.7\%$ core, with $95.6\%$ of
+$D_{\mathrm{fluct}}$ in the lid layer). These shares agree within $0.9$ percentage points with $N=256$ ($65.3\%$, $91.9\%$ and $76.2\%$ in the lid layer). Varying the lid-layer thickness
 $\delta_w\in\{0.03,0.05,0.08\}$ (with $\delta_c\in\{0.08,0.10,0.12\}$;
 Supplementary Table~S26) confirms that this separation is not a boundary
 artefact: $B_2$ retains $81.9\%$--$94.8\%$ of its total dissipation ($83.8\%$--$96.9\%$
 of $D_{\mathrm{fluct}}$) in the lid strip, whereas $B_1$ retains $22.8\%$--$37.1\%$
-in the core. Note that the stationary fields are evaluated at $N=512$ and the
-branch fields at $N=256$, so direct comparisons between those two sets carry
-the resolution margin quantified in Sec.~\ref{sec:gci}.
+in the core.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig14_spatial_decomposition.pdf}
 \caption{Integral spatial decomposition of viscous dissipation across five
 disjoint regions (top corners, lid layer, side walls, bottom wall, interior core)
-at $Re=500$. (a) Regional percentage shares for the stationary controls ($N=512$)
-and the three branches ($N=256$). (b) Separation into mean-field dissipation
+at $Re=500$, all evaluated on the matched $N=512$ lattice. (a) Regional percentage shares for the stationary controls and the three branches. (b) Separation into mean-field dissipation
 $D_i(\overline{\mathbf{u}})$ and fluctuating dissipation $D_{i,\mathrm{fluct}}$
 for $B_1$, $B_2$ and $B_3$: over $94\%$ of the fluctuating cost of $B_2$ and
 $B_3$ is confined to the lid Stokes layer.}
@@ -976,8 +973,7 @@ $B_3$ is confined to the lid Stokes layer.}
 \begin{table}[t]
 \centering
 \caption{Regional percentage shares and absolute total dissipation $D_{\mathrm{tot}}$
-at $Re=500$ for the stationary controls ($N=512$) and the three branches
-($N=256$, eight-bin fields, split into total and fluctuating parts; thickness
+at $Re=500$ on the matched $N=512$ lattice (eight-bin fields for $B_1,B_2,B_3$, split into total and fluctuating parts; $N=256$ comparison and thickness
 sensitivity in Supplementary Table~S26).}
 \label{tab:spatial_decomp}
 \scriptsize
@@ -989,11 +985,11 @@ Uniform lid ($N=512$) & $1.110\times10^{-2}$ & $54.6\%$ & $22.9\%$ & $9.5\%$ & $
 $k=1$ ($\sin\pi x$, $N=512$) & $7.173\times10^{-3}$ & $7.9\%$ & $52.4\%$ & $17.1\%$ & $0.2\%$ & $22.4\%$\\
 $k=2$ ($\sin 2\pi x$, $N=512$) & $1.190\times10^{-2}$ & $8.5\%$ & $63.1\%$ & $4.5\%$ & $0.6\%$ & $23.4\%$\\
 \midrule
-$B_1$ total ($N=256$) & $1.192\times10^{-2}$ & $2.3\%$ & $65.3\%$ & $4.4\%$ & $0.8\%$ & $27.2\%$\\
-$B_2$ total ($N=256$) & $1.366\times10^{-2}$ & $1.9\%$ & $91.9\%$ & $0.7\%$ & $0.0\%$ & $5.6\%$\\
-$B_2$ fluctuating ($D_{\mathrm{fluct}}$) & $1.265\times10^{-2}$ & $1.3\%$ & $94.2\%$ & $0.2\%$ & $0.0\%$ & $4.3\%$\\
-$B_3$ total ($N=256$) & $1.132\times10^{-2}$ & $6.9\%$ & $76.2\%$ & $6.5\%$ & $0.0\%$ & $10.3\%$\\
-$B_3$ fluctuating ($D_{\mathrm{fluct}}$) & $5.907\times10^{-3}$ & $1.5\%$ & $95.3\%$ & $0.3\%$ & $0.0\%$ & $2.9\%$\\
+$B_1$ total ($N=512$) & $1.256\times10^{-2}$ & $2.4\%$ & $66.2\%$ & $4.4\%$ & $0.8\%$ & $26.3\%$\\
+$B_2$ total ($N=512$) & $1.466\times10^{-2}$ & $1.9\%$ & $92.2\%$ & $0.7\%$ & $0.0\%$ & $5.3\%$\\
+$B_2$ fluctuating ($D_{\mathrm{fluct}}$) & $1.354\times10^{-2}$ & $1.3\%$ & $94.4\%$ & $0.2\%$ & $0.0\%$ & $4.0\%$\\
+$B_3$ total ($N=512$) & $1.211\times10^{-2}$ & $6.8\%$ & $77.0\%$ & $6.5\%$ & $0.0\%$ & $9.7\%$\\
+$B_3$ fluctuating ($D_{\mathrm{fluct}}$) & $6.454\times10^{-3}$ & $1.5\%$ & $95.6\%$ & $0.3\%$ & $0.0\%$ & $2.6\%$\\
 \bottomrule
 \end{tabular}
 \end{table} The corner peak of $169$ at $N=512$ is a grid-dependent
@@ -1244,19 +1240,24 @@ mean-field dissipation drops from $1.25\times10^{-3}$ to $4.17\times10^{-4}$.
 At $n=1$ ($\delta_1=6.9$ cells), $D_{\mathrm{fluct}}/D_{\mathrm{St}}=0.996$
 (agreement to $0.4\%$); as $\delta_n$ thins to $4.8$ cells ($n=2$) and $3.4$
 cells ($n=4$) on the fixed $N=192$ lattice, $D_{\mathrm{fluct}}/D_{\mathrm{St}}$
-shifts to $0.883$ and $0.775$, confirming both the $\sqrt{\omega_n}$ scaling
-and the quantitative Stokes-layer cell-count requirement.
+shifts to $0.883$ and $0.775$. Refining the lattice to keep $\delta_n/\Delta x\ge 9$
+($N=384$ at $n=2$, $\delta_2=9.7$ cells; $N=512$ at $n=4$, $\delta_4=9.1$ cells)
+restores $D_{\mathrm{fluct}}/D_{\mathrm{St}}=1.009$ and $0.976$ (Supplementary
+Table~S28), confirming both the parameter-free $\sqrt{\omega_n}$ Stokes scaling
+within $2.4\%$ across a fourfold frequency range and the quantitative
+Stokes-layer cell-count requirement.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig16_stokes_frequency_law.pdf}
-\caption{Direct verification of the second-Stokes frequency scaling at $Re=500$,
-$E^\ast=0.25$ and $N=192$ for single-harmonic excitations
+\caption{Direct verification of the second-Stokes frequency scaling at $Re=500$ and
+$E^\ast=0.25$ for single-harmonic excitations
 $\sin(2\pi x)\cos(n\pi t)$ ($n=1,2,4$). (a) Measured $D_{\mathrm{fluct}}$ and
-$D(\overline{\mathbf{u}})$ versus $\sqrt{\omega_n}$ against the parameter-free
-Stokes prediction $E^\ast\sqrt{\nu\omega_n/2}$. (b) Ratio
-$D_{\mathrm{fluct}}/D_{\mathrm{St}}$ as a function of Stokes-layer thickness
-$\delta_n$ in grid cells.}
+$D(\overline{\mathbf{u}})$ versus $\sqrt{\omega_n}$ on the fixed $N=192$ grid
+and on Stokes-resolved grids ($N=192,384,512$ with $\delta_n/\Delta x\ge 6.9$)
+against the parameter-free Stokes prediction $E^\ast\sqrt{\nu\omega_n/2}$.
+(b) Ratio $D_{\mathrm{fluct}}/D_{\mathrm{St}}$ versus Stokes-layer cell count
+$\delta_n/\Delta x$, collapsing onto unity once $\delta_n/\Delta x\ge 6.9$.}
 \label{fig:stokes_freq}
 \end{figure}
 
@@ -1363,10 +1364,23 @@ at cosine similarity $+0.988$ ($+0.986$ in $y\ge0.8$) and directly compensates
 $85.5\%$ ($86.0\%$ in $y\ge0.8$) of the viscous diffusion term
 ($\langle\mathcal{S}_\omega,-\nu\nabla^2\overline{\omega}\rangle/\|\nu\nabla^2\overline{\omega}\|_2^2=+0.855$),
 with local residuals confined to the near-wall margin. For $B_3$, mean advection
-aligns at $+0.948$ while $\mathcal{S}_\omega$ provides a secondary signed
-forcing ($\cos=-0.084$). This closes the signed vorticity budget and
-demonstrates quantitatively that the $B_2$ mean circulation is sustained by
-Reynolds-stress steady streaming.
+aligns at $+0.948$ while $\mathcal{S}_\omega$, despite carrying $29.6\%$ of the
+viscous norm, has a near-orthogonal global projection ($\cos=-0.084$,
+compensation $-0.025$): it acts as a secondary localized correction rather than
+sustaining the mean circulation, demonstrating that field orientation relative
+to $-\nu\nabla^2\overline{\omega}$, rather than source amplitude alone,
+governs the budget role. Independent fourth-order finite-difference evaluation
+over the same physical interior ($0.02\le x,y\le 0.98$) and across $N=256\to512$
+(Supplementary Table~S27) lowers the additive-denominator residual
+$\epsilon_\omega=\|r_\omega\|_2/(\|\nu\nabla^2\overline{\omega}\|_2+\|(\overline{\mathbf{u}}\cdot\nabla)\overline{\omega}\|_2+\|\mathcal{S}_\omega\|_2)$
+to $0.13\%$ ($B_1$), $2.42\%$ ($B_2$) and $0.72\%$ ($B_3$) at $N=512$, while
+preserving $B_2$'s signed compensation at $+87.6\%$ ($N=256$) and $+87.5\%$
+($N=512$, $\cos=+0.987$). Decomposing $\mathcal{S}_\omega$ into normal-stress
+anisotropy $\partial_x\partial_y(\langle u'^2\rangle-\langle v'^2\rangle)$ and
+shear-stress $(\partial_y^2-\partial_x^2)\langle u'v'\rangle$ contributions
+shows that normal-stress anisotropy accounts for $+99.5\%$ of the viscous
+compensation in $B_2$ (vs.\ $-11.9\%$ from shear stress) and that $98.0\%$ of
+$\|\mathcal{S}_\omega\|_2$ originates from the fundamental $m=1$ harmonic.
 
 \begin{figure}[t]
 \centering
@@ -1903,16 +1917,20 @@ nearly identical cycle-mean costs through opposite partitions.} For the
 lid-oscillatory branch ($B_2$), $\overline{D}$ and $D(\overline{\mathbf{u}})$
 differ by a factor of $14.2$ at $Re=500$ ($31.2$ at $Re=100$ and $13.2$ at
 $Re=1000$), with fluctuations carrying $92.9\%$ of its cycle-mean cost
-($94.2\%$ confined to the lid Stokes layer) against $53.7\%$ for $B_3$ and
-$1.8\%$ for $B_1$ (which dissipates $27.2\%$ in the interior core). The three
+($94.4\%$ confined to the lid Stokes layer at $N=512$) against $53.7\%$ for $B_3$ and
+$1.8\%$ for $B_1$ (which dissipates $26.3\%$ in the interior core at $N=512$). The three
 branches nevertheless dissipate within $21\%$ and $23\%$ of one another at
 $Re=500$ ($1.44$, $1.19$ and $1.17\times10^{-2}$), and within $5.5\%$ at
 $Re=100$. The second-Stokes estimate of Sec.~\ref{sec:scaling} reproduces the
 fluctuating dissipation of $B_2$ and $B_3$ within $5\%$ and $2\%$ and is
-confirmed directly by single-harmonic excitations at $n=1,2,4$
-(Fig.~\ref{fig:stokes_freq}), while the closed mean-vorticity budget
-(Fig.~\ref{fig:vorticity_budget}, $R_\omega=7.0\%$ for $B_2$) demonstrates
-that the $B_2$ mean circulation is sustained by Reynolds-stress steady streaming.
+confirmed directly by single-harmonic excitations at $n=1,2,4$ on Stokes-resolved
+lattices ($D_{\mathrm{fluct}}/D_{\mathrm{St}}=0.996$, $1.009$ and $0.976$,
+Fig.~\ref{fig:stokes_freq}), while the mean-vorticity budget
+(Fig.~\ref{fig:vorticity_budget}, fourth-order additive residual $\epsilon_\omega=2.42\%$
+and $+87.5\%$ signed compensation for $B_2$ at $N=512$) demonstrates that the
+$B_2$ mean circulation is sustained by Reynolds-stress steady streaming, whereas
+$B_3$ illustrates that source amplitude alone does not dictate compensation
+($\mathrm{comp}=-0.043$ at $N=512$).
 \item \emph{At fixed control effort the dissipation is set by the structure of the
 actuation, not by the ease with which an optimizer finds it.} The quasi-steady
 two-lobe structure is one of the most frequently recovered ones and is a net penalty at
