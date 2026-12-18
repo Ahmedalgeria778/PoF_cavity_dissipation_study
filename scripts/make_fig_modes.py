@@ -222,10 +222,11 @@ def make_fig02():
     cb.set_label(r"$U_{\mathrm{lid}}(x,t)/U_0$ (common scale)", fontsize=8)
 
     ax = fig.add_subplot(gs[1, 0])
-    for b, c in zip(["B1", "B2", "B3"],
-                    ["tab:green", "tab:purple", "tab:orange"]):
+    for b, c, lstyle in zip(["B1", "B2", "B3"],
+                            ["tab:green", "tab:purple", "tab:orange"],
+                            ["-", "--", "-."]):
         E = data[b]["E"] / E_STAR
-        ax.plot(np.arange(E.size) / E.size, E, color=c, lw=1.2,
+        ax.plot(np.arange(E.size) / E.size, E, color=c, ls=lstyle, lw=1.3,
                 label=rf"${b}$")
     ax.axhline(1.0, color="0.5", lw=0.7, ls=":")
     ax.set_xlim(0, 1)
@@ -239,12 +240,13 @@ def make_fig02():
 
     ax = fig.add_subplot(gs[1, 1:3])
     xx = np.linspace(0, 1, 256)
-    for b, c in zip(["B1", "B2", "B3"],
-                    ["tab:green", "tab:purple", "tab:orange"]):
+    for b, c, lstyle in zip(["B1", "B2", "B3"],
+                            ["tab:green", "tab:purple", "tab:orange"],
+                            ["-", "--", "-."]):
         U = data[b]["U"]
         Um = U.mean(axis=0)
         Us = U.std(axis=0)
-        ax.plot(xx, Um, color=c, lw=1.4,
+        ax.plot(xx, Um, color=c, ls=lstyle, lw=1.5,
                 label=rf"$\langle U_{{\rm lid}}\rangle$, ${b}$")
         ax.fill_between(xx, Um - Us, Um + Us, color=c, alpha=0.18, lw=0)
     ax.axhline(0, color="0.6", lw=0.6)

@@ -85,11 +85,12 @@ def main():
         cb.ax.tick_params(labelsize=6.5, length=2)
 
     # ---- (d) u along x = 1/4 with the r.m.s. band ----------------------
+    LS = {"B1": "-", "B2": "--", "B3": "-."}
     ax = axs[1, 0]
     for c in CASES:
         d = data[c]
         i = int(np.argmin(np.abs(d["x"] - 0.25)))
-        ax.plot(d["ux"][:, i], d["y"], lw=1.5, label=r"$B_%s$" % c[1])
+        ax.plot(d["ux"][:, i], d["y"], ls=LS[c], lw=1.6, label=r"$B_%s$" % c[1])
         ax.fill_betweenx(d["y"], d["ux"][:, i] - d["ux_rms"][:, i],
                          d["ux"][:, i] + d["ux_rms"][:, i], alpha=0.25, lw=0)
     ax.axvline(0.0, color="0.7", lw=0.6)
@@ -105,7 +106,7 @@ def main():
     for c in CASES:
         d = data[c]
         j = int(np.argmin(np.abs(d["y"] - 0.5)))
-        ax.plot(d["x"], d["uy"][j, :], lw=1.5, label=r"$B_%s$" % c[1])
+        ax.plot(d["x"], d["uy"][j, :], ls=LS[c], lw=1.6, label=r"$B_%s$" % c[1])
     ax.axhline(0.0, color="0.7", lw=0.6)
     ax.set_xlabel(r"$x$", fontsize=8)
     ax.set_ylabel(r"$\bar{v}$ at $y=1/2$", fontsize=8)

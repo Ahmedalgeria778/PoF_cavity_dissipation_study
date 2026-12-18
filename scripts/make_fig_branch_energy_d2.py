@@ -64,14 +64,15 @@ def main():
                         hspace=0.34, wspace=0.24)
 
     # ---- (a) actuation norm over one period ----------------------------
+    LS = {"B1": "-", "B2": "--", "B3": "-."}
     ax = axs[0, 0]
     handles = []
     for c in CASES:
         d = data[c]
-        ax.plot(d["tau"], d["e_period"] / E_TARGET, color=COLOURS[c], lw=1.5,
+        ax.plot(d["tau"], d["e_period"] / E_TARGET, color=COLOURS[c], ls=LS[c], lw=1.6,
                 zorder=3)
         handles.append(plt.Line2D(
-            [], [], color=COLOURS[c], lw=2,
+            [], [], color=COLOURS[c], ls=LS[c], lw=2,
             label=r"$%s$  $\overline{E}_{\mathrm{act}}/E^\ast=%.4f$"
                   % (c.replace("B", r"B_"),
                      d["m"]["E_r_realized"] / E_TARGET)))
@@ -88,7 +89,7 @@ def main():
     ax = axs[0, 1]
     for c in CASES:
         d = data[c]
-        ax.plot(d["t_over"], d["k"], color=COLOURS[c], lw=0.9, alpha=0.85,
+        ax.plot(d["t_over"], d["k"], color=COLOURS[c], ls=LS[c], lw=1.0, alpha=0.88,
                 zorder=3)
         ax.axhline(d["m"]["K_cycle_mean"], color=COLOURS[c], lw=1.3, ls="--",
                    alpha=0.8, zorder=2)
@@ -109,9 +110,9 @@ def main():
             d = data[c]
             m = d["m"]
             mean = m["eps_cycle_mean"] if key == "d" else m["P_cycle_mean"]
-            ax.plot(d["t_over"], d[key], color=COLOURS[c], lw=0.9, alpha=0.85,
+            ax.plot(d["t_over"], d[key], color=COLOURS[c], ls=LS[c], lw=1.0, alpha=0.88,
                     zorder=3)
-            ax.axhline(mean, color=COLOURS[c], lw=2.6, zorder=4)
+            ax.axhline(mean, color=COLOURS[c], ls=LS[c], lw=2.2, zorder=4)
             if key == "d":
                 blocks = np.array_split(d["cyc"], 4)
                 unc = np.std([b.mean() for b in blocks], ddof=1) / 2.0 * 3.182
