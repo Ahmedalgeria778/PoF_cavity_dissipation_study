@@ -2570,7 +2570,18 @@ their run logs (\texttt{results/09\_d2\_capture/}\hspace{0pt}%
 \texttt{capture\_d2\_\*.log}), the smoke test
 \texttt{results/07\_d2\_smoke/} and the single-frequency verification
 \texttt{results/08\_stokes\_analytic/} are committed. The seven field archives are
-not: three at \(N=256\) (28.78, 28.60 and 28.72~MB)
+not: three at \(N=256\) (28.78, 28.60 and 28.72~MB), three at \(N=512\) (111.48,
+111.02 and 111.30~MB) and the exact-in-time control (28.24~MB), \(448.15\)~MB in
+total, the \(419.90\)~MB of the six branch captures among them. The three
+\(N=512\) files exceed the 100~MB per-file limit of a git tree, and committing the
+set would add that volume to the repository. The numerical results are reproducible
+from the committed scripts and derived records together with the companion capture
+bundle, which is supplied alongside the submission and available from the
+corresponding author on reasonable request; the seven archives above ship as the
+single bundle \texttt{PoF\_d2\_captures\_v1.tar}. The committed index
+\texttt{results/09\_d2\_capture/MANIFEST.md} lists each archive by filename, byte size
+and SHA-256 checksum, so that a copy can be verified before the scripts of
+Secs.~S4.5--S4.8 are re-run on it.
 
 In addition, all metadata, SHA-256 manifests, normalized Fourier coefficient
 matrices, scalar summaries and reproduction scripts for the three newer
@@ -2594,18 +2605,9 @@ stationary harmonic hierarchy and three-grid GCI campaign
 \texttt{scripts/extract\_multi\_re\_n256.py}). Heavy binary field snapshots
 (\texttt{*.npz}) are archived locally and available from the corresponding
 author upon reasonable request, while every figure and table in both documents
-is reproducible from the committed JSON/CSV summaries and scripts., three at \(N=512\) (111.48,
-111.02 and 111.30~MB) and the exact-in-time control (28.24~MB), \(448.15\)~MB in
-total, the \(419.90\)~MB of the six branch captures among them. The three
-\(N=512\) files exceed the 100~MB per-file limit of a git tree, and committing the
-set would add that volume to the repository. The numerical results are reproducible
-from the committed scripts and derived records together with the companion capture
-bundle, which is supplied alongside the submission and available from the
-corresponding author on reasonable request; the seven archives above ship as the
-single bundle \texttt{PoF\_d2\_captures\_v1.tar}. The committed index
-\texttt{results/09\_d2\_capture/MANIFEST.md} lists each archive by filename, byte size
-and SHA-256 checksum, so that a copy can be verified before the scripts of
-Secs.~S4.5--S4.8 are re-run on it. The three steady \(N=512\) velocity fields that
+is reproducible from the committed JSON/CSV summaries and scripts.
+
+The three steady \(N=512\) velocity fields that
 \texttt{scripts/}\hspace{0pt}\texttt{make\_fig\_mechanism.py} renders into Main Fig.~4
 ---\texttt{fields\_UNem\_0p5\_Re500\_N512.npz},
 \texttt{fields\_S1em\_0p707107\_Re500\_N512.npz} and
