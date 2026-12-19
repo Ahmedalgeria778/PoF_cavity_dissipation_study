@@ -1035,14 +1035,16 @@ $p_{\mathrm{obs}}\notin[0.1,4]$, or when the GCI exceeds $100\%$: in those cases
 the smooth-error assumption underlying the estimator is not credible. The
 estimator is applied both to the absolute dissipation and to the dissipation
 ratios, since the ratios are the quantities used in the physical discussion and
-their errors need not cancel. The time-dependent comparison is performed with one
-realization per branch on the $N=256$ lattice and replicated on $N=512$ under the
-same temporal protocol; each branch representative is the
-periodic response to the single exported waveform of Sec.~\ref{sec:branches}, and
-the quoted numbers are properties of those controls rather than of the
-identification classes they represent; that restriction is stated wherever those
-numbers are used. The replication is reported as a \emph{grid-refinement
-sensitivity}: two grids bound the variation of the cycle means, they do not
+their errors need not cancel. The detailed phase-resolved fields, $N=512$ resolution sensitivity, and
+multi-$Re$ transfers are performed with one representative realization per
+branch on the $N=256$ lattice (and replicated on $N=512$ at $Re=500$ under the
+same temporal protocol); each representative is the periodic response to the
+single exported waveform of Sec.~\ref{sec:branches}. To bound intra-branch
+dispersion across distinct PINN initializations at $Re=500$, this baseline is
+complemented in Sec.~\ref{sec:multiseed_robustness} by a pre-specified
+multi-seed ensemble of $19$ independent controls evaluated under the identical
+D2 protocol at $N=256$. The $N=256\to512$ replication is reported as a
+\emph{grid-refinement sensitivity}: two grids bound the variation of the cycle means, they do not
 determine a convergence order, so no extrapolation and no convergence index is
 computed for them. The refined runs raise $\Dbar$ by $5.4\%$, $7.3\%$ and $7.1\%$
 for $B_1$, $B_2$ and $B_3$, preserve the ordering $B_2>B_1>B_3$, and halve the
@@ -2153,10 +2155,11 @@ $1000$ ($256$) & $B_3$ & $7.38\times10^{-3}$ & $3.35\times10^{-3}$ & $2.20$ & $5
 \centering
 \includegraphics[width=\textwidth]{figures/fig10_multi_re_jensen_stokes.pdf}
 \caption{Counterpart of Fig.~\ref{fig:cycle} across Reynolds numbers
-$Re\in\{100,500,1000\}$ at $E^\ast=0.25$. (a) Mean-field dissipation
+$Re\in\{100,500,1000\}$ at $E^\ast=0.25$ on the unified $N=256$ lattice ($32$
+sampled periods). (a) Mean-field dissipation
 $D(\overline{\mathbf{u}})$ (filled) versus cycle-mean dissipation $\overline{D}$
-(open): the Jensen gap of $B_2$ spans a factor of $31.2$ at $Re=100$, $14.2$ at
-$Re=500$ and $13.2$ at $Re=1000$. (b) Fluctuating dissipation
+(open): the Jensen gap of $B_2$ spans a factor of $30.6$ at $Re=100$, $14.2$ at
+$Re=500$ and $12.6$ at $Re=1000$. (b) Fluctuating dissipation
 $\overline{D}-D(\overline{\mathbf{u}})$ against $f_t$ together with the
 parameter-free second-Stokes scaling $f_t E^\ast\sqrt{\nu\omega_1/2}$ at each $Re$.}
 \label{fig:multi_re_jensen}

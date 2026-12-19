@@ -2249,34 +2249,34 @@ Table~9, and Main Figs.~18--19.
 
 \begin{table*}[htbp]
 \centering
-\caption{Complete individual diagnostics for all $19$ pre-specified multi-seed MRT-LBM D2 captures at $Re=500, E^\ast=0.25, N=256$ (Phases 2A and 2B). Each command is archived with its normalized Fourier matrix SHA-256 prefix. ``Status'' indicates strict compliance with all pre-specified tolerances ($|\bar E_{\mathrm{act}}-0.25|\le 10^{-4}$, $|\text{res.}|\le 3.0\%$, half-window drift $\Delta H\le 0.5\%$, and hydrodynamic branch bounds).}
+\caption{Complete individual diagnostics for all $19$ pre-specified multi-seed MRT-LBM D2 captures at $Re=500, E^\ast=0.25, N=256$ (Phases 2A and 2B). Each command is qualified by its source campaign (``Src'': SS = $10$-seed study, CA = $185$-run campaign audit, AM = multi-seed architecture/truncation audit) and archived with its normalized Fourier matrix SHA-256 prefix, disambiguating shared integer seeds across campaigns. ``Status'' indicates strict compliance with all pre-specified tolerances ($|\bar E_{\mathrm{act}}-0.25|\le 10^{-4}$, $|\text{res.}|\le 3.0\%$, half-window drift $\Delta H\le 0.5\%$, and hydrodynamic branch bounds).}
 \label{tab:s29_multiseed_full}
 \tiny
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccccccccccc}
+\begin{tabular}{lllcccccccccccccc}
 \toprule
-Command ID (SHA-256) & PINN$\to$LBM & $f_t$ & $f_2$ & $\overline{D}$ & $D_m$ & $D_f$ & $\Phi_f$ (\%) & $J$ & $R_K$ (\%) & $D_{\mathrm{St}}$ & $R_{\mathrm{St}}$ & Lid $D_f$ (\%) & Core $D_f$ (\%) & Res.\ (\%) & Status \\
+Command ID (SHA-256) & Src & PINN$\to$LBM & $f_t$ & $f_2$ & $\overline{D}$ & $D_m$ & $D_f$ & $\Phi_f$ (\%) & $J$ & $R_K$ (\%) & $D_{\mathrm{St}}$ & $R_{\mathrm{St}}$ & Lid $D_f$ (\%) & Core $D_f$ (\%) & Res.\ (\%) & Status \\
 \midrule
-\texttt{B1\_cmd01\_s1\_255c9f5a} & B1$\to$B1 & 0.013 & 0.911 & $1.197\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.26\times 10^{-4}$ & 1.9 & 1.02 & 0.2 & $1.87\times 10^{-4}$ & 1.205 & 80.4 & 8.5 & -2.89 & PASS \\
-\texttt{B1\_cmd02\_s2\_3e04547b} & B1$\to$BORDERLINE & 0.050 & 0.892 & $1.119\times 10^{-2}$ & $9.78\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 5.7 & $7.21\times 10^{-4}$ & 1.953 & 49.3 & 49.7 & -2.78 & CHECK \\
-\texttt{B1\_cmd03\_s6\_430a46c2} & B1$\to$B1 & 0.010 & 0.863 & $1.130\times 10^{-2}$ & $1.11\times 10^{-2}$ & $2.31\times 10^{-4}$ & 2.0 & 1.02 & 0.4 & $1.47\times 10^{-4}$ & 1.575 & 63.1 & 25.0 & -2.95 & PASS \\
-\texttt{B1\_cmd04\_s7\_05521e6c} & B1$\to$B1 & 0.016 & 0.913 & $1.115\times 10^{-2}$ & $1.07\times 10^{-2}$ & $4.23\times 10^{-4}$ & 3.8 & 1.04 & 1.4 & $2.36\times 10^{-4}$ & 1.789 & 54.3 & 42.5 & -2.67 & PASS \\
-\texttt{B1\_cmd07\_s11\_c00062a7} & B1$\to$B1 & 0.015 & 0.871 & $1.167\times 10^{-2}$ & $1.14\times 10^{-2}$ & $2.68\times 10^{-4}$ & 2.3 & 1.02 & 0.2 & $2.17\times 10^{-4}$ & 1.237 & 86.0 & 6.4 & -3.12 & CHECK \\
-\texttt{B1\_cmd08\_s13\_4231ad85} & B1$\to$BORDERLINE & 0.050 & 0.886 & $1.113\times 10^{-2}$ & $9.73\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 6.1 & $7.09\times 10^{-4}$ & 1.982 & 48.0 & 51.4 & -2.65 & CHECK \\
-\texttt{B1\_cmd09\_s12\_9ba36f8f} & B1$\to$B1 & 0.008 & 0.894 & $1.211\times 10^{-2}$ & $1.20\times 10^{-2}$ & $1.54\times 10^{-4}$ & 1.3 & 1.01 & 0.2 & $1.23\times 10^{-4}$ & 1.255 & 77.1 & 13.4 & -3.08 & CHECK \\
-\texttt{B1\_cmd11\_s42\_8748a810} & B1$\to$B1 & 0.012 & 0.923 & $1.193\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.15\times 10^{-4}$ & 1.8 & 1.02 & 0.2 & $1.76\times 10^{-4}$ & 1.221 & 80.9 & 4.0 & -2.79 & PASS \\
-\texttt{B2\_cmd01\_s3\_d5fc64dd} & B2$\to$B2 & 0.978 & 0.021 & $1.437\times 10^{-2}$ & $1.19\times 10^{-3}$ & $1.32\times 10^{-2}$ & 91.7 & 12.09 & 87.2 & $1.38\times 10^{-2}$ & 0.958 & 93.0 & 5.1 & -0.60 & PASS \\
-\texttt{B2\_cmd03\_s8\_104a5494} & B2$\to$B2 & 0.984 & 0.013 & $1.460\times 10^{-2}$ & $1.33\times 10^{-3}$ & $1.33\times 10^{-2}$ & 90.9 & 10.94 & 82.6 & $1.40\times 10^{-2}$ & 0.949 & 93.9 & 4.7 & -0.61 & PASS \\
-\texttt{B2\_cmd04\_s9\_c9ccfe55} & B2$\to$B2 & 0.996 & 0.001 & $1.442\times 10^{-2}$ & $1.08\times 10^{-3}$ & $1.33\times 10^{-2}$ & 92.5 & 13.36 & 75.9 & $1.40\times 10^{-2}$ & 0.951 & 94.0 & 4.4 & -0.61 & PASS \\
-\texttt{B2\_cmd06\_s4\_a0cad225} & B2$\to$B3 & 0.637 & 0.343 & $1.254\times 10^{-2}$ & $3.70\times 10^{-3}$ & $8.83\times 10^{-3}$ & 70.5 & 3.39 & 23.8 & $9.14\times 10^{-3}$ & 0.966 & 94.2 & 3.4 & -0.47 & CHECK \\
-\texttt{B2\_cmd07\_s5\_73d1d600} & B2$\to$B2 & 0.998 & 0.000 & $1.441\times 10^{-2}$ & $1.02\times 10^{-3}$ & $1.34\times 10^{-2}$ & 92.9 & 14.18 & 74.9 & $1.41\times 10^{-2}$ & 0.949 & 94.2 & 4.3 & -0.60 & PASS \\
-\texttt{B2\_cmd10\_s10\_08f28d43} & B2$\to$B2 & 0.979 & 0.013 & $1.463\times 10^{-2}$ & $1.26\times 10^{-3}$ & $1.34\times 10^{-2}$ & 91.4 & 11.59 & 82.1 & $1.40\times 10^{-2}$ & 0.954 & 93.8 & 4.8 & -0.61 & PASS \\
-\texttt{B2\_cmd11\_s14\_9206535e} & B2$\to$B2 & 0.975 & 0.019 & $1.450\times 10^{-2}$ & $1.40\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.3 & 10.36 & 83.3 & $1.37\times 10^{-2}$ & 0.956 & 93.7 & 4.9 & -0.63 & PASS \\
-\texttt{B2\_cmd12\_s7\_91588aac} & B2$\to$B2 & 0.972 & 0.025 & $1.451\times 10^{-2}$ & $1.37\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.6 & 10.60 & 85.8 & $1.37\times 10^{-2}$ & 0.959 & 93.7 & 5.1 & -0.62 & PASS \\
-\texttt{B3\_cmd02\_s4\_0ecf9545} & B3$\to$B3 & 0.450 & 0.522 & $1.170\times 10^{-2}$ & $5.44\times 10^{-3}$ & $6.27\times 10^{-3}$ & 53.6 & 2.15 & 14.6 & $6.37\times 10^{-3}$ & 0.984 & 93.5 & 3.5 & -0.39 & PASS \\
-\texttt{B3\_cmd03\_s0\_2ff52cc0} & B3$\to$B3 & 0.448 & 0.520 & $1.169\times 10^{-2}$ & $5.41\times 10^{-3}$ & $6.28\times 10^{-3}$ & 53.7 & 2.16 & 12.5 & $6.38\times 10^{-3}$ & 0.983 & 95.3 & 2.9 & -0.44 & PASS \\
-\texttt{B3\_cmd04\_s12\_4541c5bc} & B3$\to$B3 & 0.229 & 0.756 & $1.127\times 10^{-2}$ & $6.77\times 10^{-3}$ & $4.50\times 10^{-3}$ & 39.9 & 1.67 & 23.7 & $3.27\times 10^{-3}$ & 1.377 & 68.2 & 30.6 & -1.32 & PASS \\
+\texttt{B1\_cmd01\_s1\_255c9f5a} & SS & B1$\to$B1 & 0.013 & 0.911 & $1.197\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.26\times 10^{-4}$ & 1.9 & 1.02 & 0.2 & $1.87\times 10^{-4}$ & 1.205 & 80.4 & 8.5 & -2.89 & PASS \\
+\texttt{B1\_cmd02\_s2\_3e04547b} & SS & B1$\to$BORDERLINE & 0.050 & 0.892 & $1.119\times 10^{-2}$ & $9.78\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 5.7 & $7.21\times 10^{-4}$ & 1.953 & 49.3 & 49.7 & -2.78 & CHECK \\
+\texttt{B1\_cmd03\_s6\_430a46c2} & SS & B1$\to$B1 & 0.010 & 0.863 & $1.130\times 10^{-2}$ & $1.11\times 10^{-2}$ & $2.31\times 10^{-4}$ & 2.0 & 1.02 & 0.4 & $1.47\times 10^{-4}$ & 1.575 & 63.1 & 25.0 & -2.95 & PASS \\
+\texttt{B1\_cmd04\_s7\_05521e6c} & SS & B1$\to$B1 & 0.016 & 0.913 & $1.115\times 10^{-2}$ & $1.07\times 10^{-2}$ & $4.23\times 10^{-4}$ & 3.8 & 1.04 & 1.4 & $2.36\times 10^{-4}$ & 1.789 & 54.3 & 42.5 & -2.67 & PASS \\
+\texttt{B1\_cmd07\_s11\_c00062a7} & CA & B1$\to$B1 & 0.015 & 0.871 & $1.167\times 10^{-2}$ & $1.14\times 10^{-2}$ & $2.68\times 10^{-4}$ & 2.3 & 1.02 & 0.2 & $2.17\times 10^{-4}$ & 1.237 & 86.0 & 6.4 & -3.12 & CHECK \\
+\texttt{B1\_cmd08\_s13\_4231ad85} & CA & B1$\to$BORDERLINE & 0.050 & 0.886 & $1.113\times 10^{-2}$ & $9.73\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 6.1 & $7.09\times 10^{-4}$ & 1.982 & 48.0 & 51.4 & -2.65 & CHECK \\
+\texttt{B1\_cmd09\_s12\_9ba36f8f} & AM & B1$\to$B1 & 0.008 & 0.894 & $1.211\times 10^{-2}$ & $1.20\times 10^{-2}$ & $1.54\times 10^{-4}$ & 1.3 & 1.01 & 0.2 & $1.23\times 10^{-4}$ & 1.255 & 77.1 & 13.4 & -3.08 & CHECK \\
+\texttt{B1\_cmd11\_s42\_8748a810} & AM & B1$\to$B1 & 0.012 & 0.923 & $1.193\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.15\times 10^{-4}$ & 1.8 & 1.02 & 0.2 & $1.76\times 10^{-4}$ & 1.221 & 80.9 & 4.0 & -2.79 & PASS \\
+\texttt{B2\_cmd01\_s3\_d5fc64dd} & SS & B2$\to$B2 & 0.978 & 0.021 & $1.437\times 10^{-2}$ & $1.19\times 10^{-3}$ & $1.32\times 10^{-2}$ & 91.7 & 12.09 & 87.2 & $1.38\times 10^{-2}$ & 0.958 & 93.0 & 5.1 & -0.60 & PASS \\
+\texttt{B2\_cmd03\_s8\_104a5494} & SS & B2$\to$B2 & 0.984 & 0.013 & $1.460\times 10^{-2}$ & $1.33\times 10^{-3}$ & $1.33\times 10^{-2}$ & 90.9 & 10.94 & 82.6 & $1.40\times 10^{-2}$ & 0.949 & 93.9 & 4.7 & -0.61 & PASS \\
+\texttt{B2\_cmd04\_s9\_c9ccfe55} & SS & B2$\to$B2 & 0.996 & 0.001 & $1.442\times 10^{-2}$ & $1.08\times 10^{-3}$ & $1.33\times 10^{-2}$ & 92.5 & 13.36 & 75.9 & $1.40\times 10^{-2}$ & 0.951 & 94.0 & 4.4 & -0.61 & PASS \\
+\texttt{B2\_cmd06\_s4\_a0cad225} & CA & B2$\to$B3 & 0.637 & 0.343 & $1.254\times 10^{-2}$ & $3.70\times 10^{-3}$ & $8.83\times 10^{-3}$ & 70.5 & 3.39 & 23.8 & $9.14\times 10^{-3}$ & 0.966 & 94.2 & 3.4 & -0.47 & CHECK \\
+\texttt{B2\_cmd07\_s5\_73d1d600} & CA & B2$\to$B2 & 0.998 & 0.000 & $1.441\times 10^{-2}$ & $1.02\times 10^{-3}$ & $1.34\times 10^{-2}$ & 92.9 & 14.18 & 74.9 & $1.41\times 10^{-2}$ & 0.949 & 94.2 & 4.3 & -0.60 & PASS \\
+\texttt{B2\_cmd10\_s10\_08f28d43} & CA & B2$\to$B2 & 0.979 & 0.013 & $1.463\times 10^{-2}$ & $1.26\times 10^{-3}$ & $1.34\times 10^{-2}$ & 91.4 & 11.59 & 82.1 & $1.40\times 10^{-2}$ & 0.954 & 93.8 & 4.8 & -0.61 & PASS \\
+\texttt{B2\_cmd11\_s14\_9206535e} & CA & B2$\to$B2 & 0.975 & 0.019 & $1.450\times 10^{-2}$ & $1.40\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.3 & 10.36 & 83.3 & $1.37\times 10^{-2}$ & 0.956 & 93.7 & 4.9 & -0.63 & PASS \\
+\texttt{B2\_cmd12\_s7\_91588aac} & AM & B2$\to$B2 & 0.972 & 0.025 & $1.451\times 10^{-2}$ & $1.37\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.6 & 10.60 & 85.8 & $1.37\times 10^{-2}$ & 0.959 & 93.7 & 5.1 & -0.62 & PASS \\
+\texttt{B3\_cmd02\_s4\_0ecf9545} & SS & B3$\to$B3 & 0.450 & 0.522 & $1.170\times 10^{-2}$ & $5.44\times 10^{-3}$ & $6.27\times 10^{-3}$ & 53.6 & 2.15 & 14.6 & $6.37\times 10^{-3}$ & 0.984 & 93.5 & 3.5 & -0.39 & PASS \\
+\texttt{B3\_cmd03\_s0\_2ff52cc0} & CA & B3$\to$B3 & 0.448 & 0.520 & $1.169\times 10^{-2}$ & $5.41\times 10^{-3}$ & $6.28\times 10^{-3}$ & 53.7 & 2.16 & 12.5 & $6.38\times 10^{-3}$ & 0.983 & 95.3 & 2.9 & -0.44 & PASS \\
+\texttt{B3\_cmd04\_s12\_4541c5bc} & CA & B3$\to$B3 & 0.229 & 0.756 & $1.127\times 10^{-2}$ & $6.77\times 10^{-3}$ & $4.50\times 10^{-3}$ & 39.9 & 1.67 & 23.7 & $3.27\times 10^{-3}$ & 1.377 & 68.2 & 30.6 & -1.32 & PASS \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -2338,6 +2338,7 @@ there are from that backend.
 
 \subsection{Computational Cost}
 
+\begin{chgdel}
 Typical wall-clock times for the main computational components are:
 \begin{itemize}
 \item One PINN realization (300 pre-training + 3\,000 joint epochs): approximately
@@ -2361,6 +2362,35 @@ Typical wall-clock times for the main computational components are:
   refined campaign covers the three branch representatives and the resolution
   sensitivity is quoted as a band rather than extrapolated.
 \end{itemize}
+\end{chgdel}
+
+\begin{chgadd}
+Typical wall-clock times for the main computational components are:
+\begin{itemize}
+\item One PINN realization (300 pre-training + 3\,000 joint epochs): approximately
+  45 minutes on a single A100 GPU.
+\item Full 185-realization broad campaign: approximately \(185\times45\approx139\)
+  GPU-hours (parallelized across 4 GPUs: approximately 35 hours wall time).
+\item \(\lambda_{\mathrm{var}}\) campaign (90 realizations): approximately 68 GPU-hours.
+\item One stationary MRT-LBM run to steady state at \(N=512\): approximately
+  2 hours on the CPU backend.
+\item One branch capture at \(N=256\) under the temporal protocol
+  (\(245\,760\) warm-up steps plus \(327\,680\) sampled steps, i.e.\
+  \(573\,440\) lattice steps): \(2512\), \(2505\) and \(2537\) s for
+  \(B_1\), \(B_2\) and \(B_3\), of which about \(916\) s are the warm-up. The three representative runs together cost a little
+  over two CPU-hours; detailed phase-resolved fields and multi-\(Re\) transfers
+  are reported on these three representatives, while an additional \(16\)
+  independent controls (\(19\) commands total, \(\approx 16\) CPU-hours) were
+  subsequently evaluated at \(Re=500, N=256\) to bound intra-branch dispersion
+  (Main Sec.~6.7, Table~\ref{tab:s29_multiseed_full}).
+\item One branch capture at \(N=512\) under the same protocol (\(56\) forced
+  periods at \(20\,480\) lattice steps, i.e.\ \(1\,146\,880\) lattice steps):
+  \(47\,125\), \(47\,144\) and \(47\,051\) s for \(B_1\), \(B_2\) and \(B_3\),
+  about \(13.1\) h each and \(39\) CPU-hours for the replication, so the
+  refined campaign covers the three branch representatives and the resolution
+  sensitivity is quoted as a band rather than extrapolated.
+\end{itemize}
+\end{chgadd}
 
 \subsection{Random Seed Control}
 
@@ -2412,12 +2442,14 @@ Fourier vs.\ modified Chebyshev & PINN & 6 & Ref.~\cite{beniaiche2026}\\
 Stationary iso-energetic & LBM-MRT & 12 & Main Sec.~5.1; Table~\ref{tab:s5_isoenergetic}\\
 Corner-taper control & LBM-MRT & 3 & Table~\ref{tab:s5_corner}\\
 Stationary harmonic hierarchy (\(k=3\)--\(6\)) & LBM-MRT & 4 & Main Sec.~5.3, Fig.~9; Table~\ref{tab:s23_harmonic_hierarchy}, Fig.~\ref{fig:s3_harmonic_hierarchy}\\
-Branch captures (temporal protocol) & LBM-MRT & 3 & Main Secs.~6.2--6.5; Main Table~4; Tables~\ref{tab:s5_temporal} and~\ref{tab:branch_isoenergetic}\\
+Multi-\(Re\) harmonic hierarchy \& 3-grid GCI (\(k=1\)--\(6\), \(Re=100,500,1000\)) & LBM-MRT & 45 & Main Sec.~5.4, Tables~4--5, Figs.~20--22\\
+Branch captures (temporal protocol) & LBM-MRT & 3 & Main Secs.~6.2--6.5; Main Tables~6--7; Tables~\ref{tab:s5_temporal} and~\ref{tab:branch_isoenergetic}\\
 Branch captures at \(N=512\) & LBM-MRT & 3 & Sec.~S4.5; Table~\ref{tab:res_sensitivity}\\
-Multi-\(Re\) D2 branch captures (\(Re=100,1000\)) & LBM-MRT & 6 & Main Sec.~6.6, Table~5, Figs.~10--13; Table~\ref{tab:s25_multi_re_d2}\\
+Multi-\(Re\) D2 branch captures (\(Re=100,1000\), unified \(N=256\)) & LBM-MRT & 6 & Main Sec.~6.6, Table~8, Figs.~10--13; Table~\ref{tab:s25_multi_re_d2}\\
+Multi-seed D2 validation (\(Re=500\), \(N=256\)) & LBM-MRT & 19 & Main Sec.~6.7, Table~9, Figs.~18--19; Table~\ref{tab:s29_multiseed_full}\\
 Exact-in-time command control (\(B_2\), \(N=256\)) & LBM-MRT & 1 & Sec.~S4.5\\
 Single-frequency lid sweep & LBM-MRT & 6 & Sec.~S4.2\\
-Stokes frequency law (\(n=1,2,4\)) & LBM-MRT & 3 & Main Sec.~6.3, Fig.~16; Table~\ref{tab:s28_stokes_freq}\\
+Stokes frequency law (\(n=1,2,4\); \(N=192,384,512\)) & LBM-MRT & 5 & Main Sec.~6.3, Fig.~16; Table~\ref{tab:s28_stokes_freq}\\
 Branch iso-energetic transfers & LBM-MRT & 4 & Table~\ref{tab:branch_isoenergetic}\\
 Legacy multi-\(Re\) mean-field check & LBM-MRT & 60 & Main Sec.~7.3; Table~\ref{tab:s24_multi_re_lbm}\\
 Classification sensitivity & reanalysis & 0 & Table~\ref{tab:s3_threshold}\\
@@ -2451,6 +2483,7 @@ changed; neither adds a realization, and neither replaces a headline number.
 
 \subsection{Data Availability}
 
+\begin{chgdel}
 The three exported lid waveforms used by the temporal campaign are archived in this
 repository as \texttt{data/lid\_series/}, with a manifest giving their SHA-256
 checksums, array shapes, the scaling applied before transfer and the realised
@@ -2464,6 +2497,104 @@ their run logs (\texttt{results/09\_d2\_capture/}\hspace{0pt}%
 \texttt{results/07\_d2\_smoke/} and the single-frequency verification
 \texttt{results/08\_stokes\_analytic/} are committed. The seven field archives are
 not: three at \(N=256\) (28.78, 28.60 and 28.72~MB), three at \(N=512\) (111.48,
+111.02 and 111.30~MB) and the exact-in-time control (28.24~MB), \(448.15\)~MB in
+total, the \(419.90\)~MB of the six branch captures among them. The three
+\(N=512\) files exceed the 100~MB per-file limit of a git tree, and committing the
+set would add that volume to the repository. The numerical results are reproducible
+from the committed scripts and derived records together with the companion capture
+bundle, which is supplied alongside the submission and available from the
+corresponding author on reasonable request; the seven archives above ship as the
+single bundle \texttt{PoF\_d2\_captures\_v1.tar}. The committed index
+\texttt{results/09\_d2\_capture/MANIFEST.md} lists each archive by filename, byte size
+and SHA-256 checksum, so that a copy can be verified before the scripts of
+Secs.~S4.5--S4.8 are re-run on it. The three steady \(N=512\) velocity fields that
+\texttt{scripts/}\hspace{0pt}\texttt{make\_fig\_mechanism.py} renders into Main Fig.~4
+---\texttt{fields\_UNem\_0p5\_Re500\_N512.npz},
+\texttt{fields\_S1em\_0p707107\_Re500\_N512.npz} and
+\texttt{fields\_B1em\_0p707107\_Re500\_N512.npz}, \(16.0\), \(16.0\) and
+\(13.0\)~MB---are held outside the git tree on the same terms and ship as the bundle
+\texttt{PoF\_fig4\_fields\_v1.tar}; the committed index
+\texttt{results/10\_fig4\_stationary\_fields/}\hspace{0pt}\texttt{FIELDS\_MANIFEST.md}
+lists them by filename, byte size and SHA-256 checksum and recomputes from them the
+peak and interior-mean strain-rate magnitudes of Main Sec.~5.3. Every derived quantity quoted in the main text and in this supplement is
+written to
+\texttt{results/d2\_derived/} (\texttt{d2\_summary.json},
+\texttt{d2\_extra.json}, \texttt{lid\_modal\_fractions.json},
+\texttt{topology\_numbers}\hspace{0pt}\texttt{.txt},
+\texttt{spacing\_convention}\hspace{0pt}\texttt{\_check.json}),
+\texttt{results/}\hspace{0pt}\texttt{streaming\_forcing\hspace{0pt}\_d2.json} and
+\texttt{results/}\hspace{0pt}\texttt{stokes\_scaling\hspace{0pt}\_estimate\hspace{0pt}\_d2.json} by the scripts named in
+Secs.~S4.5--S4.8, and those records, which are what the tables and figures are
+generated from, are committed. The \(N=512\) replication adds four kinds of artifact
+to the same locations: the three captures
+\texttt{capture\_*\_D2\_N512.npz}, the resampled command of Sec.~S4.5 with its
+build report in \texttt{data/lid\_series\_n512/} (committed), the exact-in-time control
+\texttt{capture\_B2\_D2\_N256\hspace{0pt}\_exact.npz}, and the two sensitivity records
+\texttt{resolution\_sensitivity\hspace{0pt}\_hold.json} and
+\texttt{staircase\_control\_B2\hspace{0pt}\_N256.json} of \texttt{results/d2\_derived/}
+(committed).
+Those are written by \texttt{build\_lid\_series\hspace{0pt}\_n512.py},
+\texttt{run\_branch\_capture\_d2.py}, \texttt{lid\_modal\_fractions.py},
+\texttt{compare\_n256\_n512\hspace{0pt}\_d2.py},
+\texttt{compare\_forcing\hspace{0pt}\_staircase.py},
+\texttt{spacing\_convention\hspace{0pt}\_check.py} and
+\texttt{export\_resolution\hspace{0pt}\_sensitivity\hspace{0pt}\_table.py}, all in \texttt{scripts/}; the
+third of them runs the acceptance gate quoted in Sec.~S4.5 and the last writes
+Table~?. The inventory itself is machine-checked:
+\texttt{scripts/}\hspace{0pt}\texttt{certify\_package.py} lists every figure and every
+table source that the two documents read, names the script that writes each of them
+and records the page count and checksum of the four compiled PDFs, in
+\texttt{docs/}\hspace{0pt}\texttt{PACKAGE\_CERTIFICATION.md}.
+The stationary and grid-convergence records are in
+\texttt{results/p1\_gci\_iso/}, the single-frequency lid test of Sec.~S4.2 in
+\texttt{results/08\_stokes\_analytic/}, and the appendix tables regenerated from
+these artifacts in \texttt{supplementary/data\_appendix/}.
+The cell-aggregated record of all 185 identification runs---realization counts, branch frequencies,
+modal statistics and energy calibration per cell---is available in the same GitHub
+repository (\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study});
+the seed-level records retained for the multiplicity and ablation studies are reported in
+Tables~? and~?. Further details are
+available from the authors upon reasonable request.
+\end{chgdel}
+
+\begin{chgadd}
+The three exported lid waveforms used by the temporal campaign are archived in this
+repository as \texttt{data/lid\_series/}, with a manifest giving their SHA-256
+checksums, array shapes, the scaling applied before transfer and the realised
+cycle-mean actuation energy (Sec.~S4.6). The three captures themselves---the
+step-by-step dissipation, kinetic-energy and lid-power series, the imposed and
+recovered lid records, the eight phase-resolved fields and the time-mean and
+r.m.s.\ fields---are the archives
+\texttt{results/09\_d2\_capture/capture\_*\_D2\_N256.npz};
+their run logs (\texttt{results/09\_d2\_capture/}\hspace{0pt}%
+\texttt{capture\_d2\_\*.log}), the smoke test
+\texttt{results/07\_d2\_smoke/} and the single-frequency verification
+\texttt{results/08\_stokes\_analytic/} are committed. The seven field archives are
+not: three at \(N=256\) (28.78, 28.60 and 28.72~MB)
+
+In addition, all metadata, SHA-256 manifests, normalized Fourier coefficient
+matrices, scalar summaries and reproduction scripts for the three newer
+campaigns are committed directly to the GitHub repository: (i) the \(19\)-command
+pre-specified multi-seed D2 validation at \(Re=500, N=256\)
+(\texttt{results/13\_multiseed\_d2/protocol\_and\_library.json},
+\texttt{phase2b\_preregistration.json}, \texttt{multiseed\_d2\_summary.csv},
+\texttt{phase2b\_branch\_stats.json}, with generator and analysis scripts
+\texttt{scripts/build\_multiseed\_library.py},
+\texttt{scripts/audit\_pairwise\_and\_preregister\_2b.py},
+\texttt{scripts/run\_multiseed\_d2.py},
+\texttt{scripts/analyze\_multiseed\_d2.py}, and
+\texttt{scripts/phase2b\_branch\_stats.py}); (ii) the \(45\)-run multi-\(Re\)
+stationary harmonic hierarchy and three-grid GCI campaign
+(\texttt{results/14\_harmonic\_multi\_re/phase4\_summary.json} and
+\texttt{scalars\_*.json}, generated by
+\texttt{scripts/run\_phase4\_harmonic\_hierarchy.py} and
+\texttt{scripts/analyze\_phase4\_harmonics.py}); and (iii) the unified
+\(N=256\) multi-\(Re\) D2 branch captures at \(Re=100\) and \(1000\)
+(\texttt{results/multi\_re\_d2\_summary.csv}, extracted by
+\texttt{scripts/extract\_multi\_re\_n256.py}). Heavy binary field snapshots
+(\texttt{*.npz}) are archived locally and available from the corresponding
+author upon reasonable request, while every figure and table in both documents
+is reproducible from the committed JSON/CSV summaries and scripts., three at \(N=512\) (111.48,
 111.02 and 111.30~MB) and the exact-in-time control (28.24~MB), \(448.15\)~MB in
 total, the \(419.90\)~MB of the six branch captures among them. The three
 \(N=512\) files exceed the 100~MB per-file limit of a git tree, and committing the
@@ -2522,6 +2653,7 @@ repository (\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study
 the seed-level records retained for the multiplicity and ablation studies are reported in
 Tables~\ref{tab:s2_ten_seeds} and~\ref{tab:s3_ablation}. Further details are
 available from the authors upon reasonable request.
+\end{chgadd}
 
 %=============================================================
 \section*{References cited in this supplement}
