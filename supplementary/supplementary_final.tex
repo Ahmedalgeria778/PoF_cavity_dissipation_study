@@ -76,6 +76,15 @@ in a lid-driven cavity}
 \AltTextFor{tab:s26_spatial_decomp}{Integral spatial decomposition of viscous dissipation across five disjoint regions (top corners, lid layer, side walls, bottom wall, interior core) at Re = 500 for stationary controls (N = 512) and the three branches at both N = 256 and N = 512, including absolute total dissipation D\_tot and lid-layer thickness sensitivity for delta\_w in {0.03, 0.05, 0.08}. At N = 512, B1 puts 66.2\% in the lid and 26.3\% in the core, B2 puts 92.2\% in the lid (94.4\% of fluctuating dissipation) and 5.3\% in the core, and B3 puts 77.0\% in the lid (95.6\% of fluctuating dissipation) and 9.7\% in the core.}
 \AltTextFor{tab:s27_vorticity_budget}{Complete steady mean-vorticity balance and signed projections for B1, B2 and B3 at Re = 500, E* = 0.25 at N = 256 (second-order and fourth-order operators) and N = 512 (fourth-order operator) over the interior and upper layer (y >= 0.8). Columns: branch, grid and operator, region, RMS norms of viscous diffusion, mean advection, Reynolds-stress vorticity source S\_omega, residual, max-normalized residual R\_omega, additive-normalized residual epsilon\_omega, cosine similarity cos(S\_omega, -visc), and signed compensation fraction. Under fourth-order evaluation at N = 512, epsilon\_omega drops to 0.13\% (B1), 2.42\% (B2) and 0.72\% (B3), while B2 compensation stays at +0.875 (cos = +0.987) and B3 stays at -0.043.}
 \AltTextFor{tab:s28_stokes_freq}{Direct single-harmonic Stokes frequency test for sin(2*pi*x)*cos(n*pi*t) with n = 1, 2, 4 at Re = 500 and E* = 0.25, comparing fixed N = 192 against Stokes-resolved grids (N = 192 for n = 1, N = 384 for n = 2, N = 512 for n = 4). Columns: harmonic n, grid N, frequency omega\_n, Stokes-layer thickness in grid cells, cycle-mean dissipation Dbar, mean-field dissipation D(u\_bar), fluctuating dissipation D\_fluct, second-Stokes estimate D\_St, and ratio D\_fluct/D\_St. On resolved grids (delta\_n >= 6.9 cells), D\_fluct/D\_St collapses onto 0.996, 1.009 and 0.976.}
+\AltTextFor{fig:harmonic_multi_re}{Two-panel plot of the stationary harmonic hierarchy k = 1 to 6 at E* = 0.25 and N = 256 across Re = 100 (dotted line, circles), Re = 500 (dashed line, squares) and Re = 1000 (dash-dot line, triangles). Panel (a) shows normalized dissipation Pi\_k = eps\_k / eps\_ref,reg rising monotonically from 0.701 to 2.663 (Re = 100), 0.843 to 2.314 (Re = 500), and 0.898 to 2.286 (Re = 1000). Panel (b) plots Pi\_k versus k on log-log axes with reference slopes k\textasciicircum 1 (Stokes limit) and k\textasciicircum(1/2) (boundary-layer limit), showing power-law exponents alpha = 0.746, 0.549 and 0.491.}
+\AltTextFor{fig:harmonic_convergence}{Two-panel convergence figure for stationary harmonics at E* = 0.25. Panel (a) plots three-grid convergence (N = 128, 256, 512) of Pi\_k at Re = 500 for k = 1 (solid circles, GCI = 2.93\%), k = 2 (dashed squares, GCI = 0.81\%), k = 4 (dash-dot triangles, GCI = 3.21\%) and k = 6 (dotted diamonds, GCI = 5.62\%), confirming monotone convergence without crossover. Panel (b) plots the number of lattice cells N\_delta,k spanning 90\% of the upper-half dissipation layer at N = 256 across Re = 100, 500 and 1000; all values lie between 24.8 and 77.6 cells, above the 20-cell target.}
+\AltTextFor{fig:harmonic_spatial_decomp}{Two-panel mechanistic plot for stationary harmonics k = 1 to 6 across Re = 100, 500 and 1000 at N = 256. Panel (a) shows combined lid-plus-corners dissipation shares (filled markers) rising monotonically with k up to 76.3--86.9\% while interior-core shares (open markers) decrease. Panel (b) shows cavity kinetic energy 10\textasciicircum 2 K\_k (filled markers, left axis) decreasing monotonically while enstrophy Z\_k (open markers, right axis) increases monotonically with k at all three Reynolds numbers.}
+\AltTextFor{fig:multiseed_dispersion}{Two-panel summary of the 19-command pre-registered multi-seed MRT-LBM validation at Re = 500, E* = 0.25 and N = 256. Panel (a) plots cycle-mean dissipation 10\textasciicircum 2 Dbar for B1 (n = 8, circles), B3a (n = 2, upward triangles), B3b (n = 1, open downward triangle) and B2 (n = 7 pure squares plus 1 transitional open diamond at ft = 0.637), with group means, 95\% bootstrap confidence intervals, and a shaded non-overlapping gap showing 100\% separation of B2 above B1. Panel (b) plots fluctuating share Phi\_f versus Jensen ratio J along the exact identity J = (1 - Phi\_f)\textasciicircum(-1) with pre-registered B1, B3 and B2 zones.}
+\AltTextFor{fig:multiseed_stokes}{Two-panel multi-seed validation of the parameter-free second-Stokes closure across 19 independent controls at Re = 500, E* = 0.25 and N = 256. Panel (a) plots measured fluctuating dissipation D\_fluct versus D\_St on log-log axes with the 1:1 line and +/-5\% band, showing tight collapse for all 10 lid-confined oscillating controls (ft >= 0.45). Panel (b) plots R\_St = D\_fluct / D\_St versus lid-layer fluctuating share (\%), showing R\_St in [0.949, 0.985] when lid confinement exceeds 90\% and R\_St in [1.20, 1.98] when k = 2-dominated mean flows export fluctuations into the cavity core.}
+\AltTextFor{tab:harmonic_multi_re}{Multi-Reynolds harmonic hierarchy table for k = 1 to 6 at E* = 0.25 and N = 256 across Re = 100, 500 and 1000, listing normalized dissipation Pi\_k, kinetic energy K\_k, enstrophy Z\_k, top-versus-core regional shares, 90\% dissipation-layer cell count N\_delta,k, and power-law fit parameters C(Re), alpha(Re) and R\textasciicircum 2.}
+\AltTextFor{tab:harmonic_gci}{Three-grid spatial convergence table (N = 128, 256, 512) reporting absolute dissipation eps, observed convergence order p\_obs, fine-grid GCI\_512, normalized ratio Pi\_k, and ratio GCI\_512 for the regularized uniform lid at Re = 100, 500 and 1000 and harmonics k = 1, 2, 4 and 6 at Re = 500.}
+\AltTextFor{tab:multiseed_stats}{Summary statistics table for the 19 pre-registered multi-seed MRT-LBM D2 captures grouped into B1 (n = 8), B2 all (n = 8), B2 hydro-pure (n = 7), B3a (n = 2) and B3b (n = 1), listing mean +/- standard deviation, coefficient of variation, 95\% command-level bootstrap confidence interval, fluctuating share Phi\_f, Jensen ratio J, Stokes ratio R\_St, lid/core shares, and power-balance residual range.}
+\AltTextFor{tab:s29_multiseed_full}{Complete per-command diagnostics table for all 19 pre-registered multi-seed MRT-LBM D2 captures at Re = 500, E* = 0.25 and N = 256, listing command identifier with SHA-256 prefix, PINN-to-LBM classification, modal fractions ft and f2, Dbar, Dm, Df, Phi\_f, J, RK, D\_St, R\_St, lid and core fluctuating shares, balance residual, and pre-registered PASS/CHECK status.}
 
 \begin{document}
 
@@ -2113,7 +2122,7 @@ and the direct single-harmonic Stokes frequency test for \(n=1,2,4\) at
 \caption{Integral spatial decomposition of viscous dissipation across five
 disjoint regions at \(Re=500\) for stationary controls (\(N=512\)) and the three branches (\(N=256\) and \(N=512\)), including absolute \(D_{\mathrm{tot}}\) and
 lid-layer thickness sensitivity \(\delta_w\in\{0.03,0.05,0.08\}\)
-(Main Sec.~5.3, Main Fig.~14 and Main Table~7).}
+(Main Sec.~5.3, Main Fig.~14 and Main Table~7). Note on reconciliation with Tables~\ref{tab:s5_temporal} and~\ref{tab:res_sensitivity}: Tables~\ref{tab:s5_temporal} and~\ref{tab:res_sensitivity} report the direct time average of instantaneous dissipation \(\overline{D}=\overline{\langle 2\nu\mathbf{S}:\mathbf{S}\rangle}\), whereas the regional integrals here are evaluated on the eight phase-averaged velocity fields, \(D_{\mathrm{phase}}=\frac{1}{8}\sum_{j=1}^{8}\langle 2\nu\mathbf{S}(\overline{\mathbf{u}}_j):\mathbf{S}(\overline{\mathbf{u}}_j)\rangle\). Because phase averaging and the quadratic norm do not commute (Jensen's inequality), \(D_{\mathrm{phase}}<\overline{D}\) by \(5.16\%\) (\(B_2\)) and \(3.17\%\) (\(B_3\)) at \(N=256\) (and \(5.23\%\), \(3.28\%\) at \(N=512\)); this grid-independent offset is an exact intra-bin averaging effect, while the five regional integrals sum to \(D_{\mathrm{phase}}\) to machine precision (\(\le 1.5\times10^{-16}\)).}
 \label{tab:s26_spatial_decomp}
 \scriptsize
 \begin{tabular}{lcccccc}
@@ -2197,6 +2206,51 @@ and Stokes-resolved (\(N=192,384,512\)) lattices (Main Sec.~6.3 and Main Fig.~16
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Pre-registered Multi-Seed MRT-LBM Validation Dataset (Phases 2A and 2B)}
+
+To bound intra-branch dispersion across distinct PINN realizations without
+post-hoc selection, all archived reference-protocol commands ($Re=500$,
+$E^\ast=0.25$, $AR=1$, $\lambda_{\mathrm{var}}=1$, $6\times 5$ Fourier basis)
+were deduplicated by SHA-256 hash and normalized coefficient distance
+($L_2\ge 0.230$ among $B_3$, $\ge 0.121$ among $B_1$, and $\ge 0.091$ among
+$B_2$). Table~\ref{tab:s29_multiseed_full} records all $19$ pre-registered
+individual D2 captures ($N=256$, $32$ periods) underlying Main Sec.~6.7, Main
+Table~10, and Main Figs.~18--19.
+
+\begin{table*}[htbp]
+\centering
+\caption{Complete individual diagnostics for all $19$ pre-registered multi-seed MRT-LBM D2 captures at $Re=500, E^\ast=0.25, N=256$ (Phases 2A and 2B). Each command is archived with its normalized Fourier matrix SHA-256 prefix. ``Status'' indicates strict compliance with all pre-registered tolerances ($|\bar E_{\mathrm{act}}-0.25|\le 10^{-4}$, $|\text{res.}|\le 3.0\%$, half-window drift $\Delta H\le 0.5\%$, and hydrodynamic branch bounds).}
+\label{tab:s29_multiseed_full}
+\tiny
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccccccc}
+\toprule
+Command ID (SHA-256) & PINN$\to$LBM & $f_t$ & $f_2$ & $\overline{D}$ & $D_m$ & $D_f$ & $\Phi_f$ (\%) & $J$ & $R_K$ (\%) & $D_{\mathrm{St}}$ & $R_{\mathrm{St}}$ & Lid $D_f$ (\%) & Core $D_f$ (\%) & Res.\ (\%) & Status \\
+\midrule
+\texttt{B1\_cmd01\_s1\_255c9f5a} & B1$\to$B1 & 0.013 & 0.911 & $1.197\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.26\times 10^{-4}$ & 1.9 & 1.02 & 0.2 & $1.87\times 10^{-4}$ & 1.205 & 80.4 & 8.5 & -2.89 & PASS \\
+\texttt{B1\_cmd02\_s2\_3e04547b} & B1$\to$BORDERLINE & 0.050 & 0.892 & $1.119\times 10^{-2}$ & $9.78\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 5.7 & $7.21\times 10^{-4}$ & 1.953 & 49.3 & 49.7 & -2.78 & CHECK \\
+\texttt{B1\_cmd03\_s6\_430a46c2} & B1$\to$B1 & 0.010 & 0.863 & $1.130\times 10^{-2}$ & $1.11\times 10^{-2}$ & $2.31\times 10^{-4}$ & 2.0 & 1.02 & 0.4 & $1.47\times 10^{-4}$ & 1.575 & 63.1 & 25.0 & -2.95 & PASS \\
+\texttt{B1\_cmd04\_s7\_05521e6c} & B1$\to$B1 & 0.016 & 0.913 & $1.115\times 10^{-2}$ & $1.07\times 10^{-2}$ & $4.23\times 10^{-4}$ & 3.8 & 1.04 & 1.4 & $2.36\times 10^{-4}$ & 1.789 & 54.3 & 42.5 & -2.67 & PASS \\
+\texttt{B1\_cmd07\_s11\_c00062a7} & B1$\to$B1 & 0.015 & 0.871 & $1.167\times 10^{-2}$ & $1.14\times 10^{-2}$ & $2.68\times 10^{-4}$ & 2.3 & 1.02 & 0.2 & $2.17\times 10^{-4}$ & 1.237 & 86.0 & 6.4 & -3.12 & CHECK \\
+\texttt{B1\_cmd08\_s13\_4231ad85} & B1$\to$BORDERLINE & 0.050 & 0.886 & $1.113\times 10^{-2}$ & $9.73\times 10^{-3}$ & $1.41\times 10^{-3}$ & 12.6 & 1.14 & 6.1 & $7.09\times 10^{-4}$ & 1.982 & 48.0 & 51.4 & -2.65 & CHECK \\
+\texttt{B1\_cmd09\_s12\_9ba36f8f} & B1$\to$B1 & 0.008 & 0.894 & $1.211\times 10^{-2}$ & $1.20\times 10^{-2}$ & $1.54\times 10^{-4}$ & 1.3 & 1.01 & 0.2 & $1.23\times 10^{-4}$ & 1.255 & 77.1 & 13.4 & -3.08 & CHECK \\
+\texttt{B1\_cmd11\_s42\_8748a810} & B1$\to$B1 & 0.012 & 0.923 & $1.193\times 10^{-2}$ & $1.17\times 10^{-2}$ & $2.15\times 10^{-4}$ & 1.8 & 1.02 & 0.2 & $1.76\times 10^{-4}$ & 1.221 & 80.9 & 4.0 & -2.79 & PASS \\
+\texttt{B2\_cmd01\_s3\_d5fc64dd} & B2$\to$B2 & 0.978 & 0.021 & $1.437\times 10^{-2}$ & $1.19\times 10^{-3}$ & $1.32\times 10^{-2}$ & 91.7 & 12.09 & 87.2 & $1.38\times 10^{-2}$ & 0.958 & 93.0 & 5.1 & -0.60 & PASS \\
+\texttt{B2\_cmd03\_s8\_104a5494} & B2$\to$B2 & 0.984 & 0.013 & $1.460\times 10^{-2}$ & $1.33\times 10^{-3}$ & $1.33\times 10^{-2}$ & 90.9 & 10.94 & 82.6 & $1.40\times 10^{-2}$ & 0.949 & 93.9 & 4.7 & -0.61 & PASS \\
+\texttt{B2\_cmd04\_s9\_c9ccfe55} & B2$\to$B2 & 0.996 & 0.001 & $1.442\times 10^{-2}$ & $1.08\times 10^{-3}$ & $1.33\times 10^{-2}$ & 92.5 & 13.36 & 75.9 & $1.40\times 10^{-2}$ & 0.951 & 94.0 & 4.4 & -0.61 & PASS \\
+\texttt{B2\_cmd06\_s4\_a0cad225} & B2$\to$B3 & 0.637 & 0.343 & $1.254\times 10^{-2}$ & $3.70\times 10^{-3}$ & $8.83\times 10^{-3}$ & 70.5 & 3.39 & 23.8 & $9.14\times 10^{-3}$ & 0.966 & 94.2 & 3.4 & -0.47 & CHECK \\
+\texttt{B2\_cmd07\_s5\_73d1d600} & B2$\to$B2 & 0.998 & 0.000 & $1.441\times 10^{-2}$ & $1.02\times 10^{-3}$ & $1.34\times 10^{-2}$ & 92.9 & 14.18 & 74.9 & $1.41\times 10^{-2}$ & 0.949 & 94.2 & 4.3 & -0.60 & PASS \\
+\texttt{B2\_cmd10\_s10\_08f28d43} & B2$\to$B2 & 0.979 & 0.013 & $1.463\times 10^{-2}$ & $1.26\times 10^{-3}$ & $1.34\times 10^{-2}$ & 91.4 & 11.59 & 82.1 & $1.40\times 10^{-2}$ & 0.954 & 93.8 & 4.8 & -0.61 & PASS \\
+\texttt{B2\_cmd11\_s14\_9206535e} & B2$\to$B2 & 0.975 & 0.019 & $1.450\times 10^{-2}$ & $1.40\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.3 & 10.36 & 83.3 & $1.37\times 10^{-2}$ & 0.956 & 93.7 & 4.9 & -0.63 & PASS \\
+\texttt{B2\_cmd12\_s7\_91588aac} & B2$\to$B2 & 0.972 & 0.025 & $1.451\times 10^{-2}$ & $1.37\times 10^{-3}$ & $1.31\times 10^{-2}$ & 90.6 & 10.60 & 85.8 & $1.37\times 10^{-2}$ & 0.959 & 93.7 & 5.1 & -0.62 & PASS \\
+\texttt{B3\_cmd02\_s4\_0ecf9545} & B3$\to$B3 & 0.450 & 0.522 & $1.170\times 10^{-2}$ & $5.44\times 10^{-3}$ & $6.27\times 10^{-3}$ & 53.6 & 2.15 & 14.6 & $6.37\times 10^{-3}$ & 0.984 & 93.5 & 3.5 & -0.39 & PASS \\
+\texttt{B3\_cmd03\_s0\_2ff52cc0} & B3$\to$B3 & 0.448 & 0.520 & $1.169\times 10^{-2}$ & $5.41\times 10^{-3}$ & $6.28\times 10^{-3}$ & 53.7 & 2.16 & 12.5 & $6.38\times 10^{-3}$ & 0.983 & 95.3 & 2.9 & -0.44 & PASS \\
+\texttt{B3\_cmd04\_s12\_4541c5bc} & B3$\to$B3 & 0.229 & 0.756 & $1.127\times 10^{-2}$ & $6.77\times 10^{-3}$ & $4.50\times 10^{-3}$ & 39.9 & 1.67 & 23.7 & $3.27\times 10^{-3}$ & 1.377 & 68.2 & 30.6 & -1.32 & PASS \\
+\bottomrule
+\end{tabular}}
+\end{table*}
 
 \clearpage
 %=============================================================
