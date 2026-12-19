@@ -39,31 +39,28 @@ $^{2}$Laboratory of Turbomachinery, Ecole Militaire Polytechnique, Algiers, Alge
 How a moving wall organizes shear determines the viscous dissipation of the
 cavity flow it induces, and that cost cannot be inferred from the actuation
 spectrum alone or from the time-mean velocity field alone. Stationary spatial
-harmonics ($k=1$--$6$) and time-periodic actuation controls are evaluated in a
-two-dimensional lid-driven cavity across Reynolds numbers $Re\in\{100,500,1000\}$
-at a fixed quadratic actuation norm ($E^\ast=0.25$), using an independent
-multiple-relaxation-time lattice-Boltzmann (MRT-LBM) solver; candidate controls
-are identified by a physics-informed neural network (PINN). Relative to a
-corner-regularized uniform lid ($\delta=0.05$ taper), the first harmonic lowers
-dissipation at every $Re$ (by $30\%$ at $Re=100$ down to $10\%$ at $Re=1000$),
-whereas higher harmonics ($k=2$--$6$) raise it monotonically up to
-$2.29$--$2.66$ times the regularized reference by confining recirculation and
-enstrophy near the lid, following an empirical $N=256$ trend
-$\Pi_k\sim C(Re)\,k^{\alpha(Re)}$ ($\alpha=0.746\to0.549\to0.491$) consistent
-with a crossover between Stokes ($k^1$) and boundary-layer ($k^{1/2}$) regimes;
-three-grid convergence is verified for $k=1,2,4,6$ at $Re=500$. For
-time-periodic actuation, fluctuations carry $92.9\%$, $53.7\%$ and $1.8\%$ of
-cycle-mean dissipation on the oscillatory ($B_2$), mixed ($B_3$) and
-quasi-steady ($B_1$) branches. Across $19$ pre-specified PINN controls at
-$Re=500$ (with $B_3$ split into mixed $B_{3a}$, $n=2$, and $k=2$-dominant
-$B_{3b}$, $n=1$), $B_2$ remains systematically the most dissipative ($100\%$
-bootstrap separation above $B_1$), no significant difference is resolved between
-$B_1$ and $B_{3a}$ (underpowered at $n=2$), and a parameter-free second-Stokes
-estimate reproduces fluctuating dissipation within $1.5\%$--$5.1\%$ whenever
+harmonics ($k=1$--$6$) and time-periodic controls are evaluated in a
+two-dimensional lid-driven cavity at $Re\in\{100,500,1000\}$ and fixed quadratic
+actuation norm ($E^\ast=0.25$) using an independent multiple-relaxation-time
+lattice-Boltzmann (MRT-LBM) solver; candidate controls are identified by a
+physics-informed neural network (PINN). Relative to a corner-regularized uniform
+lid ($\delta=0.05$), the first harmonic lowers dissipation at every $Re$
+($30\%$ at $Re=100$ to $10\%$ at $Re=1000$), whereas higher harmonics
+($k=2$--$6$) raise it monotonically up to $2.29$--$2.66\times$ by confining
+recirculation and enstrophy near the lid, following an empirical $N=256$ trend
+$\Pi_k\sim C(Re)\,k^{\alpha(Re)}$ ($\alpha=0.746\to0.549\to0.491$) between
+Stokes ($k^1$) and boundary-layer ($k^{1/2}$) scalings; three-grid convergence
+is verified for $k=1,2,4,6$ at $Re=500$. Under time-periodic actuation,
+fluctuations carry $92.9\%$, $53.7\%$ and $1.8\%$ of cycle-mean dissipation on
+the oscillatory ($B_2$), mixed ($B_3$) and quasi-steady ($B_1$) branches. Across
+$19$ pre-specified controls at $Re=500$ ($B_3$ split into mixed $B_{3a}$, $n=2$,
+and $k=2$-dominant $B_{3b}$, $n=1$), $B_2$ remains systematically the most
+dissipative ($100\%$ bootstrap separation above $B_1$), no difference is
+resolved between $B_1$ and $B_{3a}$ ($n=2$), and a parameter-free second-Stokes
+estimate predicts fluctuating dissipation within $1.5\%$--$5.1\%$ whenever
 fluctuations remain lid-confined ($f_t\ge0.45$, $>93\%$ in the lid layer). In
-this two-dimensional $Re\le1000$ fixed-norm regime, temporal structure controls
-the mean--fluctuating partition, while spatial structure controls gradient
-organization and dissipation confinement.
+this two-dimensional $Re\le1000$ fixed-norm regime, temporal structure sets the
+mean--fluctuating partition, while spatial structure governs shear confinement.
 \end{abstract}
 
 \noindent\textbf{Keywords:} lid-driven cavity; wall actuation; viscous dissipation;

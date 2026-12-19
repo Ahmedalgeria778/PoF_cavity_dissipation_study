@@ -91,7 +91,28 @@ in a lid-driven cavity}
 
 \maketitle
 \tableofcontents
+\listoftables
+\listoffigures
 \newpage
+
+%=============================================================
+\section*{Reading Guide}
+%=============================================================
+This Supplementary Material is organized in three layers:
+\begin{itemize}
+\item \textbf{Layer 1 --- Identification and variational landscape (Secs.~S1--S3):}
+PINN architecture, loss formulation, seed multiplicity (10-seed, 50-seed, and
+185-run broad campaigns), \(\lambda_{\mathrm{var}}\) sweeps, and robustness tests
+(capacity, truncation, aspect ratio, basis).
+\item \textbf{Layer 2 --- Independent MRT-LBM verification and physical mechanisms
+(Sec.~S4):} solver validation, corner-taper and three-grid GCI convergence,
+cycle-mean energy budgets, spatial dissipation decomposition, fourth-order
+steady-streaming vorticity budgets, direct Stokes-law frequency tests, multi-\(Re\)
+harmonic hierarchy, and the 19-command multi-seed validation at \(Re=500\).
+\item \textbf{Layer 3 --- Reproducibility and inventory (Sec.~S5):} software stack,
+complete numerical campaign inventory, archived SHA-256 command registry, and
+data/code availability.
+\end{itemize}
 
 %=============================================================
 \section*{Overview}
@@ -270,8 +291,8 @@ to the network is the nondimensional time variable \(\tau\in[0,T_{\max}]=[0,1]\)
 the governing equations, restricted to the training window and drawn
 uniformly, and the temporal basis of the control is \(\cos(n\pi\tau)\) over that
 interval; the full forcing period \(T=2\) is reached only on export (Sec.~S2.1),
-so the training window covers one half-period of the fundamental harmonic. At each epoch, three
-Reynolds-number values are selected from the set \(\{100,300,500,700,900,1000\}\);
+so the training window covers one half-period of the fundamental harmonic. At each epoch, a random subset of three
+Reynolds-number values is sampled from the full six-value set \(\{100,300,500,700,900,1000\}\) for interior PDE residual evaluation;
 each interior point is evaluated at all three selected \(Re\) values, giving an
 effective PDE sample size of \(3N_{\mathrm{phys}}=12\,000\) residual evaluations
 per epoch.
@@ -281,8 +302,8 @@ the boundary \(\partial\Omega\), split as \(200\) on \(\Gamma_{\mathrm{top}}\)
 (upper lid) and \(400\) on \(\Gamma_{\mathrm{stat}}\) (bottom and lateral walls),
 resampled uniformly at each epoch.
 
-\textbf{Reynolds parameter:} During each epoch, 6 discrete Reynolds values
-($100$, $300$, $500$, $700$, $900$, $1000$) are used for boundary-condition
+\textbf{Reynolds parameter:} Whereas interior PDE residuals subsample \(3\) of the \(6\) values per epoch, all \(6\) discrete Reynolds values
+($100$, $300$, $500$, $700$, $900$, $1000$) are enforced at every epoch for boundary-condition
 enforcement and the Reynolds-separation regularization.
 
 \subsection{Optimization Schedule and Hyperparameters}
@@ -693,7 +714,7 @@ Large   & 8 & 128 & 116\,611 & 120\,833 & 0.2518 & 89.5 & 2.1\\
 
 \begin{table}[h]
 \centering
-\caption{Complete control-truncation sensitivity results at \(Re=500\), \(E^*=0.25\).}
+\caption{Complete control-truncation sensitivity results at \(Re=500\), \(E^*=0.25\). Note that \((6,3)\) and \((8,9)\) exhibit \(E_r\approx0.278\) (\(+11\%\) above target); the \(B_1\) branch classification is robust to this deviation.}
 \label{tab:s6_truncation}
 \small
 \begin{tabular}{ccccccl}
@@ -712,7 +733,7 @@ Large   & 8 & 128 & 116\,611 & 120\,833 & 0.2518 & 89.5 & 2.1\\
 
 \begin{table}[h]
 \centering
-\caption{Aspect-ratio sensitivity at \(Re=500\), \(E^*=0.25\).}
+\caption{Aspect-ratio sensitivity at \(Re=500\), \(E^*=0.25\). Note that \(AR=0.5\) exhibits \(E_r=0.2603\) (\(+4\%\) above target).}
 \label{tab:s7_aspect_ratio}
 \small
 \begin{tabular}{cccccc}
@@ -752,8 +773,10 @@ number in the training range.
 
 \begin{table}[htbp]
 \centering
-\caption{Extended \(50\)-seed multiplicity campaign at \(Re=500\), \(E^\ast=0.25\).}
+\caption{Extended \(50\)-seed multiplicity campaign at \(Re=500\), \(E^\ast=0.25\). The maximum \(f_t=0.300\) in \(B_1\) is a borderline realization that still satisfies \(f_2>2f_t\) (\(f_2\ge0.655\)).}
 \label{tab:s20_fifty_seeds}
+\scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{cccccccc}
 \toprule
 Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, max]) & \(f_t\) (mean [min, max]) & \(C_3\) (mean)\\
@@ -762,13 +785,15 @@ Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, ma
 \(B_2\) & 16 & 32.0 & 0.258 [0.241, 0.293] & 0.040 [0.000, 0.180] & 0.955 [0.819, 0.999] & 0.979\\
 \(B_3\) & 3 & 6.0 & 0.254 [0.239, 0.274] & 0.525 [0.494, 0.579] & 0.448 [0.400, 0.472] & 0.954\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{Fine \(\lambda_{\mathrm{var}}\) sweep at \(Re=500\), \(E^\ast=0.25\) (\(7\) seeds per level, \(49\) runs total).}
 \label{tab:s21_lambda_sweep}
+\scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{cccccccccc}
 \toprule
 \(\lambda_{\mathrm{var}}\) & Dominant class & \(B_{\mathrm{first}}\) & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r\) & \(\overline{f}_1\) & \(\overline{f}_2\) & \(\overline{f}_t\)\\
@@ -779,15 +804,17 @@ Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, ma
 0.0100 & \(B_{\mathrm{first}}\) & 7 & 0 & 0 & 0 & 0.250 & 0.647 & 0.005 & 0.078\\
 0.1000 & \(B_1\) & 0 & 7 & 0 & 0 & 0.253 & 0.030 & 0.842 & 0.035\\
 1.0000 & \(B_1/B_2/B_3\) & 0 & 3 & 2 & 2 & 0.256 & 0.002 & 0.517 & 0.423\\
-10.0000 & \(B_2/B_1\) & 0 & 3 & 4 & 0 & 0.321 & \(-0.001\) & 0.430 & 0.540\\
+10.0000 & \(B_2/B_1\) & 0 & 3 & 4 & 0 & 0.321 & 0.001 & 0.430 & 0.540\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Reynolds-number breakdown of the \(185\)-run broad campaign across \(Re\in[100,1000]\).}
+\caption{Reynolds-number breakdown of the \(185\)-run broad campaign across \(Re\in[100,1000]\). Each Reynolds-number row pools multiple target actuation energies \(E^\ast\in\{0.10,0.25,0.50,1.00,2.00\}\) across the broad design grid, which explains why the pooled class means \(\overline{E}_r\) span \(0.565\)--\(1.251\).}
 \label{tab:s22_multi_re}
+\scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{ccccccccc}
 \toprule
 \(Re\) & Runs & \(B_1\) & \(B_2\) & \(B_3\) & \(\overline{E}_r(B_1)\) & \(\overline{E}_r(B_2)\) & \(\overline{f}_2(B_1)\) & \(\overline{f}_t(B_2)\)\\
@@ -799,7 +826,7 @@ Branch & Count & Share (\%) & \(E_r\) (mean [min, max]) & \(f_2\) (mean [min, ma
 900 & 25 & 11 & 10 & 4 & 0.733 & 0.760 & 0.869 & 0.925\\
 1000 & 40 & 20 & 12 & 8 & 0.846 & 0.793 & 0.859 & 0.923\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 %=============================================================
@@ -1324,9 +1351,8 @@ scales as \(h\) and shrinks by \(0.39\%\) and \(0.20\%\) under the replacement,
 which the check measures directly. All of these are pure common-mode factors: they
 multiply the three
 branches alike, so no branch-to-branch ratio, ranking or cycle-mean comparison in
-the paper depends on the choice, and the largest of them, \(0.78\%\), is nearly an
-order of magnitude
-below the smallest grid effect the paper discusses (\(5.4\)--\(7.3\%\)). Secs.~S4.7 and
+the paper depends on the choice, and the largest of them, \(0.78\%\), is about seven times smaller than
+the smallest grid effect the paper discusses (\(5.4\)--\(7.3\%\)). Secs.~S4.7 and
 S4.8 keep \(h=1/(N-1)\), which is the spacing of the arrays they actually
 process, and all frequency, viscosity and layer-thickness statements keep
 \(\Delta x=1/N\).
@@ -1352,7 +1378,7 @@ directly: the eight-bin mean is \(1.19344\times10^{-2}\) against
 \(1.19342\times10^{-2}\) for \(B_1\), \(1.440818\times10^{-2}\) against
 \(1.440819\times10^{-2}\) for \(B_2\) and \(1.16906\times10^{-2}\) against
 \(1.16901\times10^{-2}\) for \(B_3\), i.e.\ differences of \(+0.0017\%\),
-\(-8\times10^{-6}\%\) and \(+0.0039\%\). The phase quadrature is adequate
+\(-6.9\times10^{-5}\%\) and \(+0.0043\%\). The phase quadrature is adequate
 for the dissipation of all three controls, which is what the harmonic budget of the
 next subsubsection requires: no more than \(4\times10^{-5}\) of the actuation energy
 of any branch sits above the fourth temporal harmonic. What that budget guarantees
@@ -1364,10 +1390,10 @@ the self-product of the fourth harmonic at \(8\omega_1\), which with eight phase
 folds back onto the mean. The reported cycle-mean dissipation is therefore the
 direct accumulation over the time steps, and the eight-bin reconstruction is kept
 only as the cross-check quoted above, whose three discrepancies stay below
-\(0.004\%\). The lid power behaves differently,
-because it is a product of two quantities that both vary within a phase bin: the
+\(0.005\%\). The lid power behaves differently,
+because it is a product of two quantities that both vary within a phase bin: for the lid power \(\overline{P}_{\mathrm{lid}}\), the
 same eight-bin reconstruction is \(0.14\%\), \(5.5\%\) and \(3.9\%\) below the
-step-by-step accumulator for \(B_1\), \(B_2\) and \(B_3\). Main Table~4
+step-by-step accumulator for \(B_1\), \(B_2\) and \(B_3\). Main Table~6
 quotes the accumulator for \(\overline P_{\mathrm{lid}}\) and the eight-bin value is
 used only as a cross-check (Sec.~S4.8). The half-spread
 \(A_\varepsilon\) quoted in the table is the amplitude of \(\varepsilon(t)\) over
@@ -1422,9 +1448,13 @@ of the solver; the same convention gives \(0.42\) and \(0.65\) for \(B_1\) and
 \(B_3\). All the transfers reported here are norm-matched, not
 peak-matched.
 
-Each branch is represented by a single realization: the full \(B_1\) Fourier
-series, \(B_2\) seed 5 (\(f_t=0.998\)) and \(B_3\) seed 0 (\(f_t=0.448\)). The
-identification campaign recovers several members per class (Secs.~S2.3 and S3.1),
+Each branch is represented by a single realization exported from the archived
+\texttt{campaign\_audit} cell at \((Re=500, E^\ast=0.25)\): the full \(B_1\) Fourier
+series, \(B_2\) seed 5 (\(f_t=0.998\)) and \(B_3\) seed 0 (\(f_t=0.448\)); note
+that the separate ten-seed sensitivity run in Table~\ref{tab:s2_ten_seeds} yielded
+slightly different modal fractions (\(f_t=0.995\) and \(0.438\)) for the
+corresponding seed indices. The identification campaign recovers several members
+per class (Secs.~S2.3 and S3.1),
 and the within-class spreads reported there are the reason the rows are labelled
 with their seeds. They are not averaged here, and the table rows are to be read as
 typical members, not as class means.
@@ -1517,7 +1547,7 @@ as sampling noise. The cycle mean of the dissipation rises by
 \(+5.40\%\) (\(B_1\)), \(+7.33\%\) (\(B_2\)) and \(+7.08\%\) (\(B_3\)); the
 mean-field part by \(+5.29\%\), \(+9.70\%\) and \(+4.45\%\); the fluctuating part by
 \(+11.02\%\), \(+7.15\%\) and \(+9.36\%\). The three fluctuating shares move by
-\(+0.10\), \(-0.20\) and \(+1.06\) percentage points, which is the sense in which
+\(+0.10\), \(-0.20\) and \(+1.06\) percentage points (\(N=512\) minus \(N=256\)), which is the sense in which
 the Jensen decomposition of Main Sec.~6.2 is grid-robust: refining the lattice
 changes the total cost of a branch by several per cent and its \emph{composition}
 by about one. The cycle-mean kinetic energy rises by \(+2.1\%\), \(+4.6\%\) and
@@ -1975,7 +2005,7 @@ quoted as measured.
 \emph{Phase quadrature.} The eight stored phase fields provide adequate quadrature
 for the dissipation of all three controls: the eight-bin reconstruction of
 \(\overline D\) differs from the direct accumulation over the sampled record by
-\(+0.0017\%\), \(-8\times10^{-6}\%\) and \(+0.0039\%\) for \(B_1\), \(B_2\) and
+\(+0.0017\%\), \(-6.9\times10^{-5}\%\) and \(+0.0043\%\) for \(B_1\), \(B_2\) and
 \(B_3\) (Sec.~S4.5). The reason is the harmonic content of the actuation rather than
 the density of the record: the eight bins integrate the harmonics one to four of the
 imposed lid signal exactly, and the harmonics above the fourth hold less than
@@ -1998,7 +2028,7 @@ estimators; the grid refinement of Sec.~S4.5 halves the recovered-velocity
 residual itself, which is the part the main text reports. This is why the main text presents \(\overline P_{\mathrm{lid}}=\overline D\) as
 an energetic verification with an explicit estimator uncertainty, and why the
 conclusions rest on the composition of the budget---the cycle mean is \(1.02\),
-\(2.16\) and \(14.18\) times the mean-field dissipation for \(B_1\), \(B_2\) and
+\(14.18\) and \(2.16\) times the mean-field dissipation for \(B_1\), \(B_2\) and
 \(B_3\)---rather than on the third significant digit of any single number.
 
 \clearpage
