@@ -629,7 +629,7 @@ def capture(case, N, forcing, capture_periods, force=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", choices=sorted(CASE_FILES), required=True)
-    ap.add_argument("--N", type=int, choices=[256, 512], default=256)
+    ap.add_argument("--N", type=int, choices=[128, 256, 512], default=256)
     ap.add_argument("--forcing", choices=["hold", "exact"], default="hold")
     ap.add_argument("--capture-periods", type=int,
                     default=DEFAULT_CAPTURE_PERIODS)

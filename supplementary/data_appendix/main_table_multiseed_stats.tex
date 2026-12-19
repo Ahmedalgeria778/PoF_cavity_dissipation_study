@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Multi-seed MRT-LBM validation statistics across $19$ independent PINN commands under the pre-registered D2 protocol ($Re=500, E^\ast=0.25, N=256$, $32$ captured periods), classified consistently under the manuscript's $2\times$ modal-dominance rule ($B_1$: $f_2>2f_t, f_t<0.1$; $B_2$: $f_t>2f_2$; $B_3$: neither, split into mixed $B_{3a}$ with $f_t\in[0.448,0.637]$ and $k=2$-dominant modulated $B_{3b}$ with $f_t=0.229$). Confidence intervals (95\% CI) are computed via command-level bootstrap ($10\,000$ resamples). Under this consistent rule, all $7$ $B_2$ realizations are hydrodynamically pure (CV $=0.68\%$), and the borderline mixed command ($f_t=0.637, f_2=0.343$, originally labeled \texttt{B3\_mixed} in the campaign audit) joins $B_{3a}$ ($n=3$). Pairwise bootstrap differences confirm $\overline{D}_{B_2}>\overline{D}_{B_1}$ ($+2.93\times10^{-3}$, 95\% CI $[+2.66,+3.20]\times10^{-3}$) and $\overline{D}_{B_2}>\overline{D}_{B_{3a}}$ ($+2.51\times10^{-3}$, 95\% CI $[+1.97,+2.84]\times10^{-3}$), both with $P(\Delta>0)=100\%$, whereas $\overline{D}_{B_{3a}}-\overline{D}_{B_1}$ spans zero ($[-0.05,+0.97]\times10^{-3}$).}
+\label{tab:multiseed_stats}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Branch group & $n$ & $\overline{D}$ (mean $\pm$ SD) & CV (\%) & 95\% CI ($\overline{D}$) & $\Phi_f$ (\%) & $J$ & $R_{\mathrm{St}}$ & Lid/Core (\%) & Lid $D_f$ (\%) & Bal.\ res.\ (\%) \\
+\midrule
+$B_1$ ($f_2>2f_t, f_t<0.1$) & 8 & $( 1.156 \pm 0.041 )\times 10^{-2}$ & 3.56 & $[1.130,\,1.182]\times 10^{-2}$ & $4.8\pm4.9$ & 1.05 & $1.527\pm0.341$ & 64.1/27.8 & 67.4 & [-3.12, -2.65] \\
+$B_2$ ($f_t>2f_2$, pure) & 7 & $( 1.449 \pm 0.010 )\times 10^{-2}$ & 0.68 & $[1.443,\,1.456]\times 10^{-2}$ & $91.5\pm1.0$ & 11.88 & $0.954\pm0.004$ & 92.3/5.5 & 93.8 & [-0.63, -0.60] \\
+$B_{3a}$ (mixed, $f_t\in[0.45,0.64]$) & 3 & $( 1.198 \pm 0.048 )\times 10^{-2}$ & 4.05 & $[1.169,\,1.254]\times 10^{-2}$ & $59.2\pm9.7$ & 2.57 & $0.978\pm0.010$ & 77.5/9.6 & 94.3 & [-0.47, -0.39] \\
+$B_{3b}$ ($k=2$-dom.\ mod.) & 1 & $1.127\times 10^{-2}$ & --- & --- & 39.9 & 1.67 & 1.377 & 74.4/20.4 & 68.2 & -1.32 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

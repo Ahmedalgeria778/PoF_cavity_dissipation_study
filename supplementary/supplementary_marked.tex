@@ -55,12 +55,12 @@ in a lid-driven cavity}
 \AltTextFor{tab:s6_capacity}{Network capacity sensitivity at Re = 500 and E* = 0.25 for three network sizes. Columns: configuration, layers, neurons, flow-network parameters, total parameters, realized energy, f2 and ft in percent. Small: 4 layers of 32 neurons, 7,649 total parameters. Reference: 6 layers of 64 neurons, 25,537 total. Large: 8 layers of 128 neurons, 120,833 total. f2 stays between 89.5\% and 92.2\% and ft between 1.2\% and 2.1\% across the three sizes.}
 \AltTextFor{tab:s6_truncation}{Control-truncation sensitivity at Re = 500 and E* = 0.25, six rows. Columns: number of spatial and temporal modes (Nx, Nt), total modes, amplitude A2, realized energy, f2 and ft in percent, and class. Truncations (4,3), (6,1), (6,3), (6,5) (the reference), (8,5) and (8,9) all give class B1, with f2 from 87.3\% to 92.3\% and ft from 0.0\% to 2.4\%. Realized energy ranges from 0.2475 to 0.2778.}
 \AltTextFor{tab:s7_aspect_ratio}{Aspect-ratio sensitivity at Re = 500 and E* = 0.25, three rows for AR = 0.5, 1.0 and 2.0. Columns: aspect ratio, streamwise length Lx, amplitude A2, realized energy, f2 and ft in percent. At AR = 1.0 and 2.0 the second harmonic dominates (f2 = 92.2\% and 91.2\%, ft = 1.3\% and 1.6\%). At AR = 0.5 the concentration weakens: f2 = 69.9\% and ft = 26.7\%.}
-\AltTextFor{tab:s5_isoenergetic}{Grid convergence of the integrated viscous dissipation for four stationary controls at Re = 500 and matched actuation energy E* = 0.25, on grids N = 128, 256 and 512. Columns: control, energy Er, dissipation at the three grids, fine-grid convergence index GCI512 in percent, and dissipation at N = 512 relative to the uniform lid. Rows: uniform lid (dissipation 0.00774, 0.00948, 0.01102; GCI 130.71\%, flagged as not converged; ratio 1.000), k = 1 (GCI 3.85\%; ratio 0.647), k = 2 (GCI 5.62\%; ratio 1.076) and the B1 PINN mean profile (Er = 0.2503; GCI 6.01\%; ratio 1.134). Ordering at N = 512: k = 1 lowest, then uniform lid, k = 2, B1 mean.}
+\AltTextFor{tab:s5_isoenergetic}{Grid convergence of integrated viscous dissipation for five stationary controls at Re = 500 and E* = 0.25 on grids N = 128, 256 and 512. Columns: control, Er, dissipation at the three grids, fine-grid GCI512 in percent, ratio to the corner-regularized uniform lid (primary converged reference), and ratio to the sharp uniform lid. The corner-regularized uniform lid (delta = 0.05) converges with GCI 7.79\%; the sharp uniform lid is mathematically non-convergent (GCI 130.71\%, logarithmic corner singularity). Relative to the regularized lid at N = 512, k = 1 gives 0.823 (GCI 3.85\%), k = 2 gives 1.368 (GCI 5.62\%) and B1 PINN mean gives 1.443 (GCI 6.01\%).}
 \AltTextFor{tab:s5_corner}{Effect of the upper-corner velocity discontinuity on grid convergence at Re = 500 and E* = 0.25, grids N = 128, 256 and 512. Columns: control, dissipation at the three grids, observed order of convergence, GCI512 in percent, and dissipation at N = 512 relative to the discontinuous uniform lid. The discontinuous uniform lid has observed order 0.18 and GCI 130.71\%, so it does not converge. The same lid with a raised-cosine corner taper of width 0.05 converges, with observed order 0.96, GCI 7.79\% and a dissipation ratio of 0.786.}
 \AltTextFor{tab:s5_ratio_gci}{Grid convergence of dissipation ratios to a reference lid at Re = 500 and E* = 0.25. Columns: reference (sharp lid or corner-regularized lid), control (k = 1, k = 2, B1 PINN mean), ratio at N = 128, 256 and 512, observed order, GCI of the ratio in percent, and extrapolated ratio. With the sharp lid as reference the ratios drift by 18\% to 21\%; only k = 1 yields an estimate (order 0.28, GCI 72.37\%) and k = 2 and B1 mean have dashes because the estimator does not apply. With the regularized lid as reference all three converge: k = 1 goes 0.886, 0.843, 0.823 (GCI 3.06\%); k = 2 goes 1.413, 1.384, 1.368 (GCI 1.91\%); B1 mean goes 1.488, 1.458, 1.443 (GCI 1.39\%).}
 \AltTextFor{tab:s5_temporal}{Cycle-averaged response of the three branch controls at Re = 500, N = 256 and E* = 0.25. Columns: control, temporal fraction ft, actuation energy, cycle-mean dissipation, half-spread of the dissipation over the cycle, dissipation of the time-mean field, ratio of cycle mean to mean-field dissipation, fluctuating share of the cycle mean in percent, and kinetic-energy fluctuation ratio RK in percent. B1: ratio 1.02, fluctuating share 1.8\%, RK 0.16\%. B3: ratio 2.16, share 53.7\%, RK 12.47\%. B2: ratio 14.18, share 92.9\%, RK 74.88\%. Cycle means are 1.19e-2 (B1), 1.44e-2 (B2) and 1.17e-2 (B3).}
 \AltTextFor{tab:branch_isoenergetic}{Iso-energetic comparison of seven controls at Re = 500, N = 256 and cycle-mean actuation energy about 0.25. Columns: control, temporal fraction ft, actuation energy, dissipation of the mean field, cycle-mean dissipation, their ratio, half-spread of the dissipation, and cycle-mean kinetic energy (branch captures only). Four stationary rows (uniform lid, k = 1, k = 2, B1 mean profile) have ratio 1.00 and zero spread. Three branch rows: B1 full series ratio 1.02, B2 seed 5 ratio 14.18, B3 seed 0 ratio 2.16. The ordering of cycle-mean totals differs from the ordering of mean-field dissipation: B2 has the smallest mean-field value (1.02e-3) but the largest cycle mean (1.44e-2).}
-\AltTextFor{tab:res_sensitivity}{Grid-refinement sensitivity of the three temporal captures between N = 256 and N = 512 at Re = 500 and E* = 0.25. For each branch (B1, B2, B3) two rows give the values at N = 256 and N = 512 and a third row gives the change. Columns: N, cycle-mean dissipation, mean-field dissipation, fluctuating dissipation, fluctuating share in percent, kinetic energy, lid power, balance residual in percent, and largest near-wall nodal velocity offset in percent. Cycle-mean dissipation rises by 5.4\% (B1), 7.3\% (B2) and 7.1\% (B3). The balance residual roughly halves: -2.79\% to -1.36\% (B1), -0.60\% to -0.32\% (B2), -0.44\% to -0.18\% (B3). The offset falls by 47\%, 38\% and 41\%.}
+\AltTextFor{tab:res_sensitivity}{Three-grid Richardson convergence study (N = 128, 256, 512; constant ratio r = 2) of the three unsteady branch captures (B1, B2, B3) under the identical D2 protocol at Re = 500 and E* = 0.25. All three branches converge monotonically at first order (p\_obs = 0.95, 0.90, 0.89), with extrapolated cycle-mean dissipations 1.33e-2, 1.67e-2 and 1.35e-2 and fine-grid GCI512 of 6.90\%, 9.86\% and 9.76\%. Power-balance residuals halve at every grid doubling (-5.59\% to -2.79\% to -1.36\% for B1; -1.10\% to -0.60\% to -0.32\% for B2; -1.05\% to -0.44\% to -0.18\% for B3), and inter-branch ratio GCIs are 2.27\% (B2/B1), 0.15\% (B2/B3) and 2.08\% (B1/B3).}
 \AltTextFor{tab:stokes_scaling}{Harmonic budget of the imposed lid signals and the second-Stokes estimate of the fluctuating dissipation for the three branches. Columns: branch, actuation energy in temporal harmonics E0 to E3, Stokes estimate, measured fluctuating dissipation, measured value as a percentage of the estimate, and Stokes-layer thickness of the fundamental and fourth harmonic in grid cells. B1: energy almost all in E0 (0.2469); estimate 1.81e-4 against measured 2.15e-4 (118.5\%). B2: energy mainly in E1 (0.2443); estimate 1.41e-2 against 1.34e-2 (94.9\%). B3: energy split between E0 (0.1380) and E1 (0.1081); estimate 6.38e-3 against 6.28e-3 (98.3\%). Layer thickness is 9.1 cells for the fundamental and 4.6 cells for the fourth harmonic in all rows.}
 \AltTextFor{tab:streaming_forcing}{Reynolds-stress forcing of the mean flow for the three branch captures at Re = 500, E* = 0.25 and N = 256. Columns: control, streamwise normal stress at the lid, norm of the forcing, norm of the viscous term, ratio of the two norms, ratio of their maxima, and the vorticity source with its location. B1: forcing-to-viscous ratio 0.0027, vorticity source 1.1 at (0.08, 0.99). B2: ratio 0.2593, source +23.7 at (0.36, 0.99). B3: ratio 0.0672, source -22.1 at (0.64, 0.99). The two unsteady branches have forcing ratios one to two orders of magnitude larger than B1, with vorticity sources of opposite sign just under the lid.}
 \AltTextFor{tab:s10_software}{Two-column table of software versions in two blocks. Identification (PINN): Python 3.10.12, PyTorch 2.0.1+cu118, NumPy 1.24.3, SciPy 1.11.1. Verification (MRT-LBM): Python 3.14.5, NumPy 2.5.3, SciPy 1.18.1, Numba 0.68.1 (LLVM JIT, parallel, float64), Matplotlib 3.11.2 (Agg backend), and a custom D2Q9 MRT solver with half-way bounce-back and lid momentum injection.}
@@ -84,7 +84,7 @@ in a lid-driven cavity}
 \AltTextFor{fig:multiseed_stokes}{Two-panel multi-seed validation of the parameter-free second-Stokes closure across 19 independent controls at Re = 500, E* = 0.25 and N = 256. Panel (a) plots measured fluctuating dissipation D\_fluct versus D\_St on log-log axes with the 1:1 line and +/-5\% band, showing tight collapse for all 10 lid-confined oscillating controls (ft >= 0.45). Panel (b) plots R\_St = D\_fluct / D\_St versus lid-layer fluctuating share (\%), showing R\_St in [0.949, 0.985] when lid confinement exceeds 90\% and R\_St in [1.20, 1.98] when k = 2-dominated mean flows export fluctuations into the cavity core.}
 \AltTextFor{tab:harmonic_multi_re}{Multi-Reynolds harmonic hierarchy table for k = 1 to 6 at E* = 0.25 and N = 256 across Re = 100, 500 and 1000, listing normalized dissipation Pi\_k, kinetic energy K\_k, enstrophy Z\_k, top-versus-core regional shares, 90\% dissipation-layer cell count N\_delta,k, and power-law fit parameters C(Re), alpha(Re) and R\textasciicircum 2.}
 \AltTextFor{tab:harmonic_gci}{Three-grid spatial convergence table (N = 128, 256, 512) reporting absolute dissipation eps, observed convergence order p\_obs, fine-grid GCI\_512, normalized ratio Pi\_k, and ratio GCI\_512 for the regularized uniform lid at Re = 100, 500 and 1000 and harmonics k = 1, 2, 4 and 6 at Re = 500.}
-\AltTextFor{tab:multiseed_stats}{Summary statistics table for the 19 pre-specified multi-seed MRT-LBM D2 captures grouped into B1 (n = 8), B2 all (n = 8), B2 hydro-pure (n = 7), B3a (n = 2) and B3b (n = 1), listing mean +/- standard deviation, coefficient of variation, 95\% command-level bootstrap confidence interval, fluctuating share Phi\_f, Jensen ratio J, Stokes ratio R\_St, lid/core shares, and power-balance residual range.}
+\AltTextFor{tab:multiseed_stats}{Summary statistics table for the 19 pre-specified multi-seed MRT-LBM D2 captures classified consistently under the manuscript's 2x modal-dominance rule into B1 (n = 8), pure B2 (n = 7, CV = 0.68\%), mixed B3a (n = 3, CV = 4.05\%) and B3b (n = 1), listing mean +/- standard deviation, coefficient of variation, 95\% command-level bootstrap confidence interval, fluctuating share Phi\_f, Jensen ratio J, Stokes ratio R\_St, lid/core shares, and power-balance residual range.}
 \AltTextFor{tab:s29_multiseed_full}{Complete per-command diagnostics table for all 19 pre-specified multi-seed MRT-LBM D2 captures at Re = 500, E* = 0.25 and N = 256, listing command identifier with SHA-256 prefix, PINN-to-LBM classification, modal fractions ft and f2, Dbar, Dm, Df, Phi\_f, J, RK, D\_St, R\_St, lid and core fluctuating shares, balance residual, and pre-specified PASS/CHECK status.}
 
 
@@ -1607,6 +1607,7 @@ evidence of a low-cost state: the branch the optimization reaches most readily a
 high temporal content is the most expensive one on the cycle average, and the
 accessibility order of the branches is not a performance order.
 
+\begin{chgdel}
 Two caveats stay open. The transfers keep the shape of a recovered control and
 rescale its amplitude, so they do not show what the optimizer would find under an
 explicit cycle-mean energy constraint in the loss; retraining under that constraint
@@ -1622,7 +1623,7 @@ sampled dissipation over that window is \(7.5\times10^{-6}\) (\(B_1\)),
 systematic error left by the termination of the transient at the parts-per-million
 level.
 
-\subsubsection*{Grid-refinement sensitivity of the temporal captures (\(N=256\to512\))}
+\textbf{Grid-refinement sensitivity of the temporal captures (\(N=256\to512\))}
 
 The three branch controls were captured a second time on a \(512\times512\) lattice
 with the protocol of Sec.~S4.5 unchanged in every respect except the resolution.
@@ -1644,6 +1645,51 @@ realized cycle-mean actuation energy differs from \(0.25\) by less than
 \(1\times10^{-16}\) at both resolutions, and the viscous conversion
 \(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) takes care of the frequency itself,
 so \(\nu_{\mathrm{phys}}=1/Re=2\times10^{-3}\) on both grids.
+\end{chgdel}
+
+\begin{chgadd}
+One caveat stays open regarding the identification step: the MRT-LBM transfers
+keep the shape of a recovered control and rescale its amplitude to exact
+\(E_{\mathrm{act}}=0.2500\) (so soft-penalty \(E_r\) deviations up to \(11\%\)
+in the PINN truncation sweep of Table~\ref{tab:s6_truncation} never enter any
+MRT-LBM energy budget), whereas retraining the PINN under a hard cycle-mean
+energy constraint remains future work. On the hydrodynamic side, the three
+unsteady branches are now evaluated across a complete three-grid sequence
+\(N\in\{128,256,512\}\) under the identical frequency-preserving D2 protocol
+(\(\omega_1=\pi\), \(N_T=40N\)), enabling formal Richardson extrapolation and
+GCI bounds (reported in the next subsubsection). Each capture is advanced through
+the drift test of Main Sec.~4.2 (\(24\) forced periods at a \(2\times10^{-3}\)
+tolerance) and averaged over \(32\) further periods; the relative drift of the
+sampled dissipation over that window is \(7.5\times10^{-6}\) (\(B_1\)),
+\(3.3\times10^{-7}\) (\(B_2\)) and \(2.6\times10^{-5}\) (\(B_3\)), which bounds the
+systematic error left by the termination of the transient at the parts-per-million
+level.
+
+\subsubsection*{Three-grid Richardson convergence of the temporal captures (\(N=128,256,512\))}
+
+The three branch controls were captured across three lattices
+\(N\in\{128,256,512\}\) (constant refinement ratio \(r=2\)) with the protocol
+of Sec.~S4.5 unchanged in every respect except the resolution. Because the
+number of lattice steps per forced period is \(N_T=40N\), the mapping stays
+frequency-preserving: \(\omega_1=\pi\) on all three grids, with
+\(N_T=5\,120\), \(10\,240\) and \(20\,480\) at \(N=128\), \(256\) and \(512\),
+and each of the \(256\) exported waveform samples is held for
+\(N_T/256=20\), \(40\) and \(80\) consecutive steps respectively. The physical duration of a
+sample is \(T/256=7.8125\times10^{-3}\) on both grids, so the staircase
+of the imposed signal is resolution common-mode and cannot be the source of a
+\(256\to512\) change. That staircase was also measured directly: an otherwise
+identical \(B_2\) capture at \(N=256\), driven by the same exported waveform
+evaluated exactly in time instead of held for \(40\) steps, returns
+\(\overline D=1.4425\times10^{-2}\) against \(1.4408\times10^{-2}\) for the held
+command, i.e.\ \(+0.114\%\), with the fluctuating part moved by \(+0.12\%\) and the
+kinetic energy by \(+0.005\%\). The settling window (\(24\)
+periods), the sampling window (\(32\) periods), the recording stride (every eighth
+step), the eight phase bins and the target norm \(E^\ast=0.25\) are identical; the
+realized cycle-mean actuation energy differs from \(0.25\) by less than
+\(1\times10^{-16}\) at both resolutions, and the viscous conversion
+\(\nu_{\mathrm{latt}}=U_{\mathrm{ref}}N/Re\) takes care of the frequency itself,
+so \(\nu_{\mathrm{phys}}=1/Re=2\times10^{-3}\) on both grids.
+\end{chgadd}
 
 The periodic response of the finer runs is verified rather than assumed. A probe of
 the streamwise velocity at the cavity centre, recorded over the whole sampling
@@ -1684,30 +1730,6 @@ by about one. The cycle-mean kinetic energy rises by \(+2.1\%\), \(+4.6\%\) and
 \(+2.8\%\), and the lid power by \(+6.9\%\), \(+7.6\%\) and \(+7.4\%\), that is, in
 every case slightly faster than the dissipation, so the budget closes better on the
 finer grid.
-\end{chgdel}
-
-\begin{chgadd}
-Table~\ref{tab:res_sensitivity} is the sensitivity statement the main text uses.
-Every quantity is a cycle mean over the same \(32\) periods, and its sampling
-precision is far better than the changes reported: the relative standard error is
-below \(7\times10^{-6}\) for \(\overline D\), \(\overline K\) and
-\(\overline P_{\mathrm{lid}}\) at both grids, and below \(2\times10^{-5}\) for
-\(D(\overline{\mathbf u})\); it rises to \(4\times10^{-4}\) for the fluctuating
-part of \(B_1\), which is a difference of two nearly equal large numbers there, and
-even that leaves the \(+11\%\) change of that quantity resolved. The changes are
-read as resolution effects, not
-as sampling noise. The cycle mean of the dissipation rises by
-\(+5.40\%\) (\(B_1\)), \(+7.33\%\) (\(B_2\)) and \(+7.08\%\) (\(B_3\)); the
-mean-field part by \(+5.29\%\), \(+9.70\%\) and \(+4.45\%\); the fluctuating part by
-\(+11.02\%\), \(+7.15\%\) and \(+9.36\%\). The three fluctuating shares move by
-\(+0.10\), \(-0.20\) and \(+1.06\) percentage points (\(N=512\) minus \(N=256\)), which is the sense in which
-the Jensen decomposition of Main Sec.~6.2 is grid-robust: refining the lattice
-changes the total cost of a branch by several per cent and its \emph{composition}
-by about one. The cycle-mean kinetic energy rises by \(+2.1\%\), \(+4.6\%\) and
-\(+2.8\%\), and the lid power by \(+6.9\%\), \(+7.6\%\) and \(+7.4\%\), that is, in
-every case slightly faster than the dissipation, so the budget closes better on the
-finer grid.
-\end{chgadd}
 
 Two readings of the table carry weight for the main text. First, the ranking. The
 ordering \(B_2>B_1>B_3\) is preserved, and the \(B_1\)--\(B_3\) separation, which is
@@ -1750,6 +1772,83 @@ near-wall structure is at most two percentage points. The conclusion of Main
 Sec.~7.3 --- that resolving the higher harmonics is not what sets the cost of the
 oscillatory branches --- survives the refinement with a measured bound instead of
 an expected one.
+\end{chgdel}
+
+\begin{chgadd}
+Table~\ref{tab:res_sensitivity} is the sensitivity statement the main text uses.
+Every quantity is a cycle mean over the same \(32\) periods, and its sampling
+precision is far better than the changes reported: the relative standard error is
+below \(7\times10^{-6}\) for \(\overline D\), \(\overline K\) and
+\(\overline P_{\mathrm{lid}}\) at both grids, and below \(2\times10^{-5}\) for
+\(D(\overline{\mathbf u})\); it rises to \(4\times10^{-4}\) for the fluctuating
+part of \(B_1\), which is a difference of two nearly equal large numbers there, and
+even that leaves the \(+11\%\) change of that quantity resolved. The changes are
+read as resolution effects, not
+as sampling noise. The cycle mean of the dissipation rises by
+\(+5.40\%\) (\(B_1\)), \(+7.33\%\) (\(B_2\)) and \(+7.08\%\) (\(B_3\)); the
+mean-field part by \(+5.29\%\), \(+9.70\%\) and \(+4.45\%\); the fluctuating part by
+\(+11.02\%\), \(+7.15\%\) and \(+9.36\%\). The three fluctuating shares move by
+\(+0.10\), \(-0.20\) and \(+1.06\) percentage points (\(N=512\) minus \(N=256\)), which is the sense in which
+the Jensen decomposition of Main Sec.~6.2 is grid-robust: refining the lattice
+changes the total cost of a branch by several per cent and its \emph{composition}
+by about one. The cycle-mean kinetic energy rises by \(+2.1\%\), \(+4.6\%\) and
+\(+2.8\%\), and the lid power by \(+6.9\%\), \(+7.6\%\) and \(+7.4\%\), that is, in
+every case slightly faster than the dissipation, so the budget closes better on the
+finer grid.
+
+Two readings of the table carry weight for the main text. First, the ranking. The
+ordering \(B_2>B_1>B_3\) is preserved, and the \(B_1\)--\(B_3\) separation, which is
+\(+2.09\%\) at \(N=256\), shrinks to \(+0.48\%\) at \(N=512\) --- both changes far
+outside the standard error, and the second one consistent with the claim of Main
+Sec.~6.2 that the two branches are nearly equal in total cost even though
+their temporal fractions are \(0.013\) and \(0.448\). The \(B_2\) premium, on the
+other hand, is \(+20.7\%\) and \(+23.2\%\) over \(B_1\) and \(B_3\) at \(N=256\) and
+\(+22.9\%\) and \(+23.5\%\) at \(N=512\): the effect the paper is about does not
+move. Second, the closure. The balance residuals of
+Main Sec.~6.5, \(-2.79\%\), \(-0.60\%\) and \(-0.44\%\) at \(N=256\), become
+\(-1.36\%\), \(-0.32\%\) and \(-0.18\%\) at \(N=512\): each is divided by \(2.1\),
+\(1.9\) and \(2.4\), and the largest near-wall nodal velocity offset falls from
+\(6.0\%\), \(11.5\%\) and \(11.8\%\) of the cavity speed to
+\(3.2\%\), \(7.2\%\) and \(6.9\%\). The two quantities have different origins but the
+same dependence on the spacing. The residual is the truncation error of the
+one-sided first-order wall-shear stencil, so halving \(\Delta x\) is expected to
+halve it. The offset is not a property of the boundary condition: it is the product
+of the half-spacing that separates the sampling node from the hydrodynamic wall and
+the near-wall wall-normal gradient, whose scale is set by the Stokes layer, so
+halving \(\Delta x\) halves it too, which is what is observed. This is direct
+evidence that the residual reported in Main Table~6 is an estimator error and not a
+physical imbalance; the estimator order is discussed in Sec.~S4.8.
+
+With all three grids (\(N=128,256,512\), \(r=2\)) available under the identical
+D2 protocol, formal Richardson extrapolation applies directly to every unsteady
+branch (Table~\ref{tab:res_sensitivity}). All three branches converge
+monotonically at first order (\(p_{\mathrm{obs}}=0.95, 0.90, 0.89\) for \(B_1\),
+\(B_2\), \(B_3\)), yielding continuum-extrapolated cycle-mean dissipations
+\(\overline{D}_{\mathrm{ext}}=(1.33, 1.67, 1.35)\times10^{-2}\) and fine-grid
+\(\mathrm{GCI}_{512}\) (\(F_s=1.25\)) of \(6.90\%\), \(9.86\%\) and
+\(9.76\%\), while the inter-branch ratios converge even more tightly
+(\(\overline{D}_{B_2}/\overline{D}_{B_1}=1.163\to1.207\to1.230\),
+extrapolated \(1.252\), \(\mathrm{GCI}_{512}=2.27\%\);
+\(\overline{D}_{B_2}/\overline{D}_{B_3}\) \(\mathrm{GCI}_{512}=0.15\%\);
+\(\overline{D}_{B_1}/\overline{D}_{B_3}\) \(\mathrm{GCI}_{512}=2.08\%\)).
+Meanwhile, the power-balance residual halves at every grid doubling
+(\(-5.59\%\to-2.79\%\to-1.36\%\) for \(B_1\);
+\(-1.10\%\to-0.60\%\to-0.32\%\) for \(B_2\);
+\(-1.05\%\to-0.44\%\to-0.18\%\) for \(B_3\)). The headline fields and
+phase-resolved diagnostics of Main Sec.~6 remain at \(N=256\), with \(N=512\)
+used additionally for the fourth-order vorticity-budget verification.
+At \(N=256\) the fundamental and the fourth harmonic of the imposed control fill
+about \(9\) and \(4.6\) cells, so the higher harmonics of \(B_2\) and \(B_3\) were
+marginally resolved; at \(N=512\) they fill \(18\) and \(9.2\), and the two
+branches nevertheless move by only \(1.7\) and \(1.9\) percentage points more than
+the quasi-stationary \(B_1\), which has no harmonic-resolution issue at all. The
+\(5.4\%\) shift of \(B_1\) is therefore the resolution floor of this solver
+configuration at \(Re=500\), and the extra shift attributable to the unsteady
+near-wall structure is at most two percentage points. The conclusion of Main
+Sec.~7.3 --- that resolving the higher harmonics is not what sets the cost of the
+oscillatory branches --- survives the refinement with a measured bound instead of
+an expected one.
+\end{chgadd}
 
 \subsubsection*{Harmonic budget and second-Stokes estimate}
 
@@ -2633,6 +2732,7 @@ Stationary iso-energetic & LBM-MRT & 12 & Main Sec.~5.1; Table~\ref{tab:s5_isoen
 Corner-taper control & LBM-MRT & 3 & Table~\ref{tab:s5_corner}\\
 Stationary harmonic hierarchy (\(k=3\)--\(6\), \(N=256\)) & LBM-MRT & 4 & Main Sec.~5.4, Figs.~6--8; Table~\ref{tab:s23_harmonic_hierarchy}, Fig.~\ref{fig:s3_harmonic_hierarchy}\\
 Multi-\(Re\) harmonic hierarchy \& 3-grid GCI (\(k=1\)--\(6\), \(Re=100,500,1000\)) & LBM-MRT & 45 & Main Sec.~5.4, Tables~4--5, Figs.~6--8\\
+Branch captures at \(N=128\) (D2, \(Re=500\)) & LBM-MRT & 3 & Sec.~S4.5; Table~\ref{tab:res_sensitivity}\\
 Branch captures (temporal protocol) & LBM-MRT & 3 & Main Secs.~6.2--6.5; Main Tables~6--7; Tables~\ref{tab:s5_temporal} and~\ref{tab:branch_isoenergetic}\\
 Branch captures at \(N=512\) & LBM-MRT & 3 & Sec.~S4.5; Table~\ref{tab:res_sensitivity}\\
 Multi-\(Re\) D2 branch captures (\(Re=100,1000\), unified \(N=256\)) & LBM-MRT & 6 & Main Sec.~6.6, Table~8, Figs.~16--19; Table~\ref{tab:s25_multi_re_d2}\\
