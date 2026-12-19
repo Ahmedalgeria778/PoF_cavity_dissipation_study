@@ -1685,54 +1685,50 @@ To test directly how the cycle-mean decomposition, the flow organization and the
 second-Stokes scaling evolve with Reynolds number under identical forcing, the
 three exported branch waveforms ($B_1$, $B_2$, $B_3$ at $E^\ast=0.25$, $\omega_1=\pi$)
 were evaluated under the exact D2 temporal protocol at $Re=100$ and $Re=1000$
-($N=128$, $24$ warm-up periods followed by $16$ sampled periods). Table~\ref{tab:multi_re_d2}
+on a unified $N=256$ lattice ($24$ warm-up periods followed by $32$ sampled
+periods, identical to the $Re=500$ baseline). Table~\ref{tab:multi_re_d2}
 and Figs.~\ref{fig:multi_re_jensen}--\ref{fig:multi_re_budget} compare the resulting
 budgets, stream-function topologies, velocity profiles and phase-resolved time
-series against the $Re=500$ ($N=256$) baseline.
+series on this common $N=256$ resolution.
 
-Three physical trends emerge across two orders of magnitude in Reynolds number:
+Three physical trends emerge across the decade of Reynolds numbers:
 \begin{enumerate}
 \item \emph{The oscillatory branch remains the most dissipative at every $Re$, while
 the Jensen gap widens sharply at low $Re$.} At $Re=100$, the cycle-mean totals sit
-within $5.5\%$ of one another ($3.64\times10^{-2}$ for $B_2$, $3.52\times10^{-2}$
-for $B_3$ and $3.45\times10^{-2}$ for $B_1$), yet $\overline{D}/D(\overline{\mathbf{u}})$
-reaches $31.2$ for $B_2$ (with $96.8\%$ of the dissipation and $93.2\%$ of the
+within $5.8\%$ of one another ($3.90\times10^{-2}$ for $B_2$, $3.78\times10^{-2}$
+for $B_3$ and $3.69\times10^{-2}$ for $B_1$), yet $\overline{D}/D(\overline{\mathbf{u}})$
+reaches $30.6$ for $B_2$ (with $96.7\%$ of the dissipation and $93.4\%$ of the
 kinetic energy carried by fluctuations), compared with $14.2$ at $Re=500$ and
-$13.2$ at $Re=1000$. The reason is dynamical: steady-streaming rectification of
+$12.6$ at $Re=1000$. The reason is dynamical: steady-streaming rectification of
 the mean flow scales with inertia, so at $Re=100$ the $B_2$ mean recirculation is
-nearly extinguished ($\max|\overline{u}|=0.074$ and $\max|\psi|=0.0087$, against
-$0.142$/$0.0116$ at $Re=500$ and $0.154$/$0.0113$ at $Re=1000$;
-Figs.~\ref{fig:multi_re_topology} and~\ref{fig:multi_re_velocity}), whereas the
-oscillating Stokes layer is thicker ($\delta_1=0.080L$, $10.2$ cells at $N=128$)
-and carries almost the entire energetic load. Conversely, as $Re$ increases from
-$100$ to $1000$, the fluctuating kinetic-energy fraction $R_K$ decreases
-monotonically for both unsteady branches ($93.2\% \to 74.9\% \to 62.9\%$ for $B_2$
-and $26.9\% \to 12.5\% \to 8.2\%$ for $B_3$) as steady streaming strengthens.
+nearly extinguished (Figs.~\ref{fig:multi_re_topology} and~\ref{fig:multi_re_velocity}),
+whereas the oscillating Stokes layer is thick ($\delta_1=0.080L$, $20.4$ cells at
+$N=256$) and carries almost the entire energetic load. Conversely, as $Re$ increases
+from $100$ to $1000$, the fluctuating kinetic-energy fraction $R_K$ decreases
+monotonically for both unsteady branches ($93.4\% \to 74.9\% \to 65.1\%$ for $B_2$
+and $27.4\% \to 12.5\% \to 8.7\%$ for $B_3$) as steady streaming strengthens.
 \item \emph{Second-Stokes scaling tracks the $\nu^{1/2}\propto Re^{-1/2}$ decay
 of the fluctuating cost.} In Fig.~\ref{fig:multi_re_jensen}(b), the measured
 fluctuating dissipation $\overline{D}-D(\overline{\mathbf{u}})$ shifts downward
 with $Re$ in step with $f_t E^\ast\sqrt{\nu\omega_1/2}$. At $Re=100$, where the
-Stokes layer fills $8\%$ of the cavity height, confinement raises the measured
-fluctuating cost slightly above the half-space bound ($111.7\%$ for $B_2$ and
-$116.1\%$ for $B_3$). At $Re=1000$ ($N=128$), the fundamental Stokes layer thins to
-$\delta_1=0.025L$ ($\approx 3.2$ grid cells), so the $N=128$ lattice under-resolves
-the near-wall gradient and recovers $70.1\%$ ($B_2$) and $68.9\%$ ($B_3$) of the
-half-space estimate; the $Re=1000$ numbers at $N=128$ are therefore quoted as
-conservative lower bounds on the fluctuating cost.
+Stokes layer fills $8\%$ of the cavity height, finite-cavity confinement raises
+the measured fluctuating cost modestly above the half-space bound ($121\%$ for
+$B_2$ and $129\%$ for $B_3$). At $Re=1000$ on $N=256$, the fundamental Stokes
+layer ($\delta_1=0.025L$) spans $6.4$ grid cells and recovers $87\%$ ($B_2$) and
+$91\%$ ($B_3$) of the parameter-free half-space estimate.
 \item \emph{Phase-resolved energy exchange and budget closure persist across $Re$.}
 Figure~\ref{fig:multi_re_budget} confirms that the $B_2$ lid power turns negative
 during Stokes-layer spin-down at both $Re=100$ and $Re=1000$, while the
 recovered-velocity power balance $\overline{P}_{\mathrm{lid}}^{\mathrm{rec}}-\overline{D}$
-closes within $-3.2\%$ to $-1.4\%$ at $Re=100$ and $-6.5\%$ to $-0.9\%$ at $Re=1000$
-(the larger $B_1$ residual at $Re=1000$, $N=128$ reflecting the steeper steady
-boundary layer at coarser resolution).
+closes within $-1.65\%$ to $-0.65\%$ at $Re=100$ and $-3.15\%$ to $-0.30\%$ at
+$Re=1000$ on the unified $N=256$ lattice.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
 \caption{Reynolds-number dependence of the cycle-mean energy budget under the D2
-protocol at $E^\ast=0.25$ ($Re=100$ and $Re=1000$ on $N=128$ over $16$ sampled
-periods; $Re=500$ baseline on $N=256$ over $32$ periods from Table~\ref{tab:budget}).
+protocol at $E^\ast=0.25$ on a unified $N=256$ lattice over $32$ sampled periods
+at $Re=100$, $500$ (Table~\ref{tab:budget}) and $1000$.
 $\overline{D}_{\mathrm{fluct}}/\overline{D}_{\mathrm{St}}$ compares the measured
 fluctuating dissipation against the parameter-free second-Stokes estimate
 $f_t E^\ast\sqrt{\nu\omega_1/2}$.}
@@ -1744,17 +1740,17 @@ $f_t E^\ast\sqrt{\nu\omega_1/2}$.}
 \toprule
 $Re$ ($N$) & Br. & $\overline{D}$ & $D(\overline{\mathbf{u}})$ & $\overline{D}/D(\overline{\mathbf{u}})$ & fluct. & $A_\varepsilon$ & $\overline{K}$ & $R_K$ & res. & $\overline{D}_{\mathrm{fluct}}/\overline{D}_{\mathrm{St}}$\\
 \midrule
-$100$ ($128$) & $B_1$ & $3.45\times10^{-2}$ & $3.39\times10^{-2}$ & $1.02$ & $1.9\%$ & $4.9\times10^{-3}$ & $7.76\times10^{-3}$ & $0.47\%$ & $-3.17\%$ & $159.7\%$\\
-$100$ ($128$) & $B_2$ & $3.64\times10^{-2}$ & $1.17\times10^{-3}$ & $31.2$ & $96.8\%$ & $2.6\times10^{-2}$ & $4.46\times10^{-3}$ & $93.2\%$ & $-1.35\%$ & $111.7\%$\\
-$100$ ($128$) & $B_3$ & $3.52\times10^{-2}$ & $1.86\times10^{-2}$ & $1.89$ & $47.1\%$ & $1.0\times10^{-2}$ & $5.89\times10^{-3}$ & $26.9\%$ & $-1.65\%$ & $116.1\%$\\
+$100$ ($256$) & $B_1$ & $3.69\times10^{-2}$ & $3.61\times10^{-2}$ & $1.02$ & $2.0\%$ & $6.2\times10^{-3}$ & $8.04\times10^{-3}$ & $0.5\%$ & $-1.65\%$ & $193\%$\\
+$100$ ($256$) & $B_2$ & $3.90\times10^{-2}$ & $1.28\times10^{-3}$ & $30.6$ & $96.7\%$ & $3.5\times10^{-2}$ & $4.67\times10^{-3}$ & $93.4\%$ & $-0.65\%$ & $121\%$\\
+$100$ ($256$) & $B_3$ & $3.78\times10^{-2}$ & $1.97\times10^{-2}$ & $1.92$ & $47.8\%$ & $1.3\times10^{-2}$ & $6.12\times10^{-3}$ & $27.4\%$ & $-0.83\%$ & $129\%$\\
 \midrule
-$500$ ($256$) & $B_1$ & $1.19\times10^{-2}$ & $1.17\times10^{-2}$ & $1.02$ & $1.8\%$ & $1.8\times10^{-3}$ & $1.16\times10^{-2}$ & $0.16\%$ & $-2.79\%$ & $118.5\%$\\
-$500$ ($256$) & $B_2$ & $1.44\times10^{-2}$ & $1.02\times10^{-3}$ & $14.2$ & $92.9\%$ & $1.0\times10^{-2}$ & $2.42\times10^{-3}$ & $74.9\%$ & $-0.60\%$ & $94.9\%$\\
-$500$ ($256$) & $B_3$ & $1.17\times10^{-2}$ & $5.41\times10^{-3}$ & $2.16$ & $53.7\%$ & $4.5\times10^{-3}$ & $5.53\times10^{-3}$ & $12.5\%$ & $-0.44\%$ & $98.3\%$\\
+$500$ ($256$) & $B_1$ & $1.19\times10^{-2}$ & $1.17\times10^{-2}$ & $1.02$ & $1.8\%$ & $2.1\times10^{-3}$ & $1.16\times10^{-2}$ & $0.2\%$ & $-2.79\%$ & $126\%$\\
+$500$ ($256$) & $B_2$ & $1.44\times10^{-2}$ & $1.02\times10^{-3}$ & $14.2$ & $92.9\%$ & $1.2\times10^{-2}$ & $2.42\times10^{-3}$ & $74.9\%$ & $-0.60\%$ & $96\%$\\
+$500$ ($256$) & $B_3$ & $1.17\times10^{-2}$ & $5.41\times10^{-3}$ & $2.16$ & $53.7\%$ & $5.1\times10^{-3}$ & $5.53\times10^{-3}$ & $12.5\%$ & $-0.44\%$ & $100\%$\\
 \midrule
-$1000$ ($128$) & $B_1$ & $6.79\times10^{-3}$ & $6.70\times10^{-3}$ & $1.01$ & $1.5\%$ & $9.5\times10^{-4}$ & $1.07\times10^{-2}$ & $0.12\%$ & $-6.52\%$ & $77.6\%$\\
-$1000$ ($128$) & $B_2$ & $7.57\times10^{-3}$ & $5.75\times10^{-4}$ & $13.2$ & $92.4\%$ & $5.2\times10^{-3}$ & $1.71\times10^{-3}$ & $62.9\%$ & $-0.89\%$ & $70.1\%$\\
-$1000$ ($128$) & $B_3$ & $6.05\times10^{-3}$ & $2.95\times10^{-3}$ & $2.06$ & $51.4\%$ & $2.1\times10^{-3}$ & $5.25\times10^{-3}$ & $8.2\%$ & $-1.03\%$ & $68.9\%$\\
+$1000$ ($256$) & $B_1$ & $7.92\times10^{-3}$ & $7.79\times10^{-3}$ & $1.02$ & $1.7\%$ & $1.4\times10^{-3}$ & $1.13\times10^{-2}$ & $0.1\%$ & $-3.15\%$ & $110\%$\\
+$1000$ ($256$) & $B_2$ & $9.35\times10^{-3}$ & $7.41\times10^{-4}$ & $12.6$ & $92.1\%$ & $8.0\times10^{-3}$ & $1.88\times10^{-3}$ & $65.1\%$ & $-0.54\%$ & $87\%$\\
+$1000$ ($256$) & $B_3$ & $7.38\times10^{-3}$ & $3.35\times10^{-3}$ & $2.20$ & $54.5\%$ & $3.3\times10^{-3}$ & $5.60\times10^{-3}$ & $8.7\%$ & $-0.30\%$ & $91\%$\\
 \bottomrule
 \end{tabular}%
 }
@@ -1777,7 +1773,7 @@ parameter-free second-Stokes scaling $f_t E^\ast\sqrt{\nu\omega_1/2}$ at each $R
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig11_multi_re_topology.pdf}
 \caption{Counterpart of Fig.~\ref{fig:topology} at $Re=100$ (top three rows) and
-$Re=1000$ (bottom three rows), $N=128$ and $E^\ast=0.25$, on the same common
+$Re=1000$ (bottom three rows), unified $N=256$ and $E^\ast=0.25$, on the same common
 stream-function scale as Fig.~\ref{fig:topology}. Column~(a) shows the time-mean
 stream function $\langle\psi\rangle$ and columns~(b)--(e) the instantaneous fields at
 $t/T=0,1/4,1/2,3/4$ for $B_2$ and $B_3$. At $Re=100$, the $B_2$ mean cell is
@@ -1800,7 +1796,7 @@ peak doubles from $0.074$ to $0.154$ while its oscillatory band remains dominant
 \centering
 \includegraphics[width=\textwidth]{figures/fig13_multi_re_energy_budget.pdf}
 \caption{Counterpart of Fig.~\ref{fig:energy} at $Re=100$ (left) and $Re=1000$
-(right), $N=128$ and $E^\ast=0.25$: kinetic energy $K(t)$, viscous dissipation
+(right), unified $N=256$ and $E^\ast=0.25$: kinetic energy $K(t)$, viscous dissipation
 $D(t)$ (with cycle mean solid and $D(\overline{\mathbf{u}})$ dotted) and lid
 power $P_{\mathrm{lid}}(t)$ over eight forcing periods, with power-balance
 residuals annotated.}
@@ -2077,21 +2073,20 @@ $(1000,1.0)$ (Supplementary Table~S24).}
 \begin{table}[t]
 \centering
 \caption{Multi-Reynolds branch persistence ($185$-run PINN campaign across
-$Re\in[100,1000]$) and D2-protocol cycle-mean dissipation $\overline{D}$ at
-$E^\ast=0.25$ ($Re=100, 1000$ on $N=128$; $Re=500$ on $N=256$; Supplementary
-Tables~S22 and S25).}
+$Re\in[100,1000]$) and unified $N=256$ D2-protocol cycle-mean dissipation $\overline{D}$ at
+$E^\ast=0.25$ (Supplementary Tables~S22 and S25).}
 \label{tab:multi_re_summary}
 \footnotesize
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
 $Re$ & Broad PINN runs & $(B_1, B_2, B_3)$ & $\overline{D}(B_1)$ & $\overline{D}(B_2)$ & $\overline{D}(B_3)$ & $\overline{D}/D(\overline{\mathbf{u}})$ for $B_2$\\
 \midrule
-$100$ & $25$ & $(7, 16, 2)$ & $3.45\times10^{-2}$ & $3.64\times10^{-2}$ & $3.52\times10^{-2}$ & $31.2$\\
+$100$ & $25$ & $(7, 16, 2)$ & $3.69\times10^{-2}$ & $3.90\times10^{-2}$ & $3.78\times10^{-2}$ & $30.6$\\
 $300$ & $25$ & $(9, 14, 2)$ & --- & --- & --- & ---\\
 $500$ & $35$ & $(18, 15, 2)$ & $1.19\times10^{-2}$ & $1.44\times10^{-2}$ & $1.17\times10^{-2}$ & $14.2$\\
 $700$ & $35$ & $(13, 14, 8)$ & --- & --- & --- & ---\\
 $900$ & $25$ & $(11, 10, 4)$ & --- & --- & --- & ---\\
-$1000$ & $40$ & $(20, 12, 8)$ & $6.79\times10^{-3}$ & $7.57\times10^{-3}$ & $6.05\times10^{-3}$ & $13.2$\\
+$1000$ & $40$ & $(20, 12, 8)$ & $7.92\times10^{-3}$ & $9.35\times10^{-3}$ & $7.38\times10^{-3}$ & $12.6$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2101,91 +2096,89 @@ $1000$ & $40$ & $(20, 12, 8)$ & $6.79\times10^{-3}$ & $7.57\times10^{-3}$ & $6.0
 \label{sec:conclusions}
 %----------------------------------------------------------------------
 
-The question set at the outset was how the spatio-temporal structure of a wall
-actuation determines the cycle-mean viscous dissipation of a two-dimensional
-lid-driven cavity flow at a prescribed actuation-energy level. The combined
-stationary, multi-Reynolds, and multi-seed multiple-relaxation-time
-lattice-Boltzmann (MRT-LBM) campaigns establish two overarching physical
-propositions supported by four quantitative results: (i) \emph{the temporal
-structure of wall actuation governs the partitioning between mean-field and
-fluctuating dissipation (and its confinement to an oscillating Stokes layer)},
-and (ii) \emph{the spatial structure of wall actuation governs the organization
-of velocity gradients, enstrophy, and dissipation confinement across Reynolds
-numbers}.
+We have investigated how the spatial and temporal structure of distributed wall
+actuation governs viscous dissipation in a two-dimensional lid-driven cavity at
+a prescribed quadratic actuation norm ($E^\ast=0.25$) across Reynolds numbers
+$Re\in\{100,500,1000\}$, combining stationary spatial harmonics ($k=1$--$6$) with
+time-periodic actuation branches evaluated independently by a
+multiple-relaxation-time lattice-Boltzmann method (MRT-LBM). Two overarching
+physical mechanisms emerge: the spatial structure of wall actuation controls
+recirculation topology, strain-rate organization, and boundary-layer
+confinement, whereas its temporal structure controls the partitioning between
+mean-field and fluctuating dissipation and determines whether unsteady losses
+obey an oscillating Stokes-layer scaling.
 
-\begin{enumerate}
-\item \emph{The spatial structure of wall actuation reorganizes the cavity,
-confines dissipation near the lid, and follows a viscous-to-inertial scaling
-transition.} At matched quadratic actuation norm ($E^\ast=0.25$) and relative to
-the grid-convergent corner-regularized uniform lid ($\delta=0.05$ taper,
-grid-convergence index $\mathrm{GCI}_{512}=6.82\%$ at $Re=500$, versus
-$131\%$ for the discontinuous lid), the first spatial harmonic ($k=1$) lowers
-dissipation at every Reynolds number ($\Pi_1=0.701$, $0.843$ and $0.898$ at
-$Re=100,500,1000$ on $N=256$), whereas higher harmonics ($k=2$--$6$) increase
-dissipation monotonically up to $\Pi_6=2.663$, $2.314$ and $2.286$ while
-lowering kinetic energy $K_k$, raising enstrophy $Z_k$, and concentrating up to
-$76\%$--$87\%$ of total dissipation in the lid-plus-corners band. Power-law fits
-$\Pi_k(Re)\sim C(Re)\,k^{\alpha(Re)}$ yield $\alpha=0.746\to0.549\to0.491$ from
-$Re=100$ to $1000$, bridging the linear Stokes-flow limit ($\propto k^1$) and the
-laminar boundary-layer limit ($\propto k^{1/2}$). Three-grid convergence on
-$N\in\{128,256,512\}$ at $Re=500$ confirms monotone first-order convergence for
+For stationary actuation at matched root-mean-square (rms) lid velocity,
+dissipation is governed by how wall shear is distributed between the upper
+corners, the lid boundary layer, and the cavity interior. Once the corner
+velocity discontinuity of the classical uniform lid is removed by a smooth
+taper ($\delta=0.05$), eliminating the singular corner contribution that
+prevents grid convergence (grid-convergence index $\mathrm{GCI}_{512}=131\%$
+discontinuous versus $6.82\%$ regularized at $Re=500$), the harmonic family
+$U_k(x)=A_k\sin(k\pi x)$ exhibits a strict monotonic hierarchy
+$\Pi_1<\Pi_2<\cdots<\Pi_6$ at every Reynolds number tested. The first harmonic
+consistently lowers dissipation below the regularized uniform lid
+($\Pi_1=0.701$, $0.843$, and $0.898$ at $Re=100,500,1000$ on $N=256$; $-17.7\%$
+at $Re=500, N=512$) by relieving corner shear without energizing interior
+strain, whereas higher harmonics ($k=2$--$6$) fragment the primary vortex into
+shallow counter-rotating cells, reduce cavity kinetic energy $K_k$, amplify
+enstrophy $Z_k$, and concentrate up to $76\%$--$87\%$ of total dissipation near
+the lid ($\Pi_6=2.29$--$2.66$). The scaling $\Pi_k(Re)\sim C(Re)\,k^{\alpha(Re)}$
+undergoes a smooth viscous-to-inertial transition from $\alpha=0.746$ at
+$Re=100$ toward the linear Stokes-flow limit ($\propto k^1$) to $\alpha=0.549$
+at $Re=500$ and $\alpha=0.491$ at $Re=1000$, matching the laminar
+boundary-layer scaling ($\propto k^{1/2}$). Three-grid convergence on
+$N\in\{128,256,512\}$ at $Re=500$ confirms monotone first-order behavior for
 $k=1,2,4,6$ with ratio uncertainties $\mathrm{GCI}_{512}(\Pi_k)\in[0.81\%,5.62\%]$
 and upper-wall dissipation-layer resolution $N_{\delta,k}\ge24.8$ cells even on
-$N=256$.
-\item \emph{The ranking of stationary profiles depends on the constraint.} At
-equal actuation norm, and relative to the regularized reference on $N=512$, $k=1$
-reduces dissipation by $17.7\%$, whereas $k=2$ and the $B_1$ mean profile raise
-it by $36.8\%$ and $44.3\%$. At equal lid speed the same three profiles are all
-less dissipative than the uniform lid and $k=2$ is the lowest
-\cite{beniaiche2026}; the inversion arises because the norm constraint fixes the
-root-mean-square (rms) wall velocity rather than the peak speed, and therefore
-changes the effective Reynolds number ($Re_{\max}=250$ for the uniform lid,
-$354$ for the harmonics, and $390$ for the $B_1$ mean profile at $E^\ast=0.25$).
-\item \emph{Cycle-mean dissipation departs strongly from mean-field dissipation,
-and multi-seed validation confirms both branch robustness and the confinement
-criterion of the Stokes closure.} For the lid-oscillatory branch ($B_2$),
-$\overline{D}/D(\overline{\mathbf{u}})$ reaches $14.2$ at $Re=500$ ($31.2$ at
-$Re=100$ and $13.2$ at $Re=1000$), with fluctuations carrying $92.9\%$ of its
-cost ($94.4\%$ in the lid Stokes layer at $N=512$). Across $19$ independent
-pre-registered physics-informed neural network (PINN) controls evaluated under
-the D2 protocol at $Re=500, N=256$, $B_2$ is systematically the most dissipative
-($\overline{D}=1.449\pm0.010\times10^{-2}$, coefficient of variation
-$\mathrm{CV}=0.68\%$ on the $7$ pure $B_2$ controls; $100\%$ command-level
-bootstrap separation above $B_1$), while $B_1$
-($1.156\pm0.041\times10^{-2}$) and $B_3$ ($1.170\times10^{-2}$ for $B_{3a}$,
-$1.127\times10^{-2}$ for $B_{3b}$) are statistically quasi-equivalent in total
-cost despite opposite partitions between mean and fluctuating dissipation. The
-parameter-free second-Stokes estimate reproduces $D_{\mathrm{fluct}}$ within
-$1.5\%$--$5.1\%$ ($R_{\mathrm{St}}\in[0.949,0.985]$) across all $10$
-lid-confined oscillating controls ($f_t\ge0.45$) and is independently confirmed
-by single-harmonic frequency tests ($n=1,2,4$, $R_{\mathrm{St}}\in[0.976,1.009]$),
-whereas $k=2$-dominated controls ($B_{3b}$ and weak-$f_t$ $B_1$) exhibit
-$R_{\mathrm{St}}>1.2$ due to core-penetrating fluctuations while their local
-lid-layer dissipation remains close to $D_{\mathrm{St}}$. The closed
-fourth-order mean-vorticity budget at $N=512$ ($\epsilon_\omega=2.42\%$,
-$+87.5\%$ signed source--diffusion compensation for $B_2$ versus $-4.3\%$ for
-$B_3$) confirms that $B_2$ mean circulation is sustained by Reynolds-stress
-steady streaming.
-\item \emph{At fixed control effort, dissipation is set by flow organization,
-not by optimizer accessibility.} Both the quasi-steady two-lobe branch ($B_1$)
-and the lid-oscillatory branch ($B_2$) are recovered reproducibly by PINN
-identification yet incur a net dissipation penalty relative to $k=1$ at matched
-norm. Accessibility characterizes the variational optimization landscape;
-cycle-mean dissipation characterizes the fluid and is the sole performance
-index consistent with the mechanical energy budget.
-\end{enumerate}
+$N=256$. Comparing this matched-norm ranking against earlier fixed-peak-speed
+studies further underscores that equal wall speed, equal quadratic norm, and
+equal mechanical power define distinct physical problems whose dissipation
+rankings can invert.
 
-The practical implication for modal flow control is that comparisons of
-actuation strategies must state the applied constraint explicitly (equal wall
-speed, equal quadratic norm, or equal mechanical power) and evaluate unsteady
-candidates via cycle-mean dissipation rather than mean-field proxies. Three
-targeted extensions remain for future work: (i) a third grid resolution
-($N=728$) for the time-dependent branches at $Re=500$ and $N=256$--$512$ at
-$Re=1000$ alongside an independent Taylor--Hood finite-element cross-validation,
-(ii) retraining under an explicit cycle-mean norm constraint and enriching the
-rare $B_3$ sub-families ($B_{3a}, B_{3b}$) with larger PINN seed ensembles, and
-(iii) three-dimensional cavities to test whether the two-cell second-harmonic
-state and lid-confined Stokes layer survive spanwise variations.
+For time-periodic actuation, the central fluid-mechanical result is that
+cycle-mean dissipation $\overline{D}$ cannot be inferred from the mean-field
+dissipation $D(\overline{\mathbf{u}})$ or from the modal spectrum of the wall
+signal, and structurally opposite actuations can incur nearly identical total
+costs through radically different energy pathways. On the unified $N=256$
+lattice, the lid-oscillatory branch ($B_2$) exhibits a Jensen ratio
+$\overline{D}/D(\overline{\mathbf{u}})$ of $30.6$ at $Re=100$, $14.2$ at
+$Re=500$, and $12.6$ at $Re=1000$, with temporal fluctuations carrying
+$92\%$--$97\%$ of total dissipation—over $94\%$ of it confined to the lid
+Stokes layer—while its weak mean circulation is sustained by Reynolds-stress
+steady streaming, as established by the closed fourth-order mean-vorticity
+budget at $N=512$ (additive residual $\epsilon_\omega=2.42\%$, $+87.5\%$ signed
+source--diffusion compensation for $B_2$ versus $-4.3\%$ for the mixed branch
+$B_3$). Across $19$ independent pre-registered physics-informed neural network
+(PINN) controls evaluated at $Re=500$ and $N=256$, $B_2$ remains systematically
+the most dissipative ($\overline{D}=1.449\pm0.010\times10^{-2}$, coefficient of
+variation $\mathrm{CV}=0.68\%$ on the seven hydrodynamically pure realizations;
+$100\%$ command-level bootstrap separation above the quasi-steady branch
+$B_1$), whereas $B_1$ ($1.156\pm0.041\times10^{-2}$) and $B_3$
+($1.170\times10^{-2}$ for $B_{3a}$, $1.127\times10^{-2}$ for $B_{3b}$) are
+statistically indistinguishable in cycle-mean cost despite disjoint fluctuating
+shares ($\Phi_f=1.3\%$--$12.6\%$ versus $39.9\%$--$53.7\%$). The parameter-free
+second-Stokes estimate reproduces $D_{\mathrm{fluct}}$ within $1.5\%$--$5.1\%$
+($R_{\mathrm{St}}\in[0.949,0.985]$) across all ten lid-confined oscillating
+controls ($f_t\ge0.45$) and is confirmed directly by single-harmonic frequency
+sweeps ($n=1,2,4$, $R_{\mathrm{St}}\in[0.976,1.009]$), whereas $k=2$-dominated
+controls ($B_{3b}$ and weak-$f_t$ $B_1$) depart upward ($R_{\mathrm{St}}>1.2$)
+because fluctuations penetrate the cavity core while the local lid-layer loss
+remains close to the Stokes prediction.
+
+From a flow-control standpoint, these findings show that variational
+accessibility of an actuation branch is distinct from energetic optimality:
+both the quasi-steady two-lobe branch and the lid-oscillatory branch are
+reproducibly recovered by optimization yet carry a net dissipation penalty
+relative to the first spatial harmonic at matched norm. Accurate energetic
+assessment of unsteady wall actuation therefore requires evaluating the full
+cycle-mean dissipation under an explicitly stated constraint. Future extensions
+should address a third fine lattice ($N=728$) and independent finite-element
+cross-validation for the unsteady branches, retraining under an explicit
+cycle-mean power or norm constraint with expanded ensembles for the rare $B_3$
+sub-families, and three-dimensional cavity geometries to assess how spanwise
+end-wall effects modify both multi-cell confinement and oscillating
+Stokes-layer dissipation.
 
 %----------------------------------------------------------------------
 \section*{Data availability}
