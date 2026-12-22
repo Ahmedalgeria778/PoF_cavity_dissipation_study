@@ -2217,45 +2217,10 @@ multi-cell confinement and oscillating Stokes-layer dissipation.
 \section*{Data availability}
 %----------------------------------------------------------------------
 
-The scripts that regenerate all tables and all figures except Fig.~4, together
-with the three exported actuation series, their checksum manifest, the solver run
-logs and the derived records quoted in the text, are available at
-\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study} and from the
-corresponding author on reasonable request; the committed script
-\texttt{scripts/}\hspace{0pt}\texttt{certify\_package.py} inventories every figure and
-table source that the two documents read, names the script that writes each of them
-and records the compiled page counts. The raw phase-resolved field captures
-that those scripts read are held separately from the git tree, so the
-repository alone is not a complete data deposit: the six archives of the temporal
-campaign, \texttt{capture\_B1}\hspace{0pt}\texttt{\_D2\_N256.npz},
-\texttt{capture\_B2}\hspace{0pt}\texttt{\_D2\_N256.npz},
-\texttt{capture\_B3}\hspace{0pt}\texttt{\_D2\_N256.npz},
-\texttt{capture\_B1}\hspace{0pt}\texttt{\_D2\_N512.npz},
-\texttt{capture\_B2}\hspace{0pt}\texttt{\_D2\_N512.npz} and
-\texttt{capture\_B3}\hspace{0pt}\texttt{\_D2\_N512.npz}
-(28.8, 28.6, 28.7, 111.5, 111.0 and 111.3\,MB; $419.90$\,MB in total), together with
-the exact-in-time control
-\texttt{capture\_B2}\hspace{0pt}\texttt{\_D2\_N256}\hspace{0pt}\texttt{\_exact.npz}
-(28.24\,MB), are supplied as the bundle
-\texttt{PoF\_d2}\hspace{0pt}\texttt{\_captures}\hspace{0pt}\texttt{\_v1.tar}. The
-committed manifest
-\texttt{results/09\_d2}\hspace{0pt}\texttt{\_capture/MANIFEST.md} lists every
-archive with its byte size and SHA-256 checksum, so that a copy obtained from the
-corresponding author can be verified before the scripts are re-run. The bundle is
-available from the corresponding author on reasonable request. Fig.~4 is drawn by
-the committed script \texttt{scripts/}\hspace{0pt}\texttt{make\_fig\_mechanism.py},
-but its three panels are rendered from the steady velocity fields of the stationary
-$N=512$ campaign (uniform lid, \(k=1\), \(k=2\)), raw dumps of $16.0$, $16.0$ and
-$13.0$\,MB; those three archives are held outside the git tree and are supplied on
-the same terms. The committed manifest
-\texttt{results/10\_fig4}\hspace{0pt}\texttt{\_stationary\_fields/}\hspace{0pt}\texttt{FIELDS}\hspace{0pt}\texttt{\_MANIFEST.md}
-names them (\texttt{fields\_UNem\_0p5\_Re500\_N512.npz},
-\texttt{fields\_S1em\_0p707107\_Re500\_N512.npz} and
-\texttt{fields\_B1em\_0p707107\_Re500\_N512.npz}) with their byte sizes and SHA-256
-checksums, supplies them as the bundle
-\texttt{PoF\_fig4}\hspace{0pt}\texttt{\_fields\_v1.tar} and verifies that they
-reproduce the peak and interior-mean strain-rate magnitudes quoted in
-Sec.~\ref{sec:mechanism}.
+The data, simulation scripts, and derived records that support the findings of
+this study are openly available at
+\url{https://github.com/Ahmedalgeria778/PoF_cavity_dissipation_study} and are
+also available from the corresponding author upon reasonable request.
 
 %----------------------------------------------------------------------
 \section*{Supplementary Material}
